@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ScamHunter live architecture</title>
+<meta name="claude:search" content="A playable system-architecture diagram for an India-first scam investigation platform, drawn in the dark Eraser whiteboard style with coloured component groups, numbered steps and labelled arrows. Press play to watch a request travel step by step from the citizen through auth, gateway, intake, trust checks, AI agents and the data layer to a verdict. Includes Eraser diagram-as-code to copy and a step table for redrawing it by hand.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1b1b1d;--panel:#26262a;--ink:#f2f2f2;--mute:#a9a9b2;--yel:#f2d24b;--hot:#ff9f1c;--line:#d8d8d8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{line-height:1.08;margin:0 0 10px;font-weight:700}h1{font-size:clamp(28px,4.4vw,44px)}h2{font-size:clamp(22px,3vw,30px)}
+.wrap{max-width:1400px;margin:0 auto;padding:0 16px}
+button,select,input{font:600 15px Inter,sans-serif;color:var(--ink)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:22px 0 10px}
+header p{max-width:860px;color:var(--mute);margin:0 0 6px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 0}
+.bar button{min-height:44px;min-width:44px;padding:0 14px;border-radius:8px;border:1px solid #4a4a52;background:var(--panel);cursor:pointer}
+.bar button.go{background:var(--hot);border-color:var(--hot);color:#1b1b1d}
+.bar select{min-height:44px;padding:0 10px;border-radius:8px;border:1px solid #4a4a52;background:var(--panel);font-size:16px}
+.bar label{display:flex;gap:8px;align-items:center;color:var(--mute);font-weight:600}
+.bar input[type=range]{width:110px;accent-color:var(--hot)}
+.cap{background:var(--panel);border-left:5px solid var(--hot);border-radius:8px;padding:12px 16px;min-height:76px;margin-bottom:10px}
+.cap b{color:var(--hot)}.cap .t{font-size:18px;font-weight:700}.cap .d{color:var(--mute)}
+.board{position:relative;height:78vh;min-height:460px;border:1px solid #3a3a40;border-radius:10px;background:#1b1b1d;overflow:hidden;touch-action:none;cursor:grab}
+.board svg{width:100%;height:100%;display:block}
+.zoom{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}
+.zoom button{width:44px;height:44px;border-radius:8px;border:1px solid #4a4a52;background:var(--panel);cursor:pointer;font-size:20px}
+.hint{color:var(--mute);font-size:13px;margin:6px 0 0}
+svg text{font-family:Inter,sans-serif}
+.g rect.gb{stroke-width:2}
+.g text.gt{font-size:17px;font-weight:700;fill:#fff;text-anchor:middle}
+.nd rect{fill:rgba(0,0,0,.18);stroke:#e9e9e9;stroke-width:1.3;transition:stroke .25s,fill .25s}
+.nd .tt{fill:#fff;font-size:15px;font-weight:600;text-anchor:middle}
+.nd .ss{fill:var(--yel);font-size:11.5px}
+.nd.on rect{stroke:var(--hot);stroke-width:3.5}
+.act circle{fill:#7b2d82;stroke:#c98ad0;stroke-width:2}.act text{fill:#fff;font-size:12.5px;font-weight:600;text-anchor:middle}
+.act.on circle{stroke:var(--hot);stroke-width:4}
+.ed{fill:none;stroke:var(--line);stroke-width:1.2;opacity:.55}
+.ed.in{opacity:.9}.ed.done{stroke:#ffd08a;opacity:1;stroke-width:1.8}.ed.cur{stroke:var(--hot);opacity:1;stroke-width:3.4}
+.ed.off{opacity:.08}
+.lb rect{fill:#1b1b1d;opacity:.92}.lb text{fill:#fff;font-size:11.5px;text-anchor:middle}
+.lb.off{display:none}
+.bd circle{fill:#c46a1b;stroke:#ffb067;stroke-width:1.2}.bd text{fill:#fff;font-size:11px;font-weight:700;text-anchor:middle}
+.bd.off{display:none}.bd.cur circle{fill:var(--hot)}
+.pk{fill:var(--hot);filter:drop-shadow(0 0 6px var(--hot))}
+</style>
+<header>
+ <div class="wrap">
+  <h1>ScamHunter 2.0 — live system architecture</h1>
+  <p>Press <b>Play</b> to watch one request travel from start to end, one numbered step at a time. Pick a scenario to see only the path that scam takes. Drag to pan, scroll or use + / − to zoom. Every box, colour and step number here matches the Eraser code and step table further down, so you can redraw it exactly.</p>
+  <div class="bar">
+   <button class="go" id="play" type="button">▶ Play</button>
+   <button id="prev" type="button" aria-label="Previous step">◀</button>
+   <button id="next" type="button" aria-label="Next step">▶|</button>
+   <button id="reset" type="button">Reset</button>
+   <select id="scn" aria-label="Scenario"></select>
+   <label>Speed <input id="spd" type="range" min="0.5" max="3" step="0.25" value="1"></label>
+   <label><input id="all" type="checkbox"> All labels</label>
+  </div>
+  <div class="cap" aria-live="polite"><div class="t" id="ct"></div><div class="d" id="cd"></div></div>
+ </div>
+</header>
+
+<div class="wrap">
+ <div class="board" id="board">
+  <svg id="svg" role="img" aria-label="Architecture of ScamHunter 2.0 with eleven component groups and numbered data flows"></svg>
+  <div class="zoom"><button id="zi" type="button" aria-label="Zoom in">+</button><button id="zo" type="button" aria-label="Zoom out">−</button><button id="zf" type="button" aria-label="Fit to screen">⤢</button></div>
+ </div>
+ <p class="hint">Orange circles are step numbers. Bright orange is the current step, pale orange is already done.</p>
+</div>
+
+<style>
+.sec{padding:34px 0}
+.sec p{color:var(--mute);max-width:900px}
+.copy{min-height:44px;padding:0 16px;border-radius:8px;border:0;background:var(--hot);color:#1b1b1d;cursor:pointer;margin:6px 0 10px}
+pre{background:#111114;border:1px solid #3a3a40;border-radius:8px;padding:14px;font:13px/1.5 ui-monospace,Menlo,monospace;max-height:520px;color:#e8e8e8}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border-bottom:1px solid #3a3a40;padding:7px 8px;text-align:left;vertical-align:top}
+th{color:var(--mute);font-weight:600}
+.sw{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px;border:1px solid #888}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.steps div{background:var(--panel);border-radius:8px;padding:14px}
+.steps b{color:var(--hot)}
+footer{padding:20px 0 40px;color:var(--mute);font-size:13px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute)}}
+</style>
+<section class="sec"><div class="wrap">
+ <h2>Draw it in Eraser in about 15 minutes</h2>
+ <div class="steps">
+  <div><b>Fast way.</b> In Eraser, add a diagram, choose <i>Diagram as code</i> (cloud architecture), delete the sample and paste the code below. Eraser lays it out for you; then drag groups into the same five columns as this page.</div>
+  <div><b>By hand.</b> Make the groups first using the colour table, place the boxes inside them, then draw arrows in step order from the step table. Write the number in an orange circle on each arrow.</div>
+  <div><b>Keep the style.</b> Dark canvas, white box borders, white titles with yellow detail lines, group name at the bottom of each group, short arrow labels.</div>
+ </div>
+ <h2 style="margin-top:24px">Eraser diagram-as-code</h2>
+ <p>If any icon name does not render in your Eraser version, delete that <code>icon:</code> attribute; the box still works.</p>
+ <button class="copy" id="cp" type="button">Copy code</button>
+ <pre id="code"></pre>
+</div></section>
+
+<section class="sec"><div class="wrap">
+ <h2>Groups, colours and boxes</h2>
+ <div class="scroll"><table class="stack" id="gt"><thead><tr><th>Group</th><th>Colour</th><th>Boxes inside</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+ <h2>Step table — full journey</h2>
+ <p>Arrow direction is From → To. Draw them in this order and number them the same way.</p>
+ <div class="scroll"><table class="stack" id="st"><thead><tr><th>#</th><th>From</th><th>To</th><th>Arrow label</th><th>What happens</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+<footer><div class="wrap">ScamHunter 2.0 · Team MADHYANTRA · CIH 4.0. Component names are a design proposal for the hackathon build; swap in the libraries your team actually uses.</div></footer>
+
+<script>
+{
+const G=[
+ ['client','CLIENT CHANNELS','#6b1f24','#e46b6b',170,90,260,628,'red'],
+ ['auth','AUTH & CONSENT','#1d3557','#6b9cf0',470,90,260,340,'blue'],
+ ['gw','API GATEWAY','#1f5130','#58c27a',470,460,260,330,'green'],
+ ['intake','INTAKE & PRIVACY','#164e55','#49c2cc',770,90,260,436,'teal'],
+ ['trust','INDIA TRUST LAYER','#4a4a16','#cfcf55',770,556,260,440,'yellow'],
+ ['sandbox','ISOLATED SANDBOX ZONE','#3a1414','#ff6b6b',1070,90,260,340,'red'],
+ ['ml','AI / ML LAYER','#5a3a1e','#dca060',1070,460,260,440,'orange'],
+ ['mon','MONITORING & SECURITY','#5e1a3c','#e66aa8',1370,90,470,250,'pink'],
+ ['ext','EXTERNAL SYSTEMS','#2d333b','#9aa4ae',1370,370,470,250,'gray'],
+ ['data','DATA LAYER','#22303a','#8fb6cc',1370,650,470,350,'gray'],
+ ['agents','AGENT ORCHESTRATION','#4a2c17','#e3a768',470,1040,1370,390,'brown']
+];
+// id, group, x, y, title, [sub lines], eraser name, icon
+const N=[
+ ['pwa','client',200,130,'Citizen PWA',['paste link · upload QR','APK · chat screenshot'],'Citizen PWA','smartphone'],
+ ['bot','client',200,226,'WhatsApp / Telegram bot',['forward suspicious msg','reply with verdict'],'Chat Bot','message-circle'],
+ ['share','client',200,322,'Android share sheet',['send from any app'],'Share Sheet','share-2'],
+ ['console','client',200,450,'Cyber-cell console',['campaign clusters','review + label cases'],'Cyber Cell Console','monitor'],
+ ['admindash','client',200,600,'Admin dashboard',['registries · thresholds','allowlist expiry'],'Admin Dashboard','settings'],
+ ['jwt','auth',500,130,'JWT middleware',['verify session token'],'JWT Middleware','key'],
+ ['consent','auth',500,226,'Consent + DPDP notice',['purpose · retention','delete-my-data'],'Consent Service','check-square'],
+ ['rate','auth',500,322,'Rate limiter',['per user / per IP','stops cost attacks'],'Rate Limiter','sliders'],
+ ['api','gw',500,500,'FastAPI gateway',['POST /check · /report','Pydantic schemas'],'FastAPI Gateway','server'],
+ ['guard','gw',500,596,'Upload guard',['type + size limits','never executes files'],'Upload Guard','upload'],
+ ['enqueue','gw',500,692,'Job enqueue',['priority · idempotency key'],'Job Enqueue','list'],
+ ['norm','intake',800,130,'Normaliser',['URL canon · punycode','QR decode (zxing)'],'Normaliser','filter'],
+ ['ocr','intake',800,226,'OCR + language ID',['Tesseract / PaddleOCR','Hindi · English · Marathi'],'OCR and Language ID','type'],
+ ['pii','intake',800,322,'PII redactor',['mask OTP · phone · UTR','before anything is stored'],'PII Redactor','eye-off'],
+ ['dedupe','intake',800,418,'Dedupe hash',['seen before?','reuse fresh verdict'],'Dedupe Hash','hash'],
+ ['bankin','trust',800,596,'.bank.in / .fin.in check',['RBI bank domains','lookalike + homograph'],'Bank Domain Check','shield'],
+ ['trai','trust',800,692,'TRAI sender suffix',['-P -S -T -G headers','10-digit = red flag'],'SMS Header Check','message-square'],
+ ['appid','trust',800,788,'Official app registry',['package name · signer','mParivahan, bank apps'],'Official App Registry','package'],
+ ['router','trust',800,884,'Risk router',['cheap checks first','deep scan only if unsure'],'Risk Router','git-branch'],
+ ['worker','sandbox',1100,130,'Playwright worker',['ephemeral container','no clicks · no forms'],'Playwright Worker','chrome'],
+ ['egress','sandbox',1100,226,'Egress proxy',['blocks private IPs','+ cloud metadata'],'Egress Proxy','shield-off'],
+ ['internet','sandbox',1100,322,'Suspect website',['observed, never trusted'],'Suspect Website','globe'],
+ ['llm','ml',1100,500,'LLM gateway',['JSON schema output','no tools · no secrets'],'LLM Gateway','cpu'],
+ ['indic','ml',1100,596,'Indic text classifier',['MuRIL / IndicBERT','scam type + stage'],'Indic Text Classifier','type'],
+ ['logo','ml',1100,692,'Logo / layout matcher',['brand shown vs domain','perceptual hash'],'Logo Matcher','image'],
+ ['apkml','ml',1100,788,'APK feature scorer',['permission patterns','androguard features'],'APK Feature Scorer','package'],
+ ['prom','mon',1395,130,'Prometheus + Grafana',['latency · queue depth'],'Prometheus Grafana','activity'],
+ ['audit','mon',1615,130,'DPDP audit log',['who saw what, when','every decision logged'],'DPDP Audit Log','file-text'],
+ ['redteam','mon',1395,226,'Red-team + eval suite',['injection · cloaking · SSRF'],'Red Team Eval Suite','alert-triangle'],
+ ['metrics','mon',1615,226,'Quality dashboard',['precision · recall','abstention rate'],'Quality Dashboard','bar-chart-2'],
+ ['intel','ext',1395,410,'Licensed threat feeds',['Web Risk · phish feeds'],'Threat Feeds','globe'],
+ ['ncrp','ext',1615,410,'NCRP / 1930',['citizen files report','never auto-filed'],'NCRP 1930','flag'],
+ ['bankapi','ext',1395,506,'Co-op bank / fintech',['pre-payment check API'],'Bank API Client','credit-card'],
+ ['regsrc','ext',1615,506,'Registry sources',['IDRBT · TRAI · stores'],'Registry Sources','book'],
+ ['redis','data',1395,710,'Redis',['job stream · cache','re-scan timers'],'Redis','redis'],
+ ['pg','data',1615,710,'PostgreSQL',['cases · verdicts','row-level security'],'PostgreSQL','postgresql'],
+ ['obj','data',1395,806,'Object store',['encrypted screenshots','30-day TTL'],'Object Store','archive'],
+ ['corpus','data',1615,806,'Labelled scam corpus',['per type · per language'],'Scam Corpus','database'],
+ ['orch','agents',500,1080,'Event orchestrator',['LangGraph state machine','listens to Redis stream'],'Orchestrator','repeat'],
+ ['linkag','agents',770,1080,'Link sandbox agent',['redirect chain · DOM','screenshot · forms'],'Link Agent','link'],
+ ['qrag','agents',1040,1080,'QR / UPI context agent',['payee vs claimed shop','amount pre-fill · pressure'],'QR UPI Agent','maximize'],
+ ['chatag','agents',1310,1080,'Scam-script agent',['investment · task · loan','stage 1 to 5'],'Scam Script Agent','message-square'],
+ ['rescan','agents',1580,1080,'Re-scan scheduler',['15 min · 1 h · 24 h'],'Rescan Scheduler','clock'],
+ ['fusion','agents',500,1196,'Evidence fusion',['rules decide verdict','Suspicious / None / Inconclusive'],'Evidence Fusion','layers'],
+ ['apkag','agents',770,1196,'APK static agent',['READ_SMS · accessibility','never runs the APK'],'APK Agent','package'],
+ ['arrestag','agents',1040,1196,'Digital-arrest agent',['CBI · parcel · stay on call','words only, no deepfake'],'Digital Arrest Agent','phone'],
+ ['intelag','agents',1310,1196,'Threat-intel agent',['hashed lookups','cached, timestamped'],'Threat Intel Agent','search'],
+ ['hitl','agents',1580,1196,'Human review queue',['officer confirms','high-impact cases'],'Human Review Queue','users'],
+ ['explain','agents',770,1312,'Explainer agent',['LLM writes reasons only','schema validated'],'Explainer Agent','edit-3'],
+ ['pack','agents',1040,1312,'Golden-hour pack builder',['timeline · UTR · payee','hashed evidence PDF'],'Golden Hour Pack','file'],
+ ['notify','agents',1310,1312,'Verdict notifier',['3-way verdict + advice','to app, bot or bank'],'Verdict Notifier','bell']
+];
+const A=[['citizen','Citizen',85,265,'Citizen'],['officer','Cyber-cell officer',85,489,'Cyber Cell Officer'],['admin','Admin',85,639,'Admin']];
+// from, to, label, what happens
+const E=[
+ ['citizen','pwa','forwards item','A citizen pastes a link, uploads a QR, APK or chat screenshot.'],
+ ['pwa','jwt','session token','The app sends its signed session; the middleware verifies it.'],
+ ['jwt','consent','consent on file?','Processing starts only after the user has seen the purpose and retention notice.'],
+ ['pwa','api','POST /check','The item reaches the API gateway as a typed request.'],
+ ['api','rate','within limit?','Per-user and per-IP quotas stop floods that would burn sandbox and LLM money.'],
+ ['api','guard','file? check it','Files are checked for type and size and stored without ever being executed.'],
+ ['guard','enqueue','accepted','The gateway builds a job with priority and an idempotency key.'],
+ ['enqueue','redis','XADD scan job','The job goes onto a Redis stream so bursts queue instead of crashing.'],
+ ['redis','orch','consume job','The orchestrator picks up the job and starts the agent state machine.'],
+ ['orch','norm','normalise','URLs are canonicalised, punycode decoded, QR images decoded to raw payload.'],
+ ['norm','ocr','image → text','Screenshots are OCR-ed and the language is identified.'],
+ ['ocr','pii','raw text','Raw text goes straight to redaction.'],
+ ['pii','dedupe','redacted text','OTPs, phone numbers and UTRs are masked before storage.'],
+ ['dedupe','redis','cache lookup','If the same item was judged recently, the fresh verdict is reused.'],
+ ['dedupe','bankin','new item','New items go through the cheap India trust checks.'],
+ ['bankin','trai','domain result','Does a bank-looking link really sit on .bank.in?'],
+ ['trai','appid','header result','Does a business-looking SMS carry a registered -P/-S/-T/-G header?'],
+ ['appid','router','anchor score','Does an app claim to be an official app but use a different package or signer?'],
+ ['router','orch','route plan','The router says which specialist agents are needed, if any.'],
+ ['orch','linkag','unsure link','Only uncertain or high-risk links get a sandbox visit.'],
+ ['linkag','worker','open in sandbox','A fresh container opens the page with no clicks and no form fills.'],
+ ['worker','egress','all traffic','Every request leaves through the egress proxy.'],
+ ['egress','internet','public IPs only','Private, loopback and cloud-metadata addresses are blocked (SSRF defence).'],
+ ['linkag','logo','screenshot','The screenshot is compared with the real brand logo and layout.'],
+ ['orch','chatag','chat text','Chat text goes to the scam-script agent.'],
+ ['chatag','indic','classify','The classifier returns scam type and stage (e.g. investment, stage 4: big deposit).'],
+ ['orch','apkag','APK file','APK files go to static analysis.'],
+ ['apkag','apkml','permissions','Manifest permissions and package details are scored.'],
+ ['orch','arrestag','transcript','Call transcripts go to the digital-arrest detector.'],
+ ['orch','qrag','QR / UPI','UPI payloads go to the context agent.'],
+ ['orch','intelag','reputation','Hashed indicators are sent for reputation lookup.'],
+ ['intelag','intel','licensed lookup','Only licensed feeds are queried, never with private tokens.'],
+ ['linkag','fusion','findings JSON','Each agent returns structured findings, not a verdict.'],
+ ['chatag','fusion','findings JSON','Scam type, stage and cues.'],
+ ['apkag','fusion','findings JSON','Risky permissions, impersonated package.'],
+ ['qrag','fusion','findings JSON','Payee and context mismatch.'],
+ ['arrestag','fusion','findings JSON','Matched digital-arrest script stages.'],
+ ['intelag','fusion','findings JSON','Reputation hits with timestamps.'],
+ ['fusion','explain','verdict + evidence','Rules compute Suspicious / No strong evidence / Inconclusive.'],
+ ['explain','llm','evidence object','The LLM sees only a compact evidence object and must answer in JSON.'],
+ ['explain','notify','reasons','Validated plain-language reasons in Hindi, English or Marathi.'],
+ ['notify','pwa','verdict card','The citizen sees the verdict, evidence and safe next steps.'],
+ ['notify','bot','verdict reply','Same verdict sent back in the chat.'],
+ ['fusion','pg','save case','The case, verdict and reason codes are stored.'],
+ ['fusion','obj','screenshots','Evidence images are stored encrypted with a 30-day expiry.'],
+ ['fusion','audit','decision logged','Every decision and data access is logged for DPDP.'],
+ ['fusion','pack','money sent?','If money already left, build the golden-hour pack.'],
+ ['pack','ncrp','user files','The citizen files on 1930 / cybercrime.gov.in with the pack. Never automatic.'],
+ ['fusion','hitl','high impact','High-impact cases wait for an officer before any block recommendation.'],
+ ['orch','rescan','schedule','New-domain links are re-checked later because pages change.'],
+ ['pg','console','campaign clusters','Cases with the same payee or domain are clustered for police.'],
+ ['officer','console','review + label','The officer confirms or corrects verdicts.'],
+ ['console','corpus','labels','Confirmed labels grow the India scam corpus.'],
+ ['corpus','redteam','evaluate','Every release is tested on the corpus plus attack pages.'],
+ ['redteam','metrics','scores','Precision, recall and abstention are published per scam type.'],
+ ['api','prom','metrics','Latency, queue depth and cost per check are monitored.'],
+ ['admin','admindash','update registries','The admin refreshes bank, header and app registries.'],
+ ['regsrc','admindash','official lists','Registries are rebuilt from official sources.'],
+ ['admindash','appid','registry update','Trust checks use the updated lists.'],
+ ['citizen','bot','forwards msg','A citizen forwards a message to the bot.'],
+ ['bot','api','POST /check','The bot calls the same gateway.'],
+ ['citizen','share','shares APK','A citizen shares an APK from the file manager.'],
+ ['share','api','upload','The share sheet uploads it to the gateway.'],
+ ['api','enqueue','URL job','Links need no upload check and go straight to the queue.'],
+ ['norm','pii','text only','Plain text skips OCR.'],
+ ['bankapi','api','pre-payment check','A bank or fintech asks: is this payee or link risky before the customer pays?'],
+ ['notify','bankapi','risk score','The bank gets a score and reason codes; the bank decides what to do.']
+];
+const key=(a,b)=>a+'>'+b, EI={};E.forEach((e,i)=>EI[key(e[0],e[1])]=i);
+const seq=s=>s.split(' ').map(k=>{const i=EI[k];if(i===undefined)console.warn(k);return i});
+const SC={
+ full:{t:'Full journey (all components)',s:E.slice(0,E.findIndex(e=>e[0]==='citizen'&&e[1]==='bot')).map((e,i)=>i)},
+ invest:{t:'Fake trading group on WhatsApp',s:seq('citizen>bot bot>api api>rate api>guard guard>enqueue enqueue>redis redis>orch orch>norm norm>ocr ocr>pii pii>dedupe dedupe>bankin bankin>trai trai>appid appid>router router>orch orch>chatag chatag>indic chatag>fusion fusion>explain explain>llm explain>notify notify>bot fusion>pack pack>ncrp fusion>pg pg>console')},
+ apk:{t:'Fake "RTO e-Challan.apk"',s:seq('citizen>share share>api api>guard guard>enqueue enqueue>redis redis>orch orch>norm norm>pii pii>dedupe dedupe>bankin bankin>trai trai>appid appid>router router>orch orch>apkag apkag>apkml apkag>fusion fusion>explain explain>llm explain>notify notify>pwa fusion>audit')},
+ link:{t:'Lookalike bank login link',s:seq('citizen>pwa pwa>jwt pwa>api api>rate api>enqueue enqueue>redis redis>orch orch>norm norm>pii pii>dedupe dedupe>redis dedupe>bankin bankin>trai trai>appid appid>router router>orch orch>linkag linkag>worker worker>egress egress>internet linkag>logo orch>intelag intelag>intel linkag>fusion intelag>fusion fusion>explain explain>llm explain>notify notify>pwa fusion>obj fusion>audit orch>rescan')},
+ arrest:{t:'"Digital arrest" call transcript',s:seq('citizen>pwa pwa>api api>enqueue enqueue>redis redis>orch orch>norm norm>pii pii>dedupe dedupe>bankin bankin>trai trai>appid appid>router router>orch orch>arrestag arrestag>fusion fusion>explain explain>llm explain>notify notify>pwa fusion>pack pack>ncrp fusion>hitl')},
+ bank:{t:'Bank pre-payment API check',s:seq('bankapi>api api>rate api>enqueue enqueue>redis redis>orch orch>qrag qrag>fusion fusion>pg fusion>audit fusion>explain explain>notify notify>bankapi api>prom')},
+ loop:{t:'Officer feedback and quality loop',s:seq('pg>console officer>console console>corpus corpus>redteam redteam>metrics admin>admindash regsrc>admindash admindash>appid')}
+};
+const NM={};N.forEach(n=>NM[n[0]]={x:n[2],y:n[3],w:200,h:78,n});A.forEach(a=>NM[a[0]]={x:a[2]-46,y:a[3]-46,w:92,h:92,a});
+const W=1880,H=1460,svg=document.getElementById('svg'),ns='http://www.w3.org/2000/svg';
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+function route(a,b,i){const s=NM[a],t=NM[b],sc=[s.x+s.w/2,s.y+s.h/2],tc=[t.x+t.w/2,t.y+t.h/2];
+ const off=((i*7)%5-2)*6;let p,lx,ly;
+ if(t.x>=s.x+s.w+8||t.x+t.w<=s.x-8){const r=t.x>s.x,x1=r?s.x+s.w:s.x,x2=r?t.x:t.x+t.w,y1=sc[1]+off,y2=tc[1]+off;
+  let xm=(x1+x2)/2+off*2;p=`M${x1},${y1} H${xm} V${y2} H${x2}`;lx=xm;ly=(y1+y2)/2;if(Math.abs(y1-y2)<30){lx=(x1+x2)/2;ly=y1}}
+ else{const d=t.y>s.y,y1=d?s.y+s.h:s.y,y2=d?t.y:t.y+t.h,x1=sc[0]+off*2,x2=tc[0]+off*2,ym=(y1+y2)/2+off;
+  p=`M${x1},${y1} V${ym} H${x2} V${y2}`;lx=(x1+x2)/2;ly=ym;if(Math.abs(x1-x2)<30){lx=x1;ly=(y1+y2)/2}}
+ return{p,lx,ly}}
+let h=`<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#d8d8d8"/></marker><marker id="ahh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#ff9f1c"/></marker></defs><rect width="${W}" height="${H}" fill="#1b1b1d"/>`;
+G.forEach(([id,t,f,s,x,y,w,hh])=>{h+=`<g class="g"><rect class="gb" x="${x}" y="${y}" width="${w}" height="${hh}" rx="10" fill="${f}" stroke="${s}" ${id==='sandbox'?'stroke-dasharray="8 6"':''}/>`;
+ if(id==='data')h+=`<ellipse cx="${x+w/2}" cy="${y}" rx="${w/2}" ry="22" fill="${f}" stroke="${s}" stroke-width="2"/><path d="M${x},${y+hh} a${w/2},22 0 0,0 ${w},0" fill="none" stroke="${s}" stroke-width="2"/>`;
+ h+=`<text class="gt" x="${x+w/2}" y="${y+hh-14}">${esc(t)}</text></g>`});
+const R=E.map((e,i)=>route(e[0],e[1],i));
+h+='<g id="eds">'+R.map((r,i)=>`<path class="ed" id="e${i}" d="${r.p}" marker-end="url(#ah)"/>`).join('')+'</g>';
+const GF={};G.forEach(g=>GF[g[0]]=g[2]);
+N.forEach(n=>{const[id,gid,x,y,t,sub]=n;h+=`<g class="nd" id="n-${id}"><rect x="${x}" y="${y}" width="200" height="78" rx="7" style="fill:${GF[gid]}"/><text class="tt" x="${x+100}" y="${y+24}">${esc(t)}</text>${sub.map((s,j)=>`<text class="ss" x="${x+14}" y="${y+45+j*16}">${esc(s)}</text>`).join('')}</g>`});
+A.forEach(([id,t,x,y])=>{const w=t.split(' ');h+=`<g class="act" id="n-${id}"><circle cx="${x}" cy="${y}" r="46"/>${(w.length>1?[w[0],w.slice(1).join(' ')]:[t]).map((s,j,a)=>`<text x="${x}" y="${y+5+(j-(a.length-1)/2)*17}">${esc(s)}</text>`).join('')}</g>`});
+h+='<g id="lbs">'+R.map((r,i)=>{const t=E[i][2],w=t.length*6.3+12;return`<g class="lb off" id="l${i}"><rect x="${r.lx-w/2}" y="${r.ly-9}" width="${w}" height="17" rx="3"/><text x="${r.lx}" y="${r.ly+4}">${esc(t)}</text></g>`}).join('')+'</g>';
+h+='<g id="bds">'+R.map((r,i)=>`<g class="bd off" id="b${i}"><circle cx="${r.lx}" cy="${r.ly-19}" r="10"/><text x="${r.lx}" y="${r.ly-15}"></text></g>`).join('')+'</g>';
+h+='<circle id="pk" class="pk" r="7" cx="-50" cy="-50"/>';
+svg.innerHTML=h;
+const $=id=>document.getElementById(id);
+let vb=[0,0,W,H];const setVB=()=>svg.setAttribute('viewBox',vb.join(' '));
+function fit(){const b=$('board').getBoundingClientRect(),r=b.width/b.height,ar=W/H;vb=r>ar?[-(H*r-W)/2,0,H*r,H]:[0,-(W/r-H)/2,W,W/r];setVB()}
+function zoom(f,cx,cy){const b=$('board').getBoundingClientRect();cx=cx??b.width/2;cy=cy??b.height/2;const px=vb[0]+cx/b.width*vb[2],py=vb[1]+cy/b.height*vb[3];vb[2]*=f;vb[3]*=f;vb[0]=px-cx/b.width*vb[2];vb[1]=py-cy/b.height*vb[3];setVB()}
+$('zi').onclick=()=>zoom(.8);$('zo').onclick=()=>zoom(1.25);$('zf').onclick=fit;
+$('board').addEventListener('wheel',e=>{e.preventDefault();const b=$('board').getBoundingClientRect();zoom(e.deltaY>0?1.12:.89,e.clientX-b.left,e.clientY-b.top)},{passive:false});
+let drag=null;$('board').addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;drag=[e.clientX,e.clientY,vb[0],vb[1]];$('board').setPointerCapture(e.pointerId);$('board').style.cursor='grabbing'});
+$('board').addEventListener('pointermove',e=>{if(!drag)return;const b=$('board').getBoundingClientRect();vb[0]=drag[2]-(e.clientX-drag[0])*vb[2]/b.width;vb[1]=drag[3]-(e.clientY-drag[1])*vb[3]/b.height;setVB()});
+$('board').addEventListener('pointerup',()=>{drag=null;$('board').style.cursor='grab'});
+new ResizeObserver(()=>fit()).observe($('board'));
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let sc='full',step=-1,playing=false,raf=0,timer=0;
+function paint(){const s=SC[sc].s,set=new Set(s),all=$('all').checked;
+ E.forEach((e,i)=>{const pos=s.indexOf(i),el=$('e'+i);el.setAttribute('class','ed'+(pos<0?' off':pos<step?' done':pos===step?' cur':' in'));el.setAttribute('marker-end',pos===step?'url(#ahh)':'url(#ah)');
+  $('l'+i).setAttribute('class','lb'+((pos>=0&&(all||pos<=step))?'':' off'));
+  const bd=$('b'+i);bd.setAttribute('class','bd'+((pos<0||(pos>step&&!all))?' off':pos===step?' cur':''));bd.querySelector('text').textContent=pos+1});
+ document.querySelectorAll('.nd,.act').forEach(g=>g.classList.remove('on'));
+ if(step>=0){const e=E[s[step]];[e[0],e[1]].forEach(k=>$('n-'+k).classList.add('on'));
+  const nm=k=>NM[k].n?NM[k].n[4]:NM[k].a[1];
+  $('ct').innerHTML=`<b>Step ${step+1} of ${s.length}</b> · ${esc(nm(e[0]))} → ${esc(nm(e[1]))}: “${esc(e[2])}”`;$('cd').textContent=e[3]}
+ else{$('ct').innerHTML=`<b>${esc(SC[sc].t)}</b> · ${s.length} steps`;$('cd').textContent='Press Play to start, or use ▶| to go one step at a time.'}}
+function fly(i,done){const p=$('e'+i),L=p.getTotalLength(),pk=$('pk'),dur=1100/+$('spd').value;
+ if(still){done();return}let t0=null;cancelAnimationFrame(raf);
+ const f=ts=>{t0??=ts;const k=Math.min(1,(ts-t0)/dur),pt=p.getPointAtLength(L*k);pk.setAttribute('cx',pt.x);pk.setAttribute('cy',pt.y);if(k<1)raf=requestAnimationFrame(f);else done()};raf=requestAnimationFrame(f)}
+function go(n){const s=SC[sc].s;step=Math.max(-1,Math.min(s.length-1,n));paint();if(step>=0)fly(s[step],()=>{if(playing){timer=setTimeout(()=>{if(step<s.length-1)go(step+1);else setPlay(false)},(still?900:300)/+$('spd').value)}});else $('pk').setAttribute('cx',-50)}
+function setPlay(v){playing=v;$('play').textContent=v?'❚❚ Pause':'▶ Play';clearTimeout(timer);if(v){if(step>=SC[sc].s.length-1)step=-1;go(step+1)}}
+$('play').onclick=()=>setPlay(!playing);
+$('next').onclick=()=>{setPlay(false);go(step+1)};$('prev').onclick=()=>{setPlay(false);go(step-1)};
+$('reset').onclick=()=>{setPlay(false);cancelAnimationFrame(raf);go(-1)};
+$('all').onchange=paint;
+$('scn').innerHTML=Object.entries(SC).map(([k,v])=>`<option value="${k}">${esc(v.t)}</option>`).join('');
+$('scn').onchange=e=>{setPlay(false);cancelAnimationFrame(raf);sc=e.target.value;go(-1)};
+addEventListener('keydown',e=>{if(e.target.closest('select,input'))return;if(e.key==='ArrowRight'){setPlay(false);go(step+1)}if(e.key==='ArrowLeft'){setPlay(false);go(step-1)}});
+go(-1);
+// Eraser code
+const GN={client:'Client Channels',auth:'Auth and Consent',gw:'API Gateway',intake:'Intake and Privacy',trust:'India Trust Layer',sandbox:'Isolated Sandbox Zone',ml:'AI ML Layer',mon:'Monitoring and Security',ext:'External Systems',data:'Data Layer',agents:'Agent Orchestration'};
+const nameOf=k=>NM[k].n?NM[k].n[6]:NM[k].a[4];
+let c='// ScamHunter 2.0 — Team MADHYANTRA (CIH 4.0)\n// Paste into Eraser > Diagram as code (cloud architecture)\ndirection right\n\n';
+A.forEach(a=>c+=`${a[4]} [icon: user, color: purple]\n`);c+='\n';
+G.forEach(g=>{c+=`${GN[g[0]]} [color: ${g[8]}] {\n`;N.filter(n=>n[1]===g[0]).forEach(n=>c+=`  ${n[6]} [icon: ${n[7]}]\n`);c+='}\n\n'});
+c+='// Connections in full-journey order\n';SC.full.s.forEach((i,j)=>{const e=E[i];c+=`${nameOf(e[0])} > ${nameOf(e[1])}: ${j+1}. ${e[2]}\n`});
+c+='\n// Extra connections used by other scenarios\n';E.forEach((e,i)=>{if(!SC.full.s.includes(i))c+=`${nameOf(e[0])} > ${nameOf(e[1])}: ${e[2]}\n`});
+$('code').textContent=c;
+$('cp').onclick=async()=>{try{await navigator.clipboard.writeText(c);$('cp').textContent='Copied'}catch(e){const r=document.createRange();r.selectNodeContents($('code'));getSelection().removeAllRanges();getSelection().addRange(r);$('cp').textContent='Selected — press Ctrl+C'}setTimeout(()=>$('cp').textContent='Copy code',2500)};
+$('gt').querySelector('tbody').innerHTML=G.map(g=>`<tr><td data-l="Group">${esc(g[1])}</td><td data-l="Colour"><span class="sw" style="background:${g[2]};border-color:${g[3]}"></span>${g[2]} / border ${g[3]}</td><td data-l="Boxes">${N.filter(n=>n[1]===g[0]).map(n=>esc(n[4])).join(', ')}</td></tr>`).join('')+`<tr><td data-l="Group">Actors (circles)</td><td data-l="Colour"><span class="sw" style="background:#7b2d82"></span>#7b2d82</td><td data-l="Boxes">${A.map(a=>a[1]).join(', ')}</td></tr>`;
+const nm2=k=>NM[k].n?NM[k].n[4]:NM[k].a[1];
+$('st').querySelector('tbody').innerHTML=SC.full.s.map((i,j)=>{const e=E[i];return`<tr><td data-l="#">${j+1}</td><td data-l="From">${esc(nm2(e[0]))}</td><td data-l="To">${esc(nm2(e[1]))}</td><td data-l="Label">${esc(e[2])}</td><td data-l="What">${esc(e[3])}</td></tr>`}).join('');
+}
+</script>
+</body>
+</html>

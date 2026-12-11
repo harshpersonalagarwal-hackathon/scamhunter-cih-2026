@@ -1,0 +1,162 @@
+// ScamHunter 2.0 — Team MADHYANTRA (CIH 4.0)
+// Paste into Eraser > Diagram as code (cloud architecture)
+direction right
+
+Citizen [icon: user, color: purple]
+Cyber Cell Officer [icon: user, color: purple]
+Admin [icon: user, color: purple]
+
+Client Channels [color: red] {
+  Citizen PWA [icon: smartphone]
+  Chat Bot [icon: message-circle]
+  Share Sheet [icon: share-2]
+  Cyber Cell Console [icon: monitor]
+  Admin Dashboard [icon: settings]
+}
+
+Auth and Consent [color: blue] {
+  JWT Middleware [icon: key]
+  Consent Service [icon: check-square]
+  Rate Limiter [icon: sliders]
+}
+
+API Gateway [color: green] {
+  FastAPI Gateway [icon: server]
+  Upload Guard [icon: upload]
+  Job Enqueue [icon: list]
+}
+
+Intake and Privacy [color: teal] {
+  Normaliser [icon: filter]
+  OCR and Language ID [icon: type]
+  PII Redactor [icon: eye-off]
+  Dedupe Hash [icon: hash]
+}
+
+India Trust Layer [color: yellow] {
+  Bank Domain Check [icon: shield]
+  SMS Header Check [icon: message-square]
+  Official App Registry [icon: package]
+  Risk Router [icon: git-branch]
+}
+
+Isolated Sandbox Zone [color: red] {
+  Playwright Worker [icon: chrome]
+  Egress Proxy [icon: shield-off]
+  Suspect Website [icon: globe]
+}
+
+AI ML Layer [color: orange] {
+  LLM Gateway [icon: cpu]
+  Indic Text Classifier [icon: type]
+  Logo Matcher [icon: image]
+  APK Feature Scorer [icon: package]
+}
+
+Monitoring and Security [color: pink] {
+  Prometheus Grafana [icon: activity]
+  DPDP Audit Log [icon: file-text]
+  Red Team Eval Suite [icon: alert-triangle]
+  Quality Dashboard [icon: bar-chart-2]
+}
+
+External Systems [color: gray] {
+  Threat Feeds [icon: globe]
+  NCRP 1930 [icon: flag]
+  Bank API Client [icon: credit-card]
+  Registry Sources [icon: book]
+}
+
+Data Layer [color: gray] {
+  Redis [icon: redis]
+  PostgreSQL [icon: postgresql]
+  Object Store [icon: archive]
+  Scam Corpus [icon: database]
+}
+
+Agent Orchestration [color: brown] {
+  Orchestrator [icon: repeat]
+  Link Agent [icon: link]
+  QR UPI Agent [icon: maximize]
+  Scam Script Agent [icon: message-square]
+  Rescan Scheduler [icon: clock]
+  Evidence Fusion [icon: layers]
+  APK Agent [icon: package]
+  Digital Arrest Agent [icon: phone]
+  Threat Intel Agent [icon: search]
+  Human Review Queue [icon: users]
+  Explainer Agent [icon: edit-3]
+  Golden Hour Pack [icon: file]
+  Verdict Notifier [icon: bell]
+}
+
+// Connections in full-journey order
+Citizen > Citizen PWA: 1. forwards item
+Citizen PWA > JWT Middleware: 2. session token
+JWT Middleware > Consent Service: 3. consent on file?
+Citizen PWA > FastAPI Gateway: 4. POST /check
+FastAPI Gateway > Rate Limiter: 5. within limit?
+FastAPI Gateway > Upload Guard: 6. file? check it
+Upload Guard > Job Enqueue: 7. accepted
+Job Enqueue > Redis: 8. XADD scan job
+Redis > Orchestrator: 9. consume job
+Orchestrator > Normaliser: 10. normalise
+Normaliser > OCR and Language ID: 11. image → text
+OCR and Language ID > PII Redactor: 12. raw text
+PII Redactor > Dedupe Hash: 13. redacted text
+Dedupe Hash > Redis: 14. cache lookup
+Dedupe Hash > Bank Domain Check: 15. new item
+Bank Domain Check > SMS Header Check: 16. domain result
+SMS Header Check > Official App Registry: 17. header result
+Official App Registry > Risk Router: 18. anchor score
+Risk Router > Orchestrator: 19. route plan
+Orchestrator > Link Agent: 20. unsure link
+Link Agent > Playwright Worker: 21. open in sandbox
+Playwright Worker > Egress Proxy: 22. all traffic
+Egress Proxy > Suspect Website: 23. public IPs only
+Link Agent > Logo Matcher: 24. screenshot
+Orchestrator > Scam Script Agent: 25. chat text
+Scam Script Agent > Indic Text Classifier: 26. classify
+Orchestrator > APK Agent: 27. APK file
+APK Agent > APK Feature Scorer: 28. permissions
+Orchestrator > Digital Arrest Agent: 29. transcript
+Orchestrator > QR UPI Agent: 30. QR / UPI
+Orchestrator > Threat Intel Agent: 31. reputation
+Threat Intel Agent > Threat Feeds: 32. licensed lookup
+Link Agent > Evidence Fusion: 33. findings JSON
+Scam Script Agent > Evidence Fusion: 34. findings JSON
+APK Agent > Evidence Fusion: 35. findings JSON
+QR UPI Agent > Evidence Fusion: 36. findings JSON
+Digital Arrest Agent > Evidence Fusion: 37. findings JSON
+Threat Intel Agent > Evidence Fusion: 38. findings JSON
+Evidence Fusion > Explainer Agent: 39. verdict + evidence
+Explainer Agent > LLM Gateway: 40. evidence object
+Explainer Agent > Verdict Notifier: 41. reasons
+Verdict Notifier > Citizen PWA: 42. verdict card
+Verdict Notifier > Chat Bot: 43. verdict reply
+Evidence Fusion > PostgreSQL: 44. save case
+Evidence Fusion > Object Store: 45. screenshots
+Evidence Fusion > DPDP Audit Log: 46. decision logged
+Evidence Fusion > Golden Hour Pack: 47. money sent?
+Golden Hour Pack > NCRP 1930: 48. user files
+Evidence Fusion > Human Review Queue: 49. high impact
+Orchestrator > Rescan Scheduler: 50. schedule
+PostgreSQL > Cyber Cell Console: 51. campaign clusters
+Cyber Cell Officer > Cyber Cell Console: 52. review + label
+Cyber Cell Console > Scam Corpus: 53. labels
+Scam Corpus > Red Team Eval Suite: 54. evaluate
+Red Team Eval Suite > Quality Dashboard: 55. scores
+FastAPI Gateway > Prometheus Grafana: 56. metrics
+Admin > Admin Dashboard: 57. update registries
+Registry Sources > Admin Dashboard: 58. official lists
+Admin Dashboard > Official App Registry: 59. registry update
+
+// Extra connections used by other scenarios
+Citizen > Chat Bot: forwards msg
+Chat Bot > FastAPI Gateway: POST /check
+Citizen > Share Sheet: shares APK
+Share Sheet > FastAPI Gateway: upload
+FastAPI Gateway > Job Enqueue: URL job
+Normaliser > PII Redactor: text only
+Bank API Client > FastAPI Gateway: pre-payment check
+Verdict Notifier > Bank API Client: risk score
