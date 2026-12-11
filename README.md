@@ -11,10 +11,17 @@ A citizen forwards anything suspicious they received (link, QR, SMS, chat screen
 - No CAPTCHA bypass, no auto-filing, no form submission in the sandbox.
 - Redact OTPs, phone numbers and UTRs before anything is stored.
 
+## Live pages
+
+- Live architecture: https://harshpersonalagarwal-hackathon.github.io/scamhunter-cih-2026/
+- Scenario overview: https://harshpersonalagarwal-hackathon.github.io/scamhunter-cih-2026/overview.html
+
 ## Repository layout
 
 | Path | What it is |
 |---|---|
+| `index.html` | Live architecture (GitHub Pages home page) |
+| `overview.html` | Scenario overview page |
 | `docs/architecture-live.html` | Playable architecture diagram (open in a browser, press Play) |
 | `docs/architecture-overview.html` | Simpler animated overview with scam scenarios |
 | `docs/eraser-diagram.txt` | Paste into Eraser → Diagram as code to redraw the architecture |
