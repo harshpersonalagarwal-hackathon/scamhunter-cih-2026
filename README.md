@@ -61,6 +61,7 @@ Free for citizens. Paid by **cyber cells** (campaign clustering dashboard, yearl
 | `docs/architecture-live.html` | Playable architecture diagram |
 | `docs/architecture-overview.html` | Simpler animated overview with scam scenarios |
 | `docs/eraser-diagram.txt` | Paste into Eraser → Diagram as code to redraw the architecture |
+| `docs/handbook.pdf` | Complete project handbook for beginners and tech students (12 pages) |
 | `docs/gap-analysis.pdf` | Gap analysis of the original idea and what changed |
 | `assets/3d/` | 3D icons used in the pitch deck, plus the three.js renderer |
 
