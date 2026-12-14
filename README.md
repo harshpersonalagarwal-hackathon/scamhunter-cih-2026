@@ -1,4 +1,4 @@
-# ScamHunter 2.0 — golden-hour scam investigator
+# ScamHunter — golden-hour scam investigator
 
 > Forward anything suspicious. Get a verdict with proof in seconds. If money already left, get a complaint pack ready for 1930.
 
@@ -29,7 +29,7 @@ A citizen forwards whatever they received — a **link, QR code, SMS, chat scree
 
 ## Why it is different
 
-| | Existing tools | ScamHunter 2.0 |
+| | Existing tools | ScamHunter |
 |---|---|---|
 | Works on chats, APKs, screenshots | Mostly links and numbers | ✓ All of them |
 | India-specific trust anchors | Partial | ✓ `.bank.in`, TRAI suffixes, official app IDs |

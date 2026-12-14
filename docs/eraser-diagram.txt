@@ -1,4 +1,4 @@
-// ScamHunter 2.0 — Team MADHYANTRA (CIH 4.0)
+// ScamHunter — Team MADHYANTRA (CIH 4.0)
 // Paste into Eraser > Diagram as code (cloud architecture)
 direction right
 
