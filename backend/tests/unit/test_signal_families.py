@@ -183,3 +183,70 @@ def test_utility_lookalike_maintenance_and_bills_do_not_trigger_threat_plus_call
     hints = _hints(text)
     assert not ({"threat.consequence", "ask.call"} <= hints), f"False alarm pair on: {text}"
     assert "ask.call" not in hints, f"Unexpected ask.call on: {text}"
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        # 1. English money-back mistake to UPI
+        "Sorry I sent Rs 5,000 to you by mistake, please return it to return99@okaxis urgently.",
+        # 2. English accidentally transferred, send back to number
+        "Hi I accidentally transferred Rs 2,500 to your number, kindly send back on 9000000020.",
+        # 3. Hinglish galti se transfer, wapas bhejo
+        (
+            "Bhai galti se 4000 aapke account me transfer ho gaya hai, "
+            "please is UPI pe wapas bhejo loan@paytm."
+        ),
+        # 4. Hinglish mistake refund without @ handle ("is number pe")
+        "Sir galatise aapke phone pe 3000 bhej diya, turant is number 9000000021 pe wapis bhejo.",
+        # 5. Hindi Devanagari mistake return trick
+        "गलती से आपके खाते में 5000 रुपये ट्रांसफर हो गए हैं, कृपया इस नंबर 9000000022 पर वापस भेजें।",
+        # 6. Marathi Devanagari mistake return trick
+        "चुकून तुमच्या खात्यावर 2000 रुपये पाठवले आहेत, कृपया या यूपीआय आयडीवर परत पाठवा test@ybl.",
+        # 7. Processing / customs / tax fee ask
+        "Your parcel is held at customs; pay Rs 49 clearance fee immediately to avoid seizure.",
+        # 8. Safe account verification transfer ask
+        "Transfer your savings to the RBI verification account now for safety check.",
+    ],
+)
+def test_ask_pay_and_money_back_catch_multilingual_tricks(text: str) -> None:
+    hints = _hints(text)
+    assert "ask.pay" in hints, f"Missed ask.pay on: {text}"
+    if any(w in text.lower() for w in ("mistake", "accidentally", "galti", "गलती", "चुकून")):
+        assert "channel.anomaly" in hints, f"Missed channel.anomaly on money-back: {text}"
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        # 1. Salary credit SMS
+        (
+            "Salary of Rs 65,000 for Dec has been credited to your A/c XX4321. "
+            "Available bal Rs 82,400."
+        ),
+        # 2. Genuine UPI debit alert
+        (
+            "Rs 2,500 debited from A/c XX1234 on 14-12-26 to VPA swiggy@icici. "
+            "If not you, call helpline."
+        ),
+        # 3. Friend splitting dinner bill
+        "Hey, dinner came to Rs 1200 total. Split Rs 600 on GPay whenever you get time!",
+        # 4. Society maintenance reminder
+        "Hi all, society maintenance of Rs 2,000 is due by 10th. Pay to the treasurer as usual.",
+        # 5. Official utility bill
+        "Your Mahadiscom bill of Rs 1,240 is due by 28-12. Pay at https://www.mahadiscom.in",
+        # 6. Normal LIC reminder
+        (
+            "Reminder: your LIC premium of Rs 4,210 is due on 20 Dec. "
+            "Pay via the LIC app or any branch."
+        ),
+        # 7. Hindi genuine package delivery
+        "आपका पैकेज आज डिलीवर हो गया है। धन्यवाद, इंडिया पोस्ट।",
+        # 8. Hindi salary credit
+        "आपके खाते में 45000 रुपये वेतन जमा हो गया है। धन्यवाद।",
+    ],
+)
+def test_ask_pay_ignores_salary_debits_bill_splits_and_maintenance(text: str) -> None:
+    hints = _hints(text)
+    assert "ask.pay" not in hints, f"False alarm ask.pay on: {text}"
+    assert "channel.anomaly" not in hints, f"False alarm channel.anomaly on: {text}"

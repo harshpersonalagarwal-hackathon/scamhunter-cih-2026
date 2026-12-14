@@ -49,6 +49,12 @@ spelling_map:
   kaate: kat
   kate: kat
   kategi: kat
+  waapas: wapas
+  wapis: wapas
+  vapas: wapas
+  galati: galti
+  galatise: galti
+  galtise: galti
   rat: raat
   raatri: raat
   watsapp: whatsapp
@@ -420,3 +426,112 @@ families:
       - "(?:(?:\\+91[\\s-]?)?[6-9]\\d{9}|\\bphone[_ ]?\\d+\\b).{0,28}(?:पर|वर|से).{0,15}(?:संपर्क|कॉल|बात|साधा)"
       - "(?:संपर्क|कॉल|अधिकारी|हेल्पलाइन).{0,24}(?:(?:\\+91[\\s-]?)?[6-9]\\d{9}|\\bphone[_ ]?\\d+\\b)"
       - "(?:t\\.me/|wa\\.me/|\\b(?:telegram|whatsapp)\\s*(?:hr|id|handle|at|on)?\\s*@[a-z0-9_]{3,})"
+
+  - id: "ask.pay"
+    kind: "ask"
+    title: "Asks for a fee, deposit, mistake-return transfer, or direct money send"
+    weight: 30
+    negation_guard: true
+    windows:
+      - a:
+          - "pay"
+          - "send"
+          - "transfer"
+          - "deposit"
+          - "clear"
+          - "remit"
+          - "submit"
+          - "bhejo"
+          - "jama"
+          - "भरो"
+          - "जमा"
+          - "भुगतान"
+          - "पाठवा"
+          - "भरा"
+          - "भेजें"
+        b:
+          - "fee"
+          - "fees"
+          - "charge"
+          - "charges"
+          - "tax"
+          - "gst"
+          - "duty"
+          - "clearance"
+          - "registration"
+          - "processing"
+          - "insurance"
+          - "security"
+          - "deposit"
+          - "unlock"
+          - "fine"
+          - "penalty"
+          - "शुल्क"
+          - "कर"
+          - "दंड"
+        max_gap: 6
+        ordered: false
+        same_sentence: true
+        not_near: ["treasurer", "society", "maintenance", "college", "school", "tuition", "exam", "semester", "library", "lic", "official", "app or"]
+        not_near_gap: 6
+      - a:
+          - "mistake"
+          - "mistakenly"
+          - "accidentally"
+          - "wrongly"
+          - "erroneously"
+          - "galti"
+          - "galti se"
+          - "गलती"
+          - "गलती से"
+          - "भूल से"
+          - "चुकून"
+          - "चुकीने"
+        b:
+          - "return"
+          - "back"
+          - "refund"
+          - "wapas"
+          - "lautao"
+          - "वापस"
+          - "लौटा"
+          - "परत"
+        max_gap: 16
+        ordered: false
+        same_sentence: false
+      - a:
+          - "send"
+          - "transfer"
+          - "remit"
+          - "bhejo"
+          - "पाठवा"
+          - "भेजें"
+          - "ट्रांसफर"
+          - "pay"
+        b:
+          - "upi"
+          - "gpay"
+          - "google pay"
+          - "phonepe"
+          - "paytm"
+          - "rbi account"
+          - "safe account"
+          - "verification account"
+          - "bank details"
+          - "यूपीआई"
+        max_gap: 6
+        ordered: false
+        same_sentence: true
+        not_near: ["debited", "credited", "vpa", "dinner", "lunch", "cab", "uber", "swiggy", "zomato", "split", "movie", "tickets", "treasurer", "maintenance", "branch", "app or", "salary"]
+        not_near_gap: 8
+    regexes:
+      - "(?:mistake|accidentally|wrongly|galti(?:\\s+se)?|गलती(?:\\s+से)?|चुकून).{0,100}(?:return|send\\s+back|transfer\\s+back|wapas|वापस|परत)"
+      - "\\b(?:send|transfer|pay|bhejo|पाठवा|भेजें)\\b.{0,35}(?:rbi|safe|verification)\\s+(?:bank\\s+)?account\\b"
+
+  - id: "channel.anomaly"
+    kind: "channel"
+    title: "Suspicious personal handle, mobile number, or unverified payment channel"
+    weight: 30
+    regexes:
+      - "(?:mistake|accidentally|wrongly|galti(?:\\s+se)?|गलती(?:\\s+se)?|चुकून).{0,100}(?:[a-z0-9._-]+@(?:okaxis|okicici|oksbi|okhdfcbank|paytm|ybl|ibl|axl|upi|fbl|apl|icici|sbi|axisbank)|\\bupi[_ ]?\\d+\\b|(?:\\+91[\\s-]?)?[6-9]\\d{9}|\\bphone[_ ]?\\d+\\b|\\b(?:is|this|my)\\s+(?:number|upi)\\b)"
+      - "(?:urgent(?:ly)?|turant|jaldi|loan|prize|lottery|reward|kyc|verification|customs|refund|parcel|clearance|transfer|send|bhejo|पाठवा|भेजें|वापस|परत).{0,45}(?:[a-z0-9._-]+@(?:okaxis|okicici|oksbi|okhdfcbank|paytm|ybl|ibl|axl|upi|fbl|apl|axisbank)|\\bupi[_ ]?\\d+\\b)"
