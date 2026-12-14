@@ -6,11 +6,14 @@ setup:
 	cd frontend && pnpm install
 
 dev:
-	@echo "Start backend and frontend dev servers"
-	$(MAKE) -j2 dev-backend dev-frontend
+	@echo "Start backend, worker, and frontend dev servers"
+	$(MAKE) -j3 dev-backend dev-worker dev-frontend
 
 dev-backend:
 	cd backend && uv run uvicorn scamhunter.main:app --reload --host 127.0.0.1 --port 8000
+
+dev-worker:
+	cd backend && uv run arq scamhunter.worker.WorkerSettings
 
 dev-frontend:
 	cd frontend && pnpm dev
