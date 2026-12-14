@@ -69,3 +69,40 @@ def test_smoke_helpers_and_runner_offline() -> None:
     assert report.ok is True
     assert report.rss_mb == 112.4
     assert len(report.checks) == 7
+
+
+def test_dockerfile_copy_sources_not_excluded_by_dockerignore() -> None:
+    import fnmatch
+    from pathlib import Path
+
+    repo = Path(__file__).resolve().parents[3]
+    dockerfile = (repo / "backend" / "Dockerfile").read_text(encoding="utf-8")
+    rules = [
+        line.strip()
+        for line in (repo / ".dockerignore").read_text(encoding="utf-8").splitlines()
+        if line.strip() and not line.strip().startswith("#")
+    ]
+
+    def is_ignored(rel: str) -> bool:
+        ignored = False
+        for rule in rules:
+            neg = rule.startswith("!")
+            pat = rule[1:] if neg else rule
+            if fnmatch.fnmatch(rel, pat) or rel == pat or rel.startswith(f"{pat.rstrip('/')}/"):
+                ignored = not neg
+        return ignored
+
+    for line in dockerfile.splitlines():
+        stripped = line.strip()
+        if not stripped.startswith("COPY ") or "--from=" in stripped:
+            continue
+        tokens = [tok for tok in stripped.split()[1:] if not tok.startswith("--")]
+        for src in tokens[:-1]:
+            src_path = repo / src
+            assert src_path.exists(), f"Missing Dockerfile COPY source: {src}"
+            parts = Path(src).parts
+            for idx in range(1, len(parts)):
+                parent = "/".join(parts[:idx])
+                # Directory-level ignore without `/*` drops children before `!` exceptions.
+                assert parent not in rules, f"Parent {parent} in .dockerignore blocks {src}"
+            assert not is_ignored(src), f"Dockerfile COPY source {src} is excluded by .dockerignore"
