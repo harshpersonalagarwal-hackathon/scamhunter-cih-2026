@@ -134,24 +134,13 @@ def _append_unofficial_url_evidence(
         )
         evidences.append(
             _ev(
-                "url.channel_anomaly",
-                "Channel anomaly: sensitive action hosted on unverified domain",
-                (
-                    f"Unofficial{' hyphenated' if is_hyphenated else ''} domain `{decoded_host}` "
-                    f"hosts {', '.join(kw_hits)} pages."
-                ),
-                25,
-            )
-        )
-        evidences.append(
-            _ev(
                 "channel.anomaly",
                 "Channel anomaly: sensitive action hosted on unverified domain",
                 (
                     f"Unofficial{' hyphenated' if is_hyphenated else ''} domain `{decoded_host}` "
                     f"hosts {', '.join(kw_hits)} pages."
                 ),
-                0,
+                25,
             )
         )
     else:

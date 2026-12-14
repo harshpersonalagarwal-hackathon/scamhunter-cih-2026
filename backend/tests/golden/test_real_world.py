@@ -75,12 +75,16 @@ def test_a27_kyc_pan_unofficial_link_regression() -> None:
     assert res.verdict == Verdict.SUSPICIOUS
     assert res.score >= 80
     assert "url.sensitive_keywords" in fired_ids
-    assert "url.channel_anomaly" in fired_ids
-    assert "rule.claim_or_threat_plus_unofficial_link" in fired_ids
-    assert "phrase.kyc_expiry" in fired_ids
-    assert "phrase.account_threat" in fired_ids
-    assert "phrase.urgency_secrecy" in fired_ids
-    assert "claim.bank_kyc_pan" in hints
+    assert "channel.anomaly" in hints
+    assert {
+        "rule.claim_plus_ask",
+        "rule.threat_plus_ask",
+        "rule.ask_plus_channel_anomaly",
+    } <= fired_ids
+    assert "claim.bank_wallet" in hints
+    assert "threat.consequence" in hints
+    assert "threat.urgency" in hints
+    assert "ask.click" in hints
 
 
 @pytest.mark.parametrize("case", _SET_B_CASES, ids=[c.case_id for c in _SET_B_CASES])

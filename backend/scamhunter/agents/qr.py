@@ -12,7 +12,7 @@ from scamhunter.intake.redact import redact_text
 from scamhunter.intake.text_norm import extract_urls
 from scamhunter.trust.brands import BrandRegistry, load_registry
 from scamhunter.trust.evidence import TrustEvidence
-from scamhunter.trust.phrases import analyze_scam_phrases
+from scamhunter.trust.signals import analyze_signals
 from scamhunter.trust.url_checks import analyze_url
 
 _MAX_QR_PAYLOADS = 10
@@ -218,6 +218,17 @@ def analyze_upi_payload(
                 confidence=1.0,
             )
         )
+        evidences.append(
+            TrustEvidence(
+                rule_hint="ask.receive_trap",
+                kind="ask",
+                title="UPI payment QR claims to receive money",
+                detail="Payment QR paired with refund, cashback, or prize story.",
+                weight_hint=0,
+                source="qr",
+                confidence=1.0,
+            )
+        )
 
     if safe_context.strip():
         payee_identity = f"{pn} {user_part}".lower()
@@ -233,6 +244,17 @@ def analyze_upi_payload(
                             f"Message mentions {brand_name}, while QR payee is '{display_pn}'."
                         ),
                         weight_hint=60,
+                        source="qr",
+                        confidence=1.0,
+                    )
+                )
+                evidences.append(
+                    TrustEvidence(
+                        rule_hint="channel.anomaly",
+                        kind="channel",
+                        title="Payee channel mismatches claimed institution",
+                        detail=(f"QR payee '{display_pn}' does not match claimed {brand_name}."),
+                        weight_hint=0,
                         source="qr",
                         confidence=1.0,
                     )
@@ -352,7 +374,7 @@ def analyze_qr_payloads(
                 if norm_url:
                     urls_found.append(norm_url)
                 evidences.extend(url_evs)
-            evidences.extend(analyze_scam_phrases(safe_payload))
+            evidences.extend(analyze_signals(safe_payload))
 
     masked_evidences = [
         TrustEvidence(

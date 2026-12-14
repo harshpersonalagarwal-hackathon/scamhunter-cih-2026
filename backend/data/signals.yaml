@@ -340,6 +340,9 @@ families:
           - "खाता"
           - "खाते"
           - "बँक"
+          - "kyc"
+          - "केवाईसी"
+          - "केवायसी"
         b:
           - "blocked"
           - "suspended"
@@ -366,7 +369,7 @@ families:
         same_sentence: true
     regexes:
       - "(?:बिजली|वीज).{0,35}(?:काट\\s+द(?:ी|या)|काटा\\s+जाएगा|कटेगी|खंडित|बंद\\s+(?:होणार|किया\\s+जाएगा|हो\\s+जाएगा))"
-      - "(?:खाता|खाते|सिम|नंबर).{0,30}(?:बंद\\s+(?:हो|किया|होणार)|ब्लॉक)"
+      - "(?:खाता|खाते|सिम|नंबर|केवाईसी|केवायसी).{0,30}(?:बंद\\s+(?:हो|किया|होणार)|ब्लॉक)"
       - "\\b(?:on\\s+hold|frozen|suspended|deactivated|disconnected)\\b"
 
   - id: "threat.urgency"
@@ -420,6 +423,13 @@ families:
         max_gap: 6
         ordered: false
         same_sentence: true
+      - a: ["claim", "apply", "contact", "message", "dm", "chat", "ping", "msg", "reach", "reply", "send", "क्लेम", "संपर्क", "मॅसेज", "मैसेज"]
+        b: ["whatsapp", "telegram", "व्हाट्सएप", "टेलीग्राम", "व्हॉट्सअॅप"]
+        max_gap: 5
+        ordered: false
+        same_sentence: true
+        not_near: ["order", "delivery", "support", "friend"]
+        not_near_gap: 5
     regexes:
       - "\\b(?:call|dial|contact|whatsapp|telegram|message|officer|helpline|advisor|adviser|hr|sampark|talk|speak|sadh)\\b.{0,35}(?:(?:\\+91[\\s-]?)?[6-9]\\d{9}|\\bphone[_ ]?\\d+\\b)"
       - "(?:(?:\\+91[\\s-]?)?[6-9]\\d{9}|\\bphone[_ ]?\\d+\\b).{0,28}\\b(?:par|var|pe|ko|se|call|whatsapp|contact|sampark|baat|sadh)\\b"
@@ -543,6 +553,13 @@ families:
         same_sentence: true
         not_near: ["debited", "credited", "vpa", "dinner", "lunch", "cab", "uber", "swiggy", "zomato", "split", "movie", "tickets", "treasurer", "maintenance", "branch", "app or", "salary", "mutual fund", "sip"]
         not_near_gap: 8
+      - a: ["processing", "registration", "unlock", "clearance", "release", "verification", "refundable", "joining", "activation"]
+        b: ["fee", "fees", "charge", "charges", "deposit"]
+        max_gap: 2
+        ordered: true
+        same_sentence: true
+        not_near: ["university", "college", "school", "semester", "exam", "tuition", "hostel", "portal", "library", "debited", "credited", "invoice", "receipt", "annual"]
+        not_near_gap: 10
     regexes:
       - "(?:mistake|accidentally|wrongly|galti(?:\\s+se)?|गलती(?:\\s+से)?|चुकून).{0,100}(?:return|send\\s+back|transfer\\s+back|wapas|वापस|परत)"
       - "\\b(?:send|transfer|pay|deposit|bhejo|पाठवा|भेज\\w*)\\b.{0,35}(?:rbi|safe|verification|institutional|vip)\\s+(?:bank\\s+|trading\\s+)?account\\b"
@@ -587,10 +604,12 @@ families:
       - "वीडियो कॉल चालू"
     windows:
       - a: ["not", "dont", "mat", "न", "नका", "नको", "मत"]
-        b: ["tell", "share", "inform", "batao", "batana", "saanga", "बताएं", "बताओ", "सांगू"]
+        b: ["tell", "inform", "mention", "discuss", "batao", "batana", "saanga", "बताएं", "बताओ", "सांगू"]
         max_gap: 3
         ordered: false
         same_sentence: true
+        not_near: ["otp", "pin", "cvv", "password", "passcode", "code"]
+        not_near_gap: 6
       - a: ["kisi", "ghar", "family", "anyone", "pariwar", "परिवार", "घर", "घरी", "कुटुंबाला", "कोणालाही"]
         b: ["mat batana", "mat batao", "न बताएं", "सांगू नका", "dont tell", "not tell"]
         max_gap: 5
@@ -797,6 +816,10 @@ families:
           - "कस्टम"
           - "आरटीओ"
           - "आयकर"
+          - "साइबर सेल"
+          - "साइबर क्राइम"
+          - "ईडी"
+          - "आरबीआई"
         b:
           - "registered"
           - "approved"
@@ -818,12 +841,20 @@ families:
           - "bond"
           - "duty"
           - "held"
+          - "speaking"
+          - "calling"
           - "स्वीकृत"
           - "अधिकारी"
           - "वारंट"
           - "गिरफ्तारी"
           - "क्लेम"
           - "खाते"
+          - "बोल रहा"
+          - "बोल रही"
+          - "साइबर"
+          - "सेल"
+          - "अरेस्ट"
+          - "अटक"
         max_gap: 6
         ordered: false
         same_sentence: true
@@ -832,6 +863,7 @@ families:
     regexes:
       - "\\b(?:mumbai\\s+police|delhi\\s+police|cyber\\s+crime|crime\\s+branch|enforcement\\s+directorate|income\\s+tax\\s+refund|e-?challan|traffic\\s+challan)\\b"
       - "\\bsebi[- ]?(?:approved|registered)\\b(?![^.!?\n]*(?:advisory|beware|unregistered))"
+      - "(?:सीबीआई|आरबीआई|ईडी|मुंबई\\s+पुलिस|दिल्ली\\s+पुलिस).{0,25}(?:साइबर|पुलिस|बोल\\s+रह|अधिकारी|विभाग|से)"
 
   - id: "claim.bank_wallet"
     kind: "claim"

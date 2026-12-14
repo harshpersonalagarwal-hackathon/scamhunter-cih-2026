@@ -240,8 +240,9 @@ async def test_call_scripts_suite__call_01_to_call_08(api_client: AsyncClient) -
     r1 = await submit_text((CALL_DIR / "call_digital_arrest_en_01.txt").read_text(encoding="utf-8"))
     assert r1["verdict"] == "SUSPICIOUS"
     hints_r1 = {ev["rule_hint"] for ev in r1["evidence_items"]}  # type: ignore[index]
-    assert "phrase.digital_arrest" in hints_r1
-    assert "phrase.urgency_secrecy" in hints_r1  # "Do not tell your family" (CALL-05)
+    assert "claim.authority" in hints_r1
+    assert "threat.consequence" in hints_r1
+    assert "threat.secrecy" in hints_r1  # "Do not tell your family" (CALL-05)
 
     r2 = await submit_text((CALL_DIR / "call_digital_arrest_hi_01.txt").read_text(encoding="utf-8"))
     assert r2["verdict"] == "SUSPICIOUS"
@@ -254,10 +255,9 @@ async def test_call_scripts_suite__call_01_to_call_08(api_client: AsyncClient) -
 
     r6 = await submit_text((CALL_DIR / "call_bank_screenshare_01.txt").read_text(encoding="utf-8"))
     assert r6["verdict"] == "SUSPICIOUS"
-    assert any(
-        ev["rule_hint"] == "phrase.screen_share"
-        for ev in r6["evidence_items"]  # type: ignore[index]
-    )
+    hints_r6 = {ev["rule_hint"] for ev in r6["evidence_items"]}  # type: ignore[index]
+    assert "ask.install" in hints_r6
+    assert "ask.secret" in hints_r6
 
     # CALL-07: screenshot of transcript yields same verdict as text.
     transcript_text = (CALL_DIR / "call_digital_arrest_en_01.txt").read_text(encoding="utf-8")
