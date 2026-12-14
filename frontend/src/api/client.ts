@@ -56,19 +56,37 @@ async function safe_fetch(
   }
 }
 
-export async function create_text_check(
-  text: string,
-  lang: UiLanguage,
+export interface CreateCheckInput {
+  text?: string;
+  file?: File | null;
+  lang: UiLanguage;
+}
+
+export async function create_check(
+  input: CreateCheckInput,
   on_slow?: () => void,
 ): Promise<CheckCreateResponse> {
   const form = new FormData();
-  form.append("text", text);
-  form.append("lang", lang);
+  if (input.text && input.text.trim()) {
+    form.append("text", input.text);
+  }
+  if (input.file) {
+    form.append("file", input.file);
+  }
+  form.append("lang", input.lang);
   const resp = await safe_fetch("/api/checks", { method: "POST", body: form }, on_slow);
   if (!resp.ok) {
     return parse_error(resp);
   }
   return (await resp.json()) as CheckCreateResponse;
+}
+
+export async function create_text_check(
+  text: string,
+  lang: UiLanguage,
+  on_slow?: () => void,
+): Promise<CheckCreateResponse> {
+  return create_check({ text, lang }, on_slow);
 }
 
 export async function start_demo_scenario(

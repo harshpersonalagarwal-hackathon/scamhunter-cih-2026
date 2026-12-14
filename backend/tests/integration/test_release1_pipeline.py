@@ -21,7 +21,7 @@ async def test_health_reports_version_rss_and_inline_queue__dep_02__dep_08(
 ) -> None:
     cfg = test_settings.model_copy(
         update={
-            "app_version": "0.1.0",
+            "app_version": "0.2.0",
             "queue": "inline",
             "cors_origins": "https://harsh.github.io",
         }
@@ -46,7 +46,7 @@ async def test_health_reports_version_rss_and_inline_queue__dep_02__dep_08(
         resp = await client.get("/api/health")
         assert resp.status_code == 200
         body = resp.json()
-        assert body["version"] == "0.1.0"
+        assert body["version"] == "0.2.0"
         assert body["queue"] == "inline"
         assert isinstance(body["rss_mb"], float)
         assert body["rss_mb"] > 0.0

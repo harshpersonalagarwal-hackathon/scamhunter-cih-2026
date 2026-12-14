@@ -8,7 +8,7 @@ from scamhunter.db import normalize_database_url
 
 
 def test_package_version_is_set() -> None:
-    assert __version__ == "0.1.0"
+    assert __version__ == "0.2.0"
 
 
 def test_normalize_database_url_converts_postgres_schemes() -> None:
@@ -50,7 +50,7 @@ def test_smoke_helpers_and_runner_offline() -> None:
         if request.url.path == "/api/health":
             return httpx.Response(
                 200,
-                json={"status": "ok", "version": "0.1.0", "db": "ok", "rss_mb": 112.4},
+                json={"status": "ok", "version": "0.2.0", "db": "ok", "ocr": "ok", "rss_mb": 112.4},
             )
         if request.method == "POST" and request.url.path.startswith("/api/demo/scenarios/"):
             return httpx.Response(202, json={"check_id": "11111111-1111-4111-8111-111111111111"})
@@ -63,7 +63,7 @@ def test_smoke_helpers_and_runner_offline() -> None:
         report = run_smoke_checks(
             app_url,
             "https://api.example.test",
-            expected_version="0.1.0",
+            expected_version="0.2.0",
             transport=httpx.MockTransport(handler),
         )
     assert report.ok is True

@@ -203,6 +203,36 @@ rules:
     hard: false
     reason_key: "phrase_payment_ask"
 
+  - id: "qr.upi_pay_refund_story"
+    when: "'qr.upi_pay_refund_story' in evidence_hints"
+    weight: 65
+    hard: true
+    reason_key: "qr_upi_pay_refund_story"
+
+  - id: "qr.payee_brand_mismatch"
+    when: "'qr.payee_brand_mismatch' in evidence_hints"
+    weight: 60
+    hard: false
+    reason_key: "qr_payee_brand_mismatch"
+
+  - id: "qr.large_amount"
+    when: "'qr.large_amount' in evidence_hints"
+    weight: 35
+    hard: false
+    reason_key: "qr_large_amount"
+
+  - id: "qr.non_upi_scheme"
+    when: "'qr.non_upi_scheme' in evidence_hints"
+    weight: 15
+    hard: false
+    reason_key: "qr_non_upi_scheme"
+
+  - id: "analysis.incomplete"
+    when: "'analysis_incomplete' in evidence_hints"
+    weight: 0
+    hard: false
+    reason_key: "analysis_incomplete"
+
   - id: "trust.bank_in"
     when: "'trust.bank_in' in evidence_hints and not incomplete"
     weight: -15

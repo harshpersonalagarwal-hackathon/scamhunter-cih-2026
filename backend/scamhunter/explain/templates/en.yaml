@@ -3,6 +3,7 @@ summaries:
   NO_STRONG_EVIDENCE: "No strong scam signals were found. Still verify the sender independently before acting."
   INCONCLUSIVE: "Not enough clear information to finish checking. Share more text or a clearer screenshot."
   INCONCLUSIVE_SHORT: "There is not enough readable text to check. Paste the full message or link."
+  INCONCLUSIVE_IMAGE_EMPTY: "We could not read any text from this image. Upload a clearer screenshot or paste the text."
 
 next_steps:
   SUSPICIOUS:
@@ -57,3 +58,8 @@ reasons:
   trust_bank_in: "The web link matches the reserved .bank.in Indian banking domain structure."
   trust_gov_in: "The web link matches the reserved .gov.in Indian government domain structure."
   trust_trai_govt: "The SMS sender ID uses the -G government category suffix."
+  qr_upi_pay_refund_story: "This payment QR asks to send money while claiming you will receive a refund."
+  qr_payee_brand_mismatch: "The UPI payee name on the QR does not match the claimed brand."
+  qr_large_amount: "The QR requests an unusually large UPI payment amount."
+  qr_non_upi_scheme: "The QR triggers a phone call or external action instead of a normal payment."
+  analysis_incomplete: "Some text, screenshot, or QR details could not be read cleanly."

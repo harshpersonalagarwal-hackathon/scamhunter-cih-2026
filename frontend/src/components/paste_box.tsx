@@ -1,6 +1,15 @@
 import { Link2, Search } from "lucide-react";
-import { type FormEvent, type KeyboardEvent, useMemo, useState } from "react";
+import {
+  type ClipboardEvent,
+  type FormEvent,
+  type KeyboardEvent,
+  type ReactNode,
+  useMemo,
+  useState,
+} from "react";
 import { useTranslation } from "react-i18next";
+
+import { extract_clipboard_file } from "../utils/clipboard_file";
 
 const MAX_TEXT_CHARS = 20000;
 const LINK_DETECT_RE =
@@ -8,11 +17,21 @@ const LINK_DETECT_RE =
 
 export interface PasteBoxProps {
   submitting: boolean;
+  allow_empty_text?: boolean;
   server_error?: string | null;
+  attachment_slot?: ReactNode;
+  on_image_paste?: (file: File) => void;
   on_submit: (text: string) => void;
 }
 
-export function PasteBox({ submitting, server_error, on_submit }: PasteBoxProps) {
+export function PasteBox({
+  submitting,
+  allow_empty_text = false,
+  server_error,
+  attachment_slot,
+  on_image_paste,
+  on_submit,
+}: PasteBoxProps) {
   const { t } = useTranslation();
   const [text, set_text] = useState("");
   const [local_error, set_local_error] = useState<string | null>(null);
@@ -23,7 +42,7 @@ export function PasteBox({ submitting, server_error, on_submit }: PasteBoxProps)
 
   const trigger_submit = () => {
     const trimmed = text.trim();
-    if (!trimmed) {
+    if (!trimmed && !allow_empty_text) {
       set_local_error(t("empty_input_error"));
       return;
     }
@@ -44,6 +63,18 @@ export function PasteBox({ submitting, server_error, on_submit }: PasteBoxProps)
     if ((evt.metaKey || evt.ctrlKey) && evt.key === "Enter") {
       evt.preventDefault();
       trigger_submit();
+    }
+  };
+
+  const handle_textarea_paste = (evt: ClipboardEvent<HTMLTextAreaElement>) => {
+    if (!on_image_paste) {
+      return;
+    }
+    const pasted = extract_clipboard_file(evt);
+    if (pasted && pasted.size > 0) {
+      evt.preventDefault();
+      set_local_error(null);
+      on_image_paste(pasted);
     }
   };
 
@@ -77,9 +108,10 @@ export function PasteBox({ submitting, server_error, on_submit }: PasteBoxProps)
           }
         }}
         onKeyDown={handle_key_down}
+        onPaste={handle_textarea_paste}
         placeholder={t("paste_placeholder")}
-        rows={6}
-        className="min-h-[140px] w-full rounded-xl border border-line bg-canvas p-3.5 text-base text-ink placeholder:text-muted focus:border-brand-700 focus:outline-none"
+        rows={5}
+        className="min-h-[120px] w-full rounded-xl border border-line bg-canvas p-3.5 text-base text-ink placeholder:text-muted focus:border-brand-700 focus:outline-none"
       />
 
       {active_error && (
@@ -87,6 +119,8 @@ export function PasteBox({ submitting, server_error, on_submit }: PasteBoxProps)
           {active_error}
         </p>
       )}
+
+      {attachment_slot && <div className="mt-4">{attachment_slot}</div>}
 
       <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
         <span className="font-mono text-xs tabular-nums text-muted">

@@ -54,7 +54,7 @@ def is_enough_text(text: str, has_urls: bool = False) -> bool:
         return False
     alnum_count = sum(1 for ch in cleaned if unicodedata.category(ch).startswith(("L", "N")))
     words = [w for w in re.split(r"\s+", cleaned) if any(c.isalnum() for c in w)]
-    return alnum_count >= 6 and (len(words) >= 2 or alnum_count >= 12)
+    return alnum_count >= 18 and len(words) >= 4
 
 
 def _refang_text(text: str) -> tuple[str, int]:

@@ -16,8 +16,11 @@ from scamhunter.config import Settings, get_settings
 from scamhunter.db import build_engine, build_session_factory, ping_db
 from scamhunter.engine.fuse import load_rules
 from scamhunter.events import EventNotifier
-from scamhunter.logging import configure_logging
+from scamhunter.intake.ocr import check_tesseract_langs
+from scamhunter.logging import configure_logging, get_logger
 from scamhunter.worker import create_arq_pool
+
+log = get_logger(__name__)
 
 
 def _rate_limit_handler(_request: Request, _exc: Exception) -> Response:
@@ -45,6 +48,9 @@ def create_app(
     @asynccontextmanager
     async def lifespan(application: FastAPI) -> AsyncIterator[None]:
         load_rules(path=rules_path)
+        _, missing_ocr_langs = check_tesseract_langs()
+        if missing_ocr_langs:
+            log.warning("ocr.missing_languages", missing=missing_ocr_langs)
         active_engine = engine or build_engine(cfg.database_url)
         application.state.engine = active_engine
         application.state.session_factory = build_session_factory(active_engine)
