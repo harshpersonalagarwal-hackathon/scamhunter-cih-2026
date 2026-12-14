@@ -178,24 +178,55 @@ def _mask_verified_qr_regions(gray_png_bytes: bytes) -> bytes:
     return buf.tobytes() if ok_enc else gray_png_bytes
 
 
+def _projection_variance(fg_bitmap: np.ndarray, angle: float) -> float:
+    if angle == 0.0:
+        rotated = fg_bitmap
+    else:
+        sh, sw = fg_bitmap.shape[:2]
+        mat = cv2.getRotationMatrix2D((sw / 2.0, sh / 2.0), angle, 1.0)
+        rotated = cv2.warpAffine(fg_bitmap, mat, (sw, sh), flags=cv2.INTER_NEAREST, borderValue=0)
+    proj = rotated.sum(axis=1, dtype=np.float64)
+    return float(np.var(proj))
+
+
 def _deskew_gray(gray_arr: np.ndarray) -> np.ndarray:
-    """Correct small page/screen tilt (1.2-12 deg) before OCR without hurting upright UI shots."""
-    _, fg = cv2.threshold(gray_arr, 0, 255, cv2.THRESH_BINARY_INV + cv2.THRESH_OTSU)
-    coords = np.column_stack(np.where(fg > 0))
-    total_px = gray_arr.shape[0] * gray_arr.shape[1]
-    if len(coords) < 200 or len(coords) > int(total_px * 0.6):
-        return gray_arr
-    # Compute small orientation adjustment relative to horizontal lines.
-    rect = cv2.minAreaRect(coords[:, ::-1].astype(np.float32))
-    angle = float(rect[-1])
-    if angle > 45.0:
-        angle -= 90.0
-    elif angle < -45.0:
-        angle += 90.0
-    if not (1.2 <= abs(angle) <= 12.0):
-        return gray_arr
+    """Correct real page tilt (1.2-10 deg) via projection variance without skewing flat shots."""
     h, w = gray_arr.shape[:2]
-    mat = cv2.getRotationMatrix2D((w / 2.0, h / 2.0), angle, 1.0)
+    scale = min(1.0, 560.0 / max(h, w))
+    small_w = max(1, int(round(w * scale)))
+    small_h = max(1, int(round(h * scale)))
+    small = cv2.resize(gray_arr, (small_w, small_h), interpolation=cv2.INTER_AREA)
+    _, fg = cv2.threshold(small, 0, 255, cv2.THRESH_BINARY_INV + cv2.THRESH_OTSU)
+    fg_px = int(np.count_nonzero(fg))
+    if fg_px < 40 or fg_px > int(fg.size * 0.6):
+        return gray_arr
+
+    zero_score = _projection_variance(fg, 0.0)
+    if zero_score <= 0.0:
+        return gray_arr
+
+    coarse_angles = (-8.0, -6.0, -5.0, -4.0, -3.0, -2.0, -1.5, 1.5, 2.0, 3.0, 4.0, 5.0, 6.0, 8.0)
+    best_angle = 0.0
+    best_score = zero_score
+    for candidate in coarse_angles:
+        score = _projection_variance(fg, candidate)
+        if score > best_score:
+            best_score = score
+            best_angle = candidate
+
+    # Require a decisive horizontal-line sharpness gain over 0 deg so flat UI shots never warp.
+    if abs(best_angle) < 1.2 or best_score <= zero_score * 1.15:
+        return gray_arr
+
+    for delta in (-0.8, -0.4, 0.4, 0.8):
+        refined = best_angle + delta
+        if 1.2 <= abs(refined) <= 10.0:
+            score = _projection_variance(fg, refined)
+            if score > best_score:
+                best_score = score
+                best_angle = refined
+
+    mat = cv2.getRotationMatrix2D((w / 2.0, h / 2.0), best_angle, 1.0)
     return cv2.warpAffine(
         gray_arr,
         mat,
@@ -264,14 +295,19 @@ def preprocess_image(source: bytes | Path) -> PreprocessedImage:
     gray_arr = np.asarray(gray, dtype=np.uint8)
     if is_dark:
         inverted = 255 - gray_arr
-        gray_arr = cv2.adaptiveThreshold(
-            inverted,
-            255,
-            cv2.ADAPTIVE_THRESH_GAUSSIAN_C,
-            cv2.THRESH_BINARY,
-            35,
-            11,
-        )
+        p10, p95 = np.percentile(inverted, (10, 95))
+        if (p95 - p10) < 90:
+            gray_arr = cv2.adaptiveThreshold(
+                inverted,
+                255,
+                cv2.ADAPTIVE_THRESH_GAUSSIAN_C,
+                cv2.THRESH_BINARY,
+                35,
+                11,
+            )
+        else:
+            # Preserve smooth anti-aliased glyphs on high-contrast dark UI screenshots.
+            gray_arr = inverted
     gray_arr = _deskew_gray(gray_arr)
     gray_out = Image.fromarray(gray_arr, mode="L")
 

@@ -185,3 +185,30 @@ def test_small_image_upscales_to_1500_deskews_and_strips_chat_chrome() -> None:
     assert len(bubbles) == 1
     assert bubbles[0].confidence == 90.0
     assert np.isclose(mean_c, 90.0)
+
+
+def test_upright_dark_mode_ui_shot_is_not_skewed_and_preserves_lines() -> None:
+    import io
+
+    img = Image.new("RGB", (360, 420), (11, 20, 26))
+    draw = ImageDraw.Draw(img)
+    draw.rectangle([0, 0, 359, 44], fill=(31, 44, 52))
+    draw.rounded_rectangle([14, 62, 344, 210], radius=12, fill=(32, 44, 51))
+    font = ImageFont.load_default(size=15)
+    draw.text(
+        (24, 78),
+        "HDFC Bank: Your KYC is pending.\nClick https://bit.ly/3hdfckyc now",
+        fill=(233, 237, 239),
+        font=font,
+    )
+    buf = io.BytesIO()
+    img.save(buf, format="PNG")
+
+    prep = preprocess_image(buf.getvalue())
+    assert prep.is_dark_mode is True
+    res = extract_text_from_image(prep)
+    assert not res.failed
+    lower = res.text.lower()
+    assert "hdfc bank" in lower
+    assert "kyc" in lower
+    assert "bit.ly" in lower
