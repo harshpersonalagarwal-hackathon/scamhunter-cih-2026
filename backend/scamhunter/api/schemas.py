@@ -109,6 +109,7 @@ class PackVerifyResponse(BaseModel):
     manifest_sha256: str | None = None
     expected_pdf_sha256: str | None = None
     pdf_sha256: str
+    warnings: list[str] = Field(default_factory=list)
 
 
 class AnalystQueueItem(BaseModel):

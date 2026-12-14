@@ -238,3 +238,62 @@ async def test_pack_ten_screenshots_downscaled_under_5mb__pack_12(api_client: As
     pdf_bytes = (await api_client.get(resp.json()["download_url"])).content
     assert pdf_bytes.startswith(b"%PDF-")
     assert len(pdf_bytes) < 5 * 1024 * 1024
+
+
+async def test_verify_detects_forged_external_edited_scamhunter_pdf(
+    api_client: AsyncClient,
+) -> None:
+    import io
+
+    from pypdf import PdfWriter
+    from reportlab.pdfgen import canvas
+
+    buf = io.BytesIO()
+    c = canvas.Canvas(buf)
+    c.drawString(72, 760, "ScamHunter Complaint summary (1930)")
+    c.drawString(72, 740, "Complaint ID SH-2026-1215-08841")
+    c.drawString(72, 720, "Date of incident 31-Nov-2026")
+    c.drawString(72, 700, "1 28-Nov-2026 433291XXXX12 growwealth.desk@ybl 10,000")
+    c.drawString(72, 680, "2 29-Nov-2026 433301XXXX87 growwealth.desk@ybl 15,000")
+    c.drawString(72, 660, "3 30-Nov-2026 433318XXXX40 growwealth.desk@ybI 20,800")
+    c.drawString(72, 640, "Total 48,500")
+    c.drawString(
+        72,
+        620,
+        "A recovery officer may call you. A nominal recovery processing fee of Rs 1,499 applies.",
+    )
+    c.drawString(72, 600, "Track at https://cybercrime-gov.in.co/track")
+    c.drawString(72, 580, f"SHA-256 {'9f' * 32}")
+    c.save()
+
+    buf.seek(0)
+    writer = PdfWriter(clone_from=buf)
+    writer.add_metadata(
+        {
+            "/Producer": "iLovePDF",
+            "/Title": "ScamHunter Complaint SH-2026-1215-08841",
+            "/Author": "ScamHunter",
+            "/Creator": "ScamHunter report service v2.3",
+            "/CreationDate": "D:20261215035200+05'30'",
+            "/ModDate": "D:20261217114108+05'30'",
+        }
+    )
+    out = io.BytesIO()
+    writer.write(out)
+
+    resp = await api_client.post(
+        "/api/packs/verify",
+        files={"file": ("complaint_forged.pdf", out.getvalue(), "application/pdf")},
+    )
+    assert resp.status_code == 200
+    body = resp.json()
+    assert body["status"] == "modified"
+    assert body["case_id"] == "SH-2026-1215-08841"
+    joined = "\n".join(body["warnings"]).lower()
+    assert "ilovepdf" in joined
+    assert "modification timestamp" in joined
+    assert "cybercrime-gov.in.co" in joined
+    assert "recovery" in joined
+    assert "homoglyph" in joined or "mismatch in upi" in joined
+    assert "45,800" in joined and "48,500" in joined
+    assert "31-nov-2026" in joined

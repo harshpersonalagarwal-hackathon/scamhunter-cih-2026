@@ -126,6 +126,9 @@ export const HI_TRANSLATIONS: Record<keyof typeof EN_TRANSLATIONS, string> = {
   verify_status_modified_title: "चेतावनी: पीडीएफ में बदलाव मिला",
   verify_status_modified_body:
     "इस फाइल में केस {{case_id}} का संदर्भ है, लेकिन इसके बाइट्स मूल पीडीएफ से अलग हैं।",
+  verify_status_modified_generic_body:
+    "यह पीडीएफ स्कैमहंटर रिपोर्ट होने का दावा करती है, लेकिन जांच में संपादन या छेड़छाड़ के संकेत मिले हैं।",
+  verify_warnings_title: "छेड़छाड़ और धोखाधड़ी के संकेत",
   verify_status_unknown_title: "अज्ञात पीडीएफ फाइल",
   verify_status_unknown_body: "यह पीडीएफ इस सर्वर पर बनाए गए किसी शिकायत पैक से मेल नहीं खाती।",
 

@@ -106,11 +106,29 @@ export function VerifyPage() {
                 {result.status === "match"
                   ? t("verify_status_match_body", { case_id: result.case_id ?? "" })
                   : result.status === "modified"
-                    ? t("verify_status_modified_body", { case_id: result.case_id ?? "" })
+                    ? result.case_id
+                      ? t("verify_status_modified_body", { case_id: result.case_id })
+                      : t("verify_status_modified_generic_body")
                     : t("verify_status_unknown_body")}
               </p>
             </div>
           </div>
+
+          {result.warnings && result.warnings.length > 0 && (
+            <div
+              data-testid="verify_warnings_list"
+              className="rounded-xl border border-verdict-suspicious-border bg-surface p-4 text-ink"
+            >
+              <p className="text-xs font-bold uppercase tracking-wide text-verdict-suspicious-fg">
+                {t("verify_warnings_title")}
+              </p>
+              <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm text-body">
+                {result.warnings.map((warning) => (
+                  <li key={warning}>{warning}</li>
+                ))}
+              </ul>
+            </div>
+          )}
 
           <HashBadge
             label={t("verify_uploaded_sha")}
