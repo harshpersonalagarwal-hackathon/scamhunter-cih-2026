@@ -71,7 +71,12 @@ def create_app(
 
         owned_redis = False
         active_redis = redis_client
-        if active_redis is None and manage_redis:
+        if (
+            active_redis is None
+            and manage_redis
+            and not application.state.inline_worker
+            and cfg.redis_url.strip()
+        ):
             active_redis = await create_arq_pool(cfg.redis_url)
             owned_redis = active_redis is not None
         application.state.redis_client = active_redis
