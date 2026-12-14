@@ -171,7 +171,7 @@ describe("Release 1 UI checks", () => {
       for (const val of Object.values(dict)) {
         expect(val.toLowerCase()).not.toMatch(/\bsafe\b/);
         expect(val).not.toContain("सुरक्षित");
-        expect(val).not.toContain("—");
+        expect(val).not.toContain("\u2014");
       }
     }
 
