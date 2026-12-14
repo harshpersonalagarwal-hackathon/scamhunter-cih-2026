@@ -47,6 +47,7 @@ jobs:
           cp -r docs assets _site/
           cp -r frontend/dist/* _site/app/
           cp _site/app/index.html _site/app/404.html
+          cp _site/app/index.html _site/404.html
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

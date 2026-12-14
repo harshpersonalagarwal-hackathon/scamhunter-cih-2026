@@ -31,7 +31,15 @@ def test_smoke_helpers_and_runner_offline() -> None:
         if request.url.path == "/scamhunter-cih-2026/":
             return httpx.Response(200, text="<html><h1>ScamHunter by MADHYANTRA</h1></html>")
         if request.url.path == "/scamhunter-cih-2026/app/":
-            return httpx.Response(200, text='<html><div id="root"></div></html>')
+            return httpx.Response(
+                200,
+                text=(
+                    '<html><div id="root"></div>'
+                    '<script src="/scamhunter-cih-2026/app/assets/app.js"></script></html>'
+                ),
+            )
+        if request.url.path == "/scamhunter-cih-2026/app/assets/app.js":
+            return httpx.Response(200, text='const api="https://api.example.test";')
         if request.url.path.startswith("/scamhunter-cih-2026/app/check/"):
             return httpx.Response(404, text='<html><div id="root"></div></html>')
         if request.method == "OPTIONS" and request.url.path == "/api/health":
