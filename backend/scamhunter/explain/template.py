@@ -6,6 +6,7 @@ import yaml
 
 from scamhunter.api.schemas import Verdict
 from scamhunter.engine.fuse import FiredRule
+from scamhunter.trust.evidence import TrustEvidence
 
 _TEMPLATES_DIR = Path(__file__).resolve().parent / "templates"
 
@@ -54,6 +55,7 @@ def render_template_explanation(
     lang: str = "en",
     *,
     short_input: bool = False,
+    evidence: Sequence[TrustEvidence] = (),
 ) -> ExplanationResult:
     """Render grounded verdict summary, reasons, and next steps from local YAML templates."""
     tpl = load_language_templates(lang)
@@ -63,13 +65,22 @@ def render_template_explanation(
     summary = tpl.summaries.get(summary_key) or tpl.summaries[verdict.value]
     steps = list(tpl.next_steps.get(verdict.value, ()))
 
+    large_amount_title = next(
+        (ev.title for ev in evidence if ev.rule_hint == "qr.large_amount"),
+        "",
+    )
+
     reasons: list[str] = []
     seen: set[str] = set()
     for rule in fired_rules:
         text = tpl.reasons.get(rule.reason_key)
-        if text and text not in seen:
-            seen.add(text)
-            reasons.append(text)
+        if text:
+            if rule.reason_key == "qr_large_amount" and "(Rs " in large_amount_title:
+                amt_tag = "(" + large_amount_title.split("(", 1)[1]
+                text = f"{text.rstrip('.')} {amt_tag}."
+            if text not in seen:
+                seen.add(text)
+                reasons.append(text)
         if len(reasons) >= 5:
             break
 
