@@ -115,9 +115,14 @@ async def test_multilingual_pipeline_outputs_requested_language(api_client: Asyn
         },
     )
     assert resp.status_code == 202
-    done = await _poll_check_done(api_client, resp.json()["check_id"])
+    check_id = resp.json()["check_id"]
+    done = await _poll_check_done(api_client, check_id)
     assert done["verdict"] == "SUSPICIOUS"
     assert any(ord(ch) >= 0x0900 and ord(ch) <= 0x097F for ch in str(done["summary"]))
+
+    mr_resp = await api_client.get(f"/api/checks/{check_id}?lang=mr")
+    assert mr_resp.status_code == 200
+    assert any("फसवणुकी" in str(mr_resp.json()["summary"]) for _ in [1])
 
 
 async def test_demo_text_scenarios_produce_suspicious_verdict__dep_03(

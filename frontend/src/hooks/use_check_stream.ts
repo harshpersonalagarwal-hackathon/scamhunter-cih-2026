@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 
 import { ApiError, api_url, fetch_check_result } from "../api/client";
-import type { CheckEvent, CheckResultResponse } from "../api/types";
+import type { CheckEvent, CheckResultResponse, UiLanguage } from "../api/types";
 
 export interface CheckStreamState {
   result: CheckResultResponse | null;
@@ -13,6 +14,8 @@ export interface CheckStreamState {
 }
 
 export function useCheckStream(check_id: string | undefined): CheckStreamState {
+  const { i18n } = useTranslation();
+  const ui_lang = ((i18n.language || "en").slice(0, 2) as UiLanguage) || "en";
   const [result, set_result] = useState<CheckResultResponse | null>(null);
   const [events, set_events] = useState<CheckEvent[]>([]);
   const [error, set_error] = useState<ApiError | null>(null);
@@ -35,11 +38,15 @@ export function useCheckStream(check_id: string | undefined): CheckStreamState {
 
     const load_final = async () => {
       try {
-        const data = await fetch_check_result(check_id, () => {
-          if (!cancelled) {
-            set_is_waking(true);
-          }
-        });
+        const data = await fetch_check_result(
+          check_id,
+          () => {
+            if (!cancelled) {
+              set_is_waking(true);
+            }
+          },
+          ui_lang,
+        );
         if (cancelled) {
           return;
         }
@@ -74,11 +81,15 @@ export function useCheckStream(check_id: string | undefined): CheckStreamState {
 
     void (async () => {
       try {
-        const initial = await fetch_check_result(check_id, () => {
-          if (!cancelled) {
-            set_is_waking(true);
-          }
-        });
+        const initial = await fetch_check_result(
+          check_id,
+          () => {
+            if (!cancelled) {
+              set_is_waking(true);
+            }
+          },
+          ui_lang,
+        );
         if (cancelled) {
           return;
         }
@@ -133,7 +144,7 @@ export function useCheckStream(check_id: string | undefined): CheckStreamState {
         clearInterval(poll_timer);
       }
     };
-  }, [check_id, attempt]);
+  }, [check_id, attempt, ui_lang]);
 
   return { result, events, error, is_waking, using_polling, retry };
 }

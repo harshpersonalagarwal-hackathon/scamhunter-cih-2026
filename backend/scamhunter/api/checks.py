@@ -25,7 +25,9 @@ from scamhunter.api.schemas import (
     HealthResponse,
     Verdict,
 )
+from scamhunter.engine.fuse import FiredRule
 from scamhunter.events import stream_check_events
+from scamhunter.explain.template import render_template_explanation
 from scamhunter.intake.redact import redact_text
 from scamhunter.intake.text_norm import decode_text_bytes, normalize_whitespace
 from scamhunter.intake.upload import UploadError, validate_and_store_upload
@@ -43,7 +45,7 @@ async def default_ollama_probe(base_url: str) -> bool:
         async with httpx.AsyncClient(timeout=1.0) as client:
             resp = await client.get(f"{base_url.rstrip('/')}/api/tags")
             return resp.status_code == 200
-    except httpx.HTTPError:
+    except (httpx.HTTPError, OSError):
         return False
 
 
@@ -219,7 +221,11 @@ async def create_check(
 
 
 @router.get("/checks/{check_id}", response_model=CheckResultResponse)
-async def get_check(check_id: UUID, request: Request) -> CheckResultResponse:
+async def get_check(
+    check_id: UUID,
+    request: Request,
+    lang: Annotated[str | None, Query()] = None,
+) -> CheckResultResponse:
     try:
         async with request.app.state.session_factory() as session:
             result = await session.execute(
@@ -235,6 +241,40 @@ async def get_check(check_id: UUID, request: Request) -> CheckResultResponse:
     if record is None:
         raise HTTPException(status_code=404, detail="Check not found")
 
+    summary = record.summary
+    reasons = list(record.reasons or [])
+    next_steps = list(record.next_steps or [])
+    fired_rules = [FiredRuleOut.model_validate(rule) for rule in (record.fired_rules or [])]
+
+    if (
+        lang in ("en", "hi", "mr")
+        and record.status == CheckStatus.DONE.value
+        and record.verdict is not None
+        and record.explainer_mode == "template"
+        and record.input_kind != "unknown"
+    ):
+        short_input = any(
+            item.rule_hint == "analysis_incomplete" and item.source == "intake"
+            for item in record.evidence_items
+        )
+        localized = render_template_explanation(
+            Verdict(record.verdict),
+            [
+                FiredRule(
+                    id=r.id,
+                    weight=r.weight,
+                    hard=r.hard,
+                    reason_key=r.reason_key,
+                )
+                for r in fired_rules
+            ],
+            lang=lang,
+            short_input=short_input,
+        )
+        summary = localized.summary
+        reasons = localized.reasons
+        next_steps = localized.next_steps
+
     return CheckResultResponse(
         check_id=record.id,
         status=CheckStatus(record.status),
@@ -243,11 +283,11 @@ async def get_check(check_id: UUID, request: Request) -> CheckResultResponse:
         masked_text=record.masked_text,
         verdict=Verdict(record.verdict) if record.verdict else None,
         score=record.score,
-        summary=record.summary,
-        reasons=list(record.reasons or []),
-        next_steps=list(record.next_steps or []),
+        summary=summary,
+        reasons=reasons,
+        next_steps=next_steps,
         checked=list(record.checked or []),
-        fired_rules=[FiredRuleOut.model_validate(rule) for rule in (record.fired_rules or [])],
+        fired_rules=fired_rules,
         evidence_items=[
             EvidenceOut(
                 rule_hint=item.rule_hint,

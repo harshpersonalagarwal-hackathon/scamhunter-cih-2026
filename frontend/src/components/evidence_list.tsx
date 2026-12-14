@@ -59,7 +59,7 @@ export function EvidenceList({ reasons, checked, evidence_items }: EvidenceListP
                       type="button"
                       aria-expanded={is_open}
                       onClick={() => toggle_item(idx)}
-                      className="hover:bg-brand-100/50 inline-flex min-h-[44px] items-center gap-1 rounded-lg px-2.5 text-xs font-semibold text-brand-700"
+                      className="inline-flex min-h-[44px] items-center gap-1 rounded-lg px-2.5 text-xs font-semibold text-brand-700 hover:bg-brand-100"
                     >
                       {is_open ? t("evidence_hide_details") : t("evidence_show_details")}
                       {is_open ? (

@@ -90,8 +90,10 @@ export async function start_demo_scenario(
 export async function fetch_check_result(
   check_id: string,
   on_slow?: () => void,
+  lang?: UiLanguage,
 ): Promise<CheckResultResponse> {
-  const resp = await safe_fetch(`/api/checks/${encodeURIComponent(check_id)}`, {}, on_slow);
+  const query = lang ? `?lang=${encodeURIComponent(lang)}` : "";
+  const resp = await safe_fetch(`/api/checks/${encodeURIComponent(check_id)}${query}`, {}, on_slow);
   if (!resp.ok) {
     return parse_error(resp);
   }

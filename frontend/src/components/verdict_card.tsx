@@ -42,9 +42,9 @@ export function VerdictCard({ verdict, score, summary, cached }: VerdictCardProp
       role="status"
       aria-live="polite"
       data-verdict={verdict}
-      initial={{ opacity: 0, y: 6 }}
+      initial={{ opacity: 0.94, y: 4 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.18 }}
+      transition={{ duration: 0.14 }}
       className={`rounded-2xl border p-6 ${variant.container}`}
     >
       <div className="flex flex-wrap items-start justify-between gap-4">
