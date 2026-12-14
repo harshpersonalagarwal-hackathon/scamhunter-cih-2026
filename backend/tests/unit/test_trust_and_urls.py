@@ -81,32 +81,36 @@ def test_header_without_suffix_produces_weak_signal__tr_10() -> None:
 
 def test_digital_arrest_phrases_hindi__tr_19() -> None:
     hints = _hints("मैं सीबीआई साइबर सेल से बोल रहा हूँ, आप डिजिटल अरेस्ट में हैं।")
-    assert "phrase.digital_arrest" in hints
+    assert "claim.authority" in hints
+    assert "threat.consequence" in hints
 
 
 def test_investment_group_phrases_english__tr_20() -> None:
     hints = _hints("Join VIP stock tips for daily guaranteed profit with payout proof")
-    assert "phrase.investment_group" in hints
+    assert "lure.too_good" in hints
 
 
 def test_kyc_expiry_phrases_marathi__tr_21() -> None:
     hints = _hints("तुमचे केवायसी आज बंद होणार आहे. खाते वाचवण्यासाठी लगेच अपडेट करा.")
-    assert "phrase.kyc_expiry" in hints
+    assert "claim.bank_wallet" in hints
+    assert "threat.consequence" in hints
 
 
 def test_electricity_disconnection_threat__tr_22() -> None:
     hints = _hints("Your electricity connection will be disconnected tonight 9:30 PM.")
-    assert "phrase.electricity_threat" in hints
+    assert "claim.utility_telecom" in hints
+    assert "threat.consequence" in hints
 
 
 def test_parcel_customs_fee_phrase__tr_23() -> None:
     hints = _hints("Customs Alert: parcel is stuck at airport customs, pay clearance fee.")
-    assert "phrase.customs_parcel" in hints
+    assert "claim.courier" in hints
+    assert "ask.pay" in hints
 
 
 def test_part_time_task_scam_phrase__tr_24() -> None:
     hints = _hints("Part-time task: like 3 videos and earn Rs 1500 daily, complete prepaid task.")
-    assert "phrase.task_scam" in hints
+    assert "lure.too_good" in hints
 
 
 def test_benign_family_chat_mentioning_bank_no_phrase_evidence__tr_25() -> None:
@@ -312,3 +316,21 @@ def test_url_parser_never_raises__url_21(raw: str) -> None:
     norm, evs = analyze_url(raw, reg)
     assert isinstance(norm, str)
     assert isinstance(evs, list)
+
+
+def test_official_domain_label_bug_fixed_and_apk_url_flagged() -> None:
+    reg = load_registry(include_test=False)
+    _, ev_mahadiscom = analyze_url("https://www.mahadiscom.in", reg)
+    assert any(e.rule_hint == "trust.official_domain" for e in ev_mahadiscom)
+    assert not any(e.rule_hint == "trust.gov_in" for e in ev_mahadiscom)
+    assert all(".gov.in" not in e.title.lower() for e in ev_mahadiscom)
+
+    _, ev_apk = analyze_url("https://rto-portal.top/files/echallan.apk", reg)
+    apk_hints = {e.rule_hint for e in ev_apk}
+    assert "ask.install" in apk_hints
+    assert "channel.anomaly" in apk_hints
+
+    _, ev_tax = analyze_url("https://incometax-parivahan-refund.in/claim", reg)
+    tax_hints = {e.rule_hint for e in ev_tax}
+    assert "url.sensitive_keywords" in tax_hints
+    assert "channel.anomaly" in tax_hints

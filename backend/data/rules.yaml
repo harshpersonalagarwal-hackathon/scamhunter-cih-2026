@@ -1,9 +1,59 @@
 rules:
-  - id: "url.typosquat"
-    when: "'url.typosquat' in evidence_hints"
-    weight: 60
+  # Engine v2 Hard Rules (each returns SUSPICIOUS alone)
+  - id: "rule.ask_secret"
+    when: "'ask.secret' in evidence_hints"
+    weight: 80
     hard: true
-    reason_key: "url_typosquat"
+    reason_key: "ask_secret"
+
+  - id: "rule.ask_receive_trap"
+    when: "'ask.receive_trap' in evidence_hints"
+    weight: 80
+    hard: true
+    reason_key: "ask_receive_trap"
+
+  - id: "rule.lure_plus_pay"
+    when: "'lure.too_good' in evidence_hints and 'ask.pay' in evidence_hints"
+    weight: 75
+    hard: true
+    reason_key: "lure_plus_pay"
+
+  - id: "rule.family_plus_pay_or_upi"
+    when: "'claim.family' in evidence_hints and ('ask.pay' in evidence_hints or 'url.upi_intent' in evidence_hints or 'channel.anomaly' in evidence_hints)"
+    weight: 75
+    hard: true
+    reason_key: "family_plus_pay_or_upi"
+
+  - id: "rule.install_plus_claim"
+    when: "'ask.install' in evidence_hints and has_claim"
+    weight: 75
+    hard: true
+    reason_key: "install_plus_claim"
+
+  - id: "rule.claim_plus_ask"
+    when: "has_claim and has_ask"
+    weight: 70
+    hard: true
+    reason_key: "claim_plus_ask"
+
+  - id: "rule.threat_plus_ask"
+    when: "has_threat and has_ask"
+    weight: 70
+    hard: true
+    reason_key: "threat_plus_ask"
+
+  - id: "rule.ask_plus_channel_anomaly"
+    when: "has_ask and 'channel.anomaly' in evidence_hints"
+    weight: 70
+    hard: true
+    reason_key: "ask_plus_channel_anomaly"
+
+  # Existing hard URL / TRAI / QR rules
+  - id: "url.dangerous_scheme"
+    when: "'url.dangerous_scheme' in evidence_hints"
+    weight: 70
+    hard: true
+    reason_key: "url_dangerous_scheme"
 
   - id: "url.lookalike_subdomain"
     when: "'url.lookalike_subdomain' in evidence_hints"
@@ -23,11 +73,73 @@ rules:
     hard: true
     reason_key: "url_idn_homoglyph"
 
-  - id: "url.dangerous_scheme"
-    when: "'url.dangerous_scheme' in evidence_hints"
+  - id: "url.typosquat"
+    when: "'url.typosquat' in evidence_hints"
+    weight: 60
+    hard: true
+    reason_key: "url_typosquat"
+
+  - id: "trai.govt_wrong_suffix"
+    when: "'trai.govt_wrong_suffix' in evidence_hints"
+    weight: 65
+    hard: true
+    reason_key: "trai_govt_wrong_suffix"
+
+  - id: "qr.upi_pay_refund_story"
+    when: "'qr.upi_pay_refund_story' in evidence_hints"
+    weight: 65
+    hard: true
+    reason_key: "qr_upi_pay_refund_story"
+
+  # Static APK triage hard rules (each returns SUSPICIOUS alone)
+  - id: "apk.repackaged_cert_mismatch"
+    when: "'apk.repackaged_cert_mismatch' in evidence_hints"
+    weight: 85
+    hard: true
+    reason_key: "apk_repackaged_cert_mismatch"
+
+  - id: "apk.label_impersonates_official_app"
+    when: "'apk.label_impersonates_official_app' in evidence_hints"
+    weight: 80
+    hard: true
+    reason_key: "apk_label_impersonates_official"
+
+  - id: "apk.sms_perms_govt_label"
+    when: "'apk.sms_perms_govt_label' in evidence_hints or ('apk.perm_sms' in evidence_hints and ('apk.govt_or_bank_label' in evidence_hints or has_claim))"
+    weight: 80
+    hard: true
+    reason_key: "apk_sms_perms_govt_label"
+
+  - id: "apk.overlay_and_accessibility"
+    when: "'apk.perm_overlay' in evidence_hints and 'apk.perm_accessibility' in evidence_hints"
+    weight: 80
+    hard: true
+    reason_key: "apk_overlay_and_accessibility"
+
+  - id: "apk.install_or_overlay_plus_label"
+    when: "('apk.perm_install_packages' in evidence_hints or 'apk.perm_overlay' in evidence_hints or 'apk.perm_accessibility' in evidence_hints) and ('apk.govt_or_bank_label' in evidence_hints or has_claim)"
+    weight: 75
+    hard: true
+    reason_key: "apk_dangerous_perm_official_label"
+
+  - id: "apk.boot_plus_sms"
+    when: "'apk.perm_boot' in evidence_hints and 'apk.perm_sms' in evidence_hints"
     weight: 70
     hard: true
-    reason_key: "url_dangerous_scheme"
+    reason_key: "apk_boot_plus_sms"
+
+  - id: "apk.notification_listener_otp_risk"
+    when: "'apk.notification_listener_otp_risk' in evidence_hints or ('apk.perm_notification_listener' in evidence_hints and ('apk.govt_or_bank_label' in evidence_hints or has_claim))"
+    weight: 75
+    hard: true
+    reason_key: "apk_notification_listener_otp"
+
+  # Soft signals (combine toward suspicious threshold = 60)
+  - id: "qr.payee_brand_mismatch"
+    when: "'qr.payee_brand_mismatch' in evidence_hints"
+    weight: 60
+    hard: false
+    reason_key: "qr_payee_brand_mismatch"
 
   - id: "url.ip_literal"
     when: "'url.ip_literal' in evidence_hints"
@@ -35,11 +147,77 @@ rules:
     hard: false
     reason_key: "url_ip_literal"
 
+  - id: "ask.install"
+    when: "'ask.install' in evidence_hints"
+    weight: 50
+    hard: false
+    reason_key: "ask_install"
+
+  - id: "trai.promotional_kyc"
+    when: "'trai.promotional_kyc' in evidence_hints"
+    weight: 45
+    hard: false
+    reason_key: "trai_promotional_kyc"
+
+  - id: "trai.mobile_bank_sender"
+    when: "'trai.mobile_bank_sender' in evidence_hints"
+    weight: 45
+    hard: false
+    reason_key: "trai_mobile_bank_sender"
+
   - id: "url.userinfo_at"
     when: "'url.userinfo_at' in evidence_hints"
     weight: 45
     hard: false
     reason_key: "url_userinfo_at"
+
+  - id: "url.intent_scheme"
+    when: "'url.intent_scheme' in evidence_hints"
+    weight: 40
+    hard: false
+    reason_key: "url_intent_scheme"
+
+  - id: "url.emoji_domain"
+    when: "'url.emoji_domain' in evidence_hints"
+    weight: 35
+    hard: false
+    reason_key: "url_emoji_domain"
+
+  - id: "qr.large_amount"
+    when: "'qr.large_amount' in evidence_hints"
+    weight: 35
+    hard: false
+    reason_key: "qr_large_amount"
+
+  - id: "url.percent_encoded_host"
+    when: "'url.percent_encoded_host' in evidence_hints"
+    weight: 30
+    hard: false
+    reason_key: "url_percent_encoded_host"
+
+  - id: "lure.too_good"
+    when: "'lure.too_good' in evidence_hints"
+    weight: 35
+    hard: false
+    reason_key: "lure_too_good"
+
+  - id: "ask.pay"
+    when: "'ask.pay' in evidence_hints"
+    weight: 30
+    hard: false
+    reason_key: "ask_pay"
+
+  - id: "threat.consequence"
+    when: "'threat.consequence' in evidence_hints"
+    weight: 35
+    hard: false
+    reason_key: "threat_consequence"
+
+  - id: "threat.secrecy"
+    when: "'threat.secrecy' in evidence_hints"
+    weight: 25
+    hard: false
+    reason_key: "threat_secrecy"
 
   - id: "url.shortener"
     when: "'url.shortener' in evidence_hints"
@@ -71,23 +249,65 @@ rules:
     hard: false
     reason_key: "url_very_long"
 
-  - id: "url.emoji_domain"
-    when: "'url.emoji_domain' in evidence_hints"
-    weight: 35
+  - id: "url.sensitive_keywords"
+    when: "'url.sensitive_keywords' in evidence_hints"
+    weight: 25
     hard: false
-    reason_key: "url_emoji_domain"
+    reason_key: "url_sensitive_keywords"
 
-  - id: "url.percent_encoded_host"
-    when: "'url.percent_encoded_host' in evidence_hints"
-    weight: 30
+  - id: "channel.anomaly"
+    when: "'channel.anomaly' in evidence_hints and not ('url.shortener' in evidence_hints or 'url.risky_tld' in evidence_hints or 'trai.mobile_bank_sender' in evidence_hints or 'qr.payee_brand_mismatch' in evidence_hints)"
+    weight: 25
     hard: false
-    reason_key: "url_percent_encoded_host"
+    reason_key: "channel_anomaly"
 
-  - id: "url.intent_scheme"
-    when: "'url.intent_scheme' in evidence_hints"
-    weight: 40
+  - id: "claim.authority"
+    when: "'claim.authority' in evidence_hints"
+    weight: 25
     hard: false
-    reason_key: "url_intent_scheme"
+    reason_key: "claim_authority"
+
+  - id: "claim.courier"
+    when: "'claim.courier' in evidence_hints"
+    weight: 20
+    hard: false
+    reason_key: "claim_courier"
+
+  - id: "claim.family"
+    when: "'claim.family' in evidence_hints"
+    weight: 20
+    hard: false
+    reason_key: "claim_family"
+
+  - id: "threat.urgency"
+    when: "'threat.urgency' in evidence_hints"
+    weight: 20
+    hard: false
+    reason_key: "threat_urgency"
+
+  - id: "ask.click"
+    when: "'ask.click' in evidence_hints"
+    weight: 20
+    hard: false
+    reason_key: "ask_click"
+
+  - id: "ask.call"
+    when: "'ask.call' in evidence_hints"
+    weight: 25
+    hard: false
+    reason_key: "ask_call"
+
+  - id: "claim.bank_wallet"
+    when: "'claim.bank_wallet' in evidence_hints"
+    weight: 15
+    hard: false
+    reason_key: "claim_bank_wallet"
+
+  - id: "claim.utility_telecom"
+    when: "'claim.utility_telecom' in evidence_hints"
+    weight: 15
+    hard: false
+    reason_key: "claim_utility_telecom"
 
   - id: "url.upi_intent"
     when: "'url.upi_intent' in evidence_hints"
@@ -101,167 +321,11 @@ rules:
     hard: false
     reason_key: "url_unusual_port"
 
-  - id: "url.too_many_skipped"
-    when: "'url.too_many_skipped' in evidence_hints"
-    weight: 10
-    hard: false
-    reason_key: "url_too_many_skipped"
-
-  - id: "trai.govt_wrong_suffix"
-    when: "'trai.govt_wrong_suffix' in evidence_hints"
-    weight: 65
-    hard: true
-    reason_key: "trai_govt_wrong_suffix"
-
-  - id: "trai.promotional_kyc"
-    when: "'trai.promotional_kyc' in evidence_hints"
-    weight: 45
-    hard: false
-    reason_key: "trai_promotional_kyc"
-
-  - id: "trai.mobile_bank_sender"
-    when: "'trai.mobile_bank_sender' in evidence_hints"
-    weight: 45
-    hard: false
-    reason_key: "trai_mobile_bank_sender"
-
   - id: "trai.no_suffix"
     when: "'trai.no_suffix' in evidence_hints"
     weight: 15
     hard: false
     reason_key: "trai_no_suffix"
-
-  - id: "trai.malformed"
-    when: "'trai.malformed' in evidence_hints"
-    weight: 10
-    hard: false
-    reason_key: "trai_malformed"
-
-  - id: "phrase.digital_arrest"
-    when: "'phrase.digital_arrest' in evidence_hints"
-    weight: 65
-    hard: true
-    reason_key: "phrase_digital_arrest"
-
-  - id: "phrase.screen_share"
-    when: "'phrase.screen_share' in evidence_hints"
-    weight: 65
-    hard: true
-    reason_key: "phrase_screen_share"
-
-  - id: "phrase.loan_harassment"
-    when: "'phrase.loan_harassment' in evidence_hints"
-    weight: 65
-    hard: true
-    reason_key: "phrase_loan_harassment"
-
-  - id: "phrase.apk_lure"
-    when: "'phrase.apk_lure' in evidence_hints"
-    weight: 55
-    hard: false
-    reason_key: "phrase_apk_lure"
-
-  - id: "phrase.electricity_threat"
-    when: "'phrase.electricity_threat' in evidence_hints"
-    weight: 60
-    hard: false
-    reason_key: "phrase_electricity_threat"
-
-  - id: "phrase.customs_parcel"
-    when: "'phrase.customs_parcel' in evidence_hints"
-    weight: 60
-    hard: false
-    reason_key: "phrase_customs_parcel"
-
-  - id: "phrase.investment_group"
-    when: "'phrase.investment_group' in evidence_hints"
-    weight: 60
-    hard: false
-    reason_key: "phrase_investment_group"
-
-  - id: "phrase.task_scam"
-    when: "'phrase.task_scam' in evidence_hints"
-    weight: 60
-    hard: false
-    reason_key: "phrase_task_scam"
-
-  - id: "phrase.prize_lottery"
-    when: "'phrase.prize_lottery' in evidence_hints"
-    weight: 60
-    hard: false
-    reason_key: "phrase_prize_lottery"
-
-  - id: "phrase.kyc_expiry"
-    when: "'phrase.kyc_expiry' in evidence_hints"
-    weight: 50
-    hard: false
-    reason_key: "phrase_kyc_expiry"
-
-  - id: "phrase.urgency_secrecy"
-    when: "'phrase.urgency_secrecy' in evidence_hints"
-    weight: 25
-    hard: false
-    reason_key: "phrase_urgency_secrecy"
-
-  - id: "phrase.account_threat"
-    when: "'phrase.account_threat' in evidence_hints"
-    weight: 45
-    hard: false
-    reason_key: "phrase_account_threat"
-
-  - id: "phrase.payment_ask"
-    when: "'phrase.payment_ask' in evidence_hints"
-    weight: 30
-    hard: false
-    reason_key: "phrase_payment_ask"
-
-  - id: "phrase.advance_fee_lure"
-    when: "'phrase.advance_fee_lure' in evidence_hints"
-    weight: 60
-    hard: false
-    reason_key: "phrase_advance_fee_lure"
-
-  - id: "phrase.emergency_transfer"
-    when: "'phrase.emergency_transfer' in evidence_hints"
-    weight: 50
-    hard: false
-    reason_key: "phrase_emergency_transfer"
-
-  - id: "url.sensitive_keywords"
-    when: "'url.sensitive_keywords' in evidence_hints"
-    weight: 30
-    hard: false
-    reason_key: "url_sensitive_keywords"
-
-  - id: "url.channel_anomaly"
-    when: "'url.channel_anomaly' in evidence_hints"
-    weight: 25
-    hard: false
-    reason_key: "url_channel_anomaly"
-
-  - id: "rule.claim_or_threat_plus_unofficial_link"
-    when: "'url.unofficial_link' in evidence_hints and ('claim.bank_kyc_pan' in evidence_hints or 'phrase.kyc_expiry' in evidence_hints or 'phrase.account_threat' in evidence_hints or 'phrase.electricity_threat' in evidence_hints or 'phrase.customs_parcel' in evidence_hints or 'phrase.prize_lottery' in evidence_hints or 'phrase.digital_arrest' in evidence_hints)"
-    weight: 70
-    hard: true
-    reason_key: "claim_or_threat_unofficial_link"
-
-  - id: "qr.upi_pay_refund_story"
-    when: "'qr.upi_pay_refund_story' in evidence_hints"
-    weight: 65
-    hard: true
-    reason_key: "qr_upi_pay_refund_story"
-
-  - id: "qr.payee_brand_mismatch"
-    when: "'qr.payee_brand_mismatch' in evidence_hints"
-    weight: 60
-    hard: false
-    reason_key: "qr_payee_brand_mismatch"
-
-  - id: "qr.large_amount"
-    when: "'qr.large_amount' in evidence_hints"
-    weight: 35
-    hard: false
-    reason_key: "qr_large_amount"
 
   - id: "qr.non_upi_scheme"
     when: "'qr.non_upi_scheme' in evidence_hints"
@@ -269,12 +333,79 @@ rules:
     hard: false
     reason_key: "qr_non_upi_scheme"
 
+  - id: "url.too_many_skipped"
+    when: "'url.too_many_skipped' in evidence_hints"
+    weight: 10
+    hard: false
+    reason_key: "url_too_many_skipped"
+
+  - id: "trai.malformed"
+    when: "'trai.malformed' in evidence_hints"
+    weight: 10
+    hard: false
+    reason_key: "trai_malformed"
+
   - id: "analysis.incomplete"
     when: "'analysis_incomplete' in evidence_hints"
     weight: 0
     hard: false
     reason_key: "analysis_incomplete"
 
+  # Soft APK triage signals (combine toward 60)
+  - id: "apk.sms_dual_capture"
+    when: "'apk.sms_dual_capture' in evidence_hints"
+    weight: 60
+    hard: false
+    reason_key: "apk_sms_dual_capture"
+
+  - id: "apk.perm_accessibility"
+    when: "'apk.perm_accessibility' in evidence_hints"
+    weight: 40
+    hard: false
+    reason_key: "apk_perm_accessibility"
+
+  - id: "apk.perm_notification_listener"
+    when: "'apk.perm_notification_listener' in evidence_hints"
+    weight: 40
+    hard: false
+    reason_key: "apk_perm_notification_listener"
+
+  - id: "apk.perm_sms"
+    when: "'apk.perm_sms' in evidence_hints"
+    weight: 35
+    hard: false
+    reason_key: "apk_perm_sms"
+
+  - id: "apk.perm_overlay"
+    when: "'apk.perm_overlay' in evidence_hints"
+    weight: 35
+    hard: false
+    reason_key: "apk_perm_overlay"
+
+  - id: "apk.perm_install_packages"
+    when: "'apk.perm_install_packages' in evidence_hints"
+    weight: 35
+    hard: false
+    reason_key: "apk_perm_install_packages"
+
+  - id: "apk.perm_boot"
+    when: "'apk.perm_boot' in evidence_hints"
+    weight: 25
+    hard: false
+    reason_key: "apk_perm_boot"
+
+  - id: "apk.govt_or_bank_label"
+    when: "'apk.govt_or_bank_label' in evidence_hints"
+    weight: 25
+    hard: false
+    reason_key: "apk_govt_or_bank_label"
+
+  # Positive trust context (lowers soft score; never overrides hard rules)
+  - id: "trust.official_app"
+    when: "'trust.official_app' in evidence_hints and not incomplete"
+    weight: -15
+    hard: false
+    reason_key: "trust_official_app"
   - id: "trust.bank_in"
     when: "'trust.bank_in' in evidence_hints and not incomplete"
     weight: -15
@@ -286,6 +417,12 @@ rules:
     weight: -15
     hard: false
     reason_key: "trust_gov_in"
+
+  - id: "trust.official_domain"
+    when: "'trust.official_domain' in evidence_hints and not incomplete"
+    weight: -15
+    hard: false
+    reason_key: "trust_official_domain"
 
   - id: "trust.trai_govt"
     when: "'trust.trai_govt' in evidence_hints and not incomplete"

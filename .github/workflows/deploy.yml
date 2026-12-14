@@ -1,0 +1,67 @@
+name: Deploy Release to Render
+
+on:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify Render deploy hook secret is configured
+        env:
+          RENDER_DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$RENDER_DEPLOY_HOOK" ]; then
+            echo "Missing RENDER_DEPLOY_HOOK repository secret." >&2
+            exit 1
+          fi
+
+      - name: Wait for CI on tagged commit to succeed
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ github.sha }}
+          REPO: ${{ github.repository }}
+        run: |
+          python3 - <<'PY'
+          import json, os, sys, time, urllib.request
+
+          repo = os.environ["REPO"]
+          sha = os.environ["SHA"]
+          token = os.environ["GH_TOKEN"]
+          url = f"https://api.github.com/repos/{repo}/actions/workflows/ci.yml/runs?head_sha={sha}&per_page=5"
+
+          deadline = time.time() + 600
+          while time.time() < deadline:
+              req = urllib.request.Request(
+                  url,
+                  headers={
+                      "Accept": "application/vnd.github+json",
+                      "Authorization": f"Bearer {token}",
+                      "User-Agent": "scamhunter-deploy",
+                  },
+              )
+              with urllib.request.urlopen(req, timeout=20) as resp:
+                  runs = json.load(resp).get("workflow_runs", [])
+              if runs:
+                  latest = runs[0]
+                  status = latest.get("status")
+                  conclusion = latest.get("conclusion")
+                  print(f"CI run {latest.get('id')} status={status} conclusion={conclusion}")
+                  if status == "completed":
+                      if conclusion == "success":
+                          sys.exit(0)
+                      print(f"CI failed for {sha}: {conclusion}", file=sys.stderr)
+                      sys.exit(1)
+              time.sleep(10)
+          print(f"Timed out waiting for CI run on {sha}", file=sys.stderr)
+          sys.exit(1)
+          PY
+
+      - name: Trigger Render deploy hook
+        env:
+          RENDER_DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
+        run: |
+          curl -sSf -X POST "$RENDER_DEPLOY_HOOK"
+          echo ""

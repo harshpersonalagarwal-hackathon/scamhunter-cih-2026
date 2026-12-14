@@ -42,7 +42,7 @@ export function Layout({ children }: LayoutProps) {
     <div className="flex min-h-screen flex-col bg-canvas text-body">
       <header className="border-b border-line bg-surface">
         <div className="mx-auto flex max-w-[1120px] flex-wrap items-center justify-between gap-3 px-4 py-3">
-          <div className="flex items-center gap-4">
+          <nav aria-label="Main" className="flex flex-wrap items-center gap-2 sm:gap-3">
             <Link
               to="/"
               className="flex min-h-[44px] items-center gap-2 font-heading text-xl font-extrabold tracking-tight text-brand-900"
@@ -55,12 +55,24 @@ export function Layout({ children }: LayoutProps) {
               <span>{t("app_name")}</span>
             </Link>
             <Link
+              to="/verify"
+              className="inline-flex min-h-[44px] items-center rounded-lg px-2 text-sm font-medium text-muted hover:text-ink"
+            >
+              {t("nav_verify")}
+            </Link>
+            <Link
+              to="/history"
+              className="inline-flex min-h-[44px] items-center rounded-lg px-2 text-sm font-medium text-muted hover:text-ink"
+            >
+              {t("nav_history")}
+            </Link>
+            <Link
               to="/about"
               className="inline-flex min-h-[44px] items-center rounded-lg px-2 text-sm font-medium text-muted hover:text-ink"
             >
               {t("nav_about")}
             </Link>
-          </div>
+          </nav>
 
           <div className="flex items-center gap-2">
             <div

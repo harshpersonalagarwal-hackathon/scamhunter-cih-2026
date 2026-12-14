@@ -9,6 +9,10 @@ ALLOWED_CONTEXT_FIELDS = frozenset(
         "signal_count",
         "incomplete",
         "has_enough_text",
+        "has_claim",
+        "has_threat",
+        "has_ask",
+        "has_lure",
     }
 )
 

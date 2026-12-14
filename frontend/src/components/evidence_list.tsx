@@ -69,6 +69,19 @@ export function EvidenceList({ reasons, checked, evidence_items }: EvidenceListP
                       )}
                     </button>
                   </div>
+                  {item.rule_hint === "apk.cert_sha256" && (
+                    <div className="mt-2">
+                      {item.detail.match(/\b[0-9a-f]{64}\b/gi)?.map((sha) => (
+                        <code
+                          key={sha}
+                          data-testid="apk_cert_sha256"
+                          className="block break-all rounded-md bg-surface px-2 py-1 font-mono text-xs text-ink"
+                        >
+                          {sha.toLowerCase()}
+                        </code>
+                      ))}
+                    </div>
+                  )}
                   {is_open && (
                     <div className="mt-2 border-t border-line pt-2 text-xs text-body">
                       <p>{item.detail}</p>

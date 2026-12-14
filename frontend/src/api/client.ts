@@ -3,6 +3,9 @@ import type {
   CheckResultResponse,
   DemoScenarioOut,
   HealthResponse,
+  PackCreateInput,
+  PackCreateResponse,
+  PackVerifyResponse,
   UiLanguage,
 } from "./types";
 
@@ -132,4 +135,54 @@ export async function fetch_health(): Promise<HealthResponse> {
     return parse_error(resp);
   }
   return (await resp.json()) as HealthResponse;
+}
+
+export async function create_pack(
+  input: PackCreateInput,
+  screenshots: File[] = [],
+  on_slow?: () => void,
+): Promise<PackCreateResponse> {
+  let resp: Response;
+  if (screenshots.length > 0) {
+    const form = new FormData();
+    form.append("check_id", input.check_id);
+    form.append("amount_inr", String(input.amount_inr));
+    form.append("utr", input.utr);
+    form.append("incident_time", input.incident_time);
+    form.append("bank_or_app", input.bank_or_app);
+    form.append("suspect_identifier", input.suspect_identifier);
+    form.append("description", input.description);
+    form.append("language", input.language);
+    for (const file of screenshots) {
+      form.append("screenshots", file);
+    }
+    resp = await safe_fetch("/api/packs", { method: "POST", body: form }, on_slow);
+  } else {
+    resp = await safe_fetch(
+      "/api/packs",
+      {
+        method: "POST",
+        headers: { ["Content-Type"]: "application/json" },
+        body: JSON.stringify(input),
+      },
+      on_slow,
+    );
+  }
+  if (!resp.ok) {
+    return parse_error(resp);
+  }
+  return (await resp.json()) as PackCreateResponse;
+}
+
+export async function verify_pack_pdf(
+  file: File,
+  on_slow?: () => void,
+): Promise<PackVerifyResponse> {
+  const form = new FormData();
+  form.append("file", file);
+  const resp = await safe_fetch("/api/packs/verify", { method: "POST", body: form }, on_slow);
+  if (!resp.ok) {
+    return parse_error(resp);
+  }
+  return (await resp.json()) as PackVerifyResponse;
 }

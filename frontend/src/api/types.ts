@@ -73,3 +73,33 @@ export interface DemoScenarioOut {
   description: string;
   input_kind: string;
 }
+
+export interface PackCreateInput {
+  check_id: string;
+  amount_inr: number;
+  utr: string;
+  incident_time: string;
+  bank_or_app: string;
+  suspect_identifier: string;
+  description: string;
+  language: UiLanguage;
+}
+
+export interface PackCreateResponse {
+  pack_id: string;
+  case_id: string;
+  manifest_sha256: string;
+  pdf_sha256: string;
+  download_url: string;
+  complaint_text: string;
+  created_at: string | null;
+}
+
+export interface PackVerifyResponse {
+  status: "match" | "modified" | "unknown";
+  pack_id: string | null;
+  case_id: string | null;
+  manifest_sha256: string | null;
+  expected_pdf_sha256: string | null;
+  pdf_sha256: string;
+}

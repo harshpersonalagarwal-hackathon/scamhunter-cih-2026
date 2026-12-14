@@ -7,6 +7,11 @@ notebooks
 docs
 assets
 tools
+backend/tests
+backend/.venv
+backend/.pytest_cache
+backend/.ruff_cache
+backend/var
 fixtures/cases/apk
 fixtures/cases/image/*
 !fixtures/cases/image/shot_scam_invest_01.png
@@ -15,9 +20,5 @@ fixtures/cases/qr/*
 fixtures/cases/url
 fixtures/expected
 fixtures/train
-backend/.venv
-backend/.pytest_cache
-backend/.ruff_cache
-backend/var
 **/__pycache__
 *.pyc

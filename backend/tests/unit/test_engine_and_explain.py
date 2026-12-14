@@ -246,7 +246,7 @@ def test_duplicate_evidence_counted_once__eng_17() -> None:
 
 
 def test_checked_list_includes_zero_finding_checks__eng_18() -> None:
-    res = evaluate_rules([], checked=["intake", "url_lookalike", "trai_header", "scam_phrases"])
+    res = evaluate_rules([], checked=["intake", "url_lookalike", "trai_header", "signal_families"])
     assert "url_lookalike" in res.checked
     assert "rules_engine" in res.checked
 
@@ -268,7 +268,7 @@ def test_engine_is_pure_deterministic__eng_19(hints: list[str]) -> None:
 def test_engine_timing_under_5ms__eng_20() -> None:
     evs = [
         _ev("url.typosquat", 60),
-        _ev("phrase.kyc_expiry", 35),
+        _ev("claim.bank_wallet", 15),
         _ev("trai.promotional_kyc", 45),
     ]
     _ = evaluate_rules(evs)
@@ -283,7 +283,7 @@ def test_engine_timing_under_5ms__eng_20() -> None:
 
 
 def test_template_explainer_structure_and_guidance__exp_04__exp_11__exp_12() -> None:
-    rules_res = evaluate_rules([_ev("url.typosquat", 60), _ev("phrase.kyc_expiry", 35)])
+    rules_res = evaluate_rules([_ev("url.typosquat", 60), _ev("claim.bank_wallet", 15)])
     exp = render_template_explanation(rules_res.verdict, rules_res.fired_rules, lang="en")
     assert exp.explainer_mode == "template"
     assert len(exp.summary.split()) <= 30

@@ -149,6 +149,10 @@ def evaluate_rules(
         "signal_count": len(deduped),
         "incomplete": incomplete,
         "has_enough_text": has_enough_text,
+        "has_claim": any(h.startswith("claim.") for h in evidence_hints),
+        "has_threat": any(h.startswith("threat.") for h in evidence_hints),
+        "has_ask": any(h.startswith("ask.") for h in evidence_hints),
+        "has_lure": any(h.startswith("lure.") for h in evidence_hints),
     }
 
     fired: list[FiredRule] = []

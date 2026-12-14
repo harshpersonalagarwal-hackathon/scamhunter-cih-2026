@@ -110,3 +110,53 @@ def test_mixed_en_hi_picks_dominant_and_keeps_ui_lang__lang_06() -> None:
     )
     assert res.detected_lang == "hi"
     assert res.explanation_lang == "mr"
+
+
+def test_normalize_for_matching_obfuscation_confusables_and_hinglish() -> None:
+    from scamhunter.intake.text_norm import normalize_for_matching, tokenize_for_matching
+
+    raw = "URGENT: b@nk acc0unt k.y.c & 0 t p ver1fy baaaank bnd turunt pese रहul@okaxis खाता"
+    norm = normalize_for_matching(raw)
+    toks = [tok.text for tok in tokenize_for_matching(raw).tokens]
+
+    assert "bank" in toks
+    assert "account" in toks
+    assert "kyc" in toks
+    assert "otp" in toks
+    assert "verify" in toks
+    assert "band" in toks
+    assert "turant" in toks
+    assert "paise" in toks
+    # Preserves Devanagari matras without stripping vowel signs.
+    assert "खाता" in norm
+    # Preserves spaced single-letter p i n and dotted o.t.p.
+    assert [t.text for t in tokenize_for_matching("share p i n and o.t.p").tokens] == [
+        "share",
+        "pin",
+        "and",
+        "otp",
+    ]
+
+
+def test_normalize_preserves_cyrillic_skeleton_and_upi_handles() -> None:
+    from scamhunter.intake.text_norm import tokenize_for_matching
+
+    msg = "Send Rs 5000 to rahul.k99@okaxis a/c 0tp \u0430cc\u043eunt fr33 freeee 10min"
+    toks = [tok.text for tok in tokenize_for_matching(msg).tokens]
+    assert toks[:3] == ["send", "rs", "5000"]
+    assert "okaxis" in toks
+    assert "account" in toks
+    assert "otp" in toks
+    assert "free" in toks
+    # Multi-digit numeric strings like 10min and 5000 are not mangled by leet mapping.
+    assert "10min" in toks
+    assert "5000" in toks
+
+
+def test_extract_urls_recovers_ocr_garbled_schemes() -> None:
+    from scamhunter.intake.text_norm import extract_urls
+
+    msg = "Click hitps://bit.ly/3hdfckyc or nttos://sbi-kyc.in/update"
+    extracted = extract_urls(msg)
+    assert extracted.urls == ["https://bit.ly/3hdfckyc", "https://sbi-kyc.in/update"]
+    assert extracted.defanged_count == 0

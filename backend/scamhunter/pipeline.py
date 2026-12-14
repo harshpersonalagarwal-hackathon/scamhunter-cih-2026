@@ -7,6 +7,7 @@ from redis.asyncio import Redis
 from sqlalchemy import delete, select
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
+from scamhunter.agents.apk import analyze_apk_file
 from scamhunter.agents.qr import (
     QrScanResult,
     analyze_qr_payloads,
@@ -70,7 +71,7 @@ async def _run_image_and_qr_stage(
     settings: Settings,
     notifier: EventNotifier | None,
     redis_client: Redis | None,
-) -> tuple[str, list[TrustEvidence], list[str], bool, bool]:
+) -> tuple[str, str, list[TrustEvidence], list[str], bool, bool]:
     await append_check_event(
         session,
         check,
@@ -105,7 +106,7 @@ async def _run_image_and_qr_stage(
             notifier=notifier,
             redis_client=redis_client,
         )
-        return user_masked_text, stage_evidence, stage_checked, False, True
+        return user_masked_text, "", stage_evidence, stage_checked, False, True
 
     upload_file = settings.upload_path / check.upload_sha256
     if not upload_file.exists():
@@ -129,7 +130,7 @@ async def _run_image_and_qr_stage(
             notifier=notifier,
             redis_client=redis_client,
         )
-        return user_masked_text, stage_evidence, stage_checked, False, True
+        return user_masked_text, "", stage_evidence, stage_checked, False, True
 
     raw_bytes = upload_file.read_bytes()
     ocr_res, qr_payloads = await asyncio.to_thread(
@@ -167,10 +168,19 @@ async def _run_image_and_qr_stage(
             redis_client=redis_client,
         )
     else:
+        conf_note = (
+            f" (conf={ocr_res.mean_confidence:.0f}%, psm={ocr_res.psm_used}, "
+            f"lines={len(ocr_res.line_confidences)})"
+            if ocr_masked
+            else ""
+        )
         if ocr_res.missing_langs:
-            msg = f"OCR complete (missing language data: {', '.join(ocr_res.missing_langs)})"
+            msg = (
+                f"OCR complete (missing language data: {', '.join(ocr_res.missing_langs)})"
+                f"{conf_note}"
+            )
         else:
-            msg = "Screenshot text and QR scan complete"
+            msg = f"Screenshot text and QR scan complete{conf_note}"
         await append_check_event(
             session,
             check,
@@ -181,6 +191,22 @@ async def _run_image_and_qr_stage(
             redis_client=redis_client,
         )
 
+    if ocr_masked and ocr_res.low_confidence and not ocr_res.failed:
+        stage_evidence.append(
+            TrustEvidence(
+                rule_hint="analysis_incomplete",
+                kind="ocr",
+                title="Low screenshot text clarity",
+                detail=(
+                    f"OCR mean confidence was {ocr_res.mean_confidence:.0f}% "
+                    f"(line confidences: {ocr_res.line_confidences[:5]}). Try a clearer screenshot."
+                ),
+                weight_hint=0,
+                source="ocr",
+                confidence=max(0.1, round(ocr_res.mean_confidence / 100.0, 2)),
+            )
+        )
+
     empty_image = not ocr_masked and not qr_scan.readable and not user_masked_text
     if empty_image and not ocr_res.failed:
         stage_evidence.append(
@@ -188,14 +214,17 @@ async def _run_image_and_qr_stage(
                 rule_hint="analysis_incomplete",
                 kind="analysis_incomplete",
                 title="No readable text or QR found in image",
-                detail="We could not read any text or QR code from this image.",
+                detail=(
+                    "We could not read any text or QR code from this image. "
+                    "Try a clearer screenshot."
+                ),
                 weight_hint=0,
                 source="ocr",
                 confidence=1.0,
             )
         )
 
-    return combined_text, stage_evidence, stage_checked, qr_scan.readable, empty_image
+    return combined_text, ocr_masked, stage_evidence, stage_checked, qr_scan.readable, empty_image
 
 
 async def run_check_pipeline(
@@ -229,6 +258,8 @@ async def run_check_pipeline(
         checked: list[str] = ["intake"]
         evidences: list[TrustEvidence] = []
         combined_text = check.masked_text or ""
+        user_only_text = combined_text
+        ocr_masked_text = ""
         short_text_input = False
         qr_readable = False
         empty_image = False
@@ -236,6 +267,7 @@ async def run_check_pipeline(
         if check.input_kind in ("image", "mixed"):
             (
                 combined_text,
+                ocr_masked_text,
                 img_evs,
                 img_checked,
                 qr_readable,
@@ -282,10 +314,24 @@ async def run_check_pipeline(
             redis_client=redis_client,
         )
         if combined_text:
-            trust_res = run_trust_checks(combined_text)
-            checked.extend(trust_res.checked)
-            evidences.extend(trust_res.evidence)
-            for url in trust_res.urls_checked:
+            if ocr_masked_text and not user_only_text:
+                trust_res = run_trust_checks(combined_text, ocr_mode=True)
+                checked.extend(trust_res.checked)
+                evidences.extend(trust_res.evidence)
+                urls_seen = trust_res.urls_checked
+            elif ocr_masked_text and user_only_text:
+                ocr_trust = run_trust_checks(ocr_masked_text, ocr_mode=True)
+                combined_trust = run_trust_checks(combined_text, ocr_mode=False)
+                checked.extend(combined_trust.checked)
+                evidences.extend(ocr_trust.evidence)
+                evidences.extend(combined_trust.evidence)
+                urls_seen = combined_trust.urls_checked
+            else:
+                trust_res = run_trust_checks(combined_text, ocr_mode=False)
+                checked.extend(trust_res.checked)
+                evidences.extend(trust_res.evidence)
+                urls_seen = trust_res.urls_checked
+            for url in urls_seen:
                 if url.lower().startswith("upi://"):
                     evidences.extend(analyze_upi_payload(url, context_text=combined_text))
         else:
@@ -300,6 +346,7 @@ async def run_check_pipeline(
             redis_client=redis_client,
         )
 
+        apk_failed = False
         if check.input_kind == "apk":
             await append_check_event(
                 session,
@@ -311,12 +358,39 @@ async def run_check_pipeline(
                 redis_client=redis_client,
             )
             checked.append("apk")
+            if not check.upload_sha256:
+                apk_failed = True
+                evidences.append(
+                    TrustEvidence(
+                        rule_hint="analysis_incomplete",
+                        kind="apk",
+                        title="APK upload reference missing",
+                        detail="No stored APK file was found for static inspection.",
+                        weight_hint=0,
+                        source="apk",
+                        confidence=1.0,
+                    )
+                )
+            else:
+                apk_path = settings.upload_path / check.upload_sha256
+                apk_res = await asyncio.to_thread(
+                    analyze_apk_file,
+                    apk_path,
+                    context_text=combined_text,
+                    timeout_seconds=20.0,
+                )
+                evidences.extend(apk_res.evidence)
+                apk_failed = apk_res.failed
+                if not apk_res.failed:
+                    checked.append("official_apps_registry")
             await append_check_event(
                 session,
                 check,
                 "apk",
-                "completed",
-                "APK intake complete",
+                "failed" if apk_failed else "completed",
+                "APK analysis could not finish cleanly"
+                if apk_failed
+                else "APK manifest and certificate inspection complete",
                 notifier=notifier,
                 redis_client=redis_client,
             )
@@ -348,7 +422,9 @@ async def run_check_pipeline(
             (not short_text_input)
             and (not empty_image)
             and (check.input_kind != "unknown")
-            and (qr_readable or bool(combined_text))
+            and (
+                qr_readable or bool(combined_text) or (check.input_kind == "apk" and not apk_failed)
+            )
         )
         engine_res = evaluate_rules(
             safe_evidences,

@@ -98,12 +98,16 @@ class PackCreateResponse(BaseModel):
     manifest_sha256: str
     pdf_sha256: str
     download_url: str
+    complaint_text: str = ""
+    created_at: datetime | None = None
 
 
 class PackVerifyResponse(BaseModel):
     status: str
     pack_id: UUID | None = None
     case_id: str | None = None
+    manifest_sha256: str | None = None
+    expected_pdf_sha256: str | None = None
     pdf_sha256: str
 
 

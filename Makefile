@@ -1,5 +1,5 @@
 SHELL := /bin/bash
-.PHONY: setup dev dev_backend dev_worker dev_frontend demo fmt lint typecheck test golden e2e fixtures verify du clean_heavy smoke
+.PHONY: setup dev dev_backend dev_worker dev_frontend demo fmt lint typecheck test golden e2e eval fixtures verify du clean_heavy smoke
 
 setup:
 	cd backend && uv python install 3.12 && uv sync && uv run playwright install --only-shell chromium
@@ -19,7 +19,12 @@ dev_frontend:
 	cd frontend && pnpm dev
 
 demo:
-	DEMO_MODE=1 TEST_MODE=1 $(MAKE) dev
+	@mkdir -p backend/var/uploads backend/var/packs
+	@echo "Starting offline ScamHunter demo (SQLite + inline worker, works with Wi-Fi off)..."
+	@trap 'kill 0' EXIT; \
+		(cd backend && NO_PROXY=127.0.0.1,localhost no_proxy=127.0.0.1,localhost DATABASE_URL="sqlite+aiosqlite:///./var/demo.db" QUEUE="inline" DEMO_MODE=1 TEST_MODE=1 OFFLINE_MODE=1 uv run uvicorn scamhunter.main:app --host 127.0.0.1 --port 8000) & \
+		(cd frontend && NO_PROXY=127.0.0.1,localhost no_proxy=127.0.0.1,localhost VITE_API_BASE="" pnpm dev --host 127.0.0.1 --port 5173) & \
+		wait
 
 fmt:
 	cd backend && uv run ruff format . ../tools && uv run ruff check --fix . ../tools
@@ -46,7 +51,7 @@ golden:
 
 e2e:
 	@if [ -d e2e ] && [ -f e2e/package.json ]; then \
-		cd e2e && pnpm test; \
+		cd e2e && NO_PROXY=127.0.0.1,localhost no_proxy=127.0.0.1,localhost pnpm test; \
 	elif [ -f frontend/playwright.config.ts ]; then \
 		cd frontend && pnpm exec playwright test; \
 	else \
@@ -69,6 +74,9 @@ smoke:
 
 du:
 	@python3 tools/check_storage.py
+
+eval:
+	@cd backend && uv run --no-sync python ../tools/eval.py
 
 clean_heavy:
 	rm -rf backend/.venv frontend/node_modules "$$HOME/Library/Caches/ms-playwright" "$$HOME/.cache/uv" "$$HOME/Library/pnpm/store"

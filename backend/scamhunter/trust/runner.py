@@ -1,18 +1,43 @@
 import re
 from pathlib import Path
 
-from scamhunter.intake.text_norm import extract_urls
+from scamhunter.intake.text_norm import (
+    extract_urls,
+    ocr_confusable_variants,
+    tokenize_for_matching,
+)
 from scamhunter.trust.brands import BrandRegistry, load_registry
 from scamhunter.trust.evidence import TrustEvidence, TrustResult
-from scamhunter.trust.phrases import analyze_scam_phrases
+from scamhunter.trust.signals import analyze_signals
 from scamhunter.trust.trai import analyze_trai
 from scamhunter.trust.url_checks import analyze_url
 
-_INSTITUTION_ACTION_CLAIM_RE = re.compile(
-    r"(?i)(?:\b(?:e-?kyc|re-?kyc|kyc|pan\s+(?:card|update|details?)|aadhaar\s+(?:update|link)|"
-    r"bank\s+(?:account|details?)|net\s*banking|internet\s*banking|debit\s*card|credit\s*card|"
-    r"income\s+tax|tax\s+refund|reward\s+points?|e-?challan|challan|kyc/pan)\b|"
-    r"केवाईसी|केवायसी|पॅन|बँक\s*खाते|खाता|ई-चालान|वीज)"
+_WEB_CTA_TOKENS = frozenset(
+    {
+        "verify",
+        "update",
+        "submit",
+        "redeem",
+        "reactivate",
+        "activate",
+        "click",
+        "open",
+        "complete",
+        "clear",
+        "claim",
+        "login",
+        "क्लिक",
+        "अपडेट",
+        "तपासा",
+        "उघडा",
+        "खोलें",
+    }
+)
+
+_PERSONAL_UPI_RE = re.compile(
+    r"(?<![a-z0-9.])(?:[a-z0-9._-]+@(?:okaxis|okicici|oksbi|okhdfcbank|paytm|ybl|ibl|"
+    r"axl|upi|fbl|apl|rapl|pingpay|icici|sbi|axisbank|fixtureupi)|upi[_ ]?\d+)\b",
+    re.IGNORECASE,
 )
 
 
@@ -21,13 +46,14 @@ def run_trust_checks(
     *,
     registry: BrandRegistry | None = None,
     brands_path: Path | None = None,
-    phrases_path: Path | None = None,
+    signals_path: Path | None = None,
+    ocr_mode: bool = False,
 ) -> TrustResult:
-    """Run all offline India trust checks (URLs, TRAI headers, scam phrases) on input text."""
+    """Run offline India trust checks (URLs, TRAI headers, Engine v2 signal families)."""
     reg = registry or load_registry(path=brands_path)
     extracted = extract_urls(text)
 
-    checked = ["url_lookalike", "trai_header", "scam_phrases", "domain_allowlist"]
+    checked = ["url_lookalike", "trai_header", "signal_families", "domain_allowlist"]
     seen_dedupe: set[tuple[str, str]] = set()
     evidences: list[TrustEvidence] = []
 
@@ -91,20 +117,58 @@ def run_trust_checks(
 
     for ev in analyze_trai(text, reg):
         _append_unique(ev)
+        if ev.rule_hint in ("trai.mobile_bank_sender", "trai.govt_wrong_suffix"):
+            _append_unique(
+                TrustEvidence(
+                    rule_hint="channel.anomaly",
+                    kind="channel",
+                    title="Official claim sent through an unverified phone or SMS channel",
+                    detail=ev.detail,
+                    weight_hint=0,
+                    source="trust",
+                    confidence=0.95,
+                )
+            )
 
-    for ev in analyze_scam_phrases(text, path=phrases_path):
+    for ev in analyze_signals(text, path=signals_path, ocr_mode=ocr_mode):
         _append_unique(ev)
 
-    if urls_checked and _INSTITUTION_ACTION_CLAIM_RE.search(text):
+    hints_now = {ev.rule_hint for ev in evidences}
+    raw_tokens = {tok.text for tok in tokenize_for_matching(text).tokens}
+    norm_tokens = set(raw_tokens)
+    if ocr_mode:
+        for tok_str in raw_tokens:
+            norm_tokens.update(ocr_confusable_variants(tok_str))
+
+    if "url.unofficial_link" in hints_now and "ask.click" not in hints_now:
+        cta_hits = sorted(norm_tokens & _WEB_CTA_TOKENS)
+        if cta_hits:
+            _append_unique(
+                TrustEvidence(
+                    rule_hint="ask.click",
+                    kind="ask",
+                    title="Asks you to act on an unofficial link",
+                    detail=f"Unofficial URL paired with action prompt: {', '.join(cta_hits[:3])}.",
+                    weight_hint=20,
+                    source="trust",
+                    confidence=0.9,
+                )
+            )
+
+    if (
+        "claim.family" in hints_now
+        and "channel.anomaly" not in hints_now
+        and _PERSONAL_UPI_RE.search(text)
+    ):
         _append_unique(
             TrustEvidence(
-                rule_hint="claim.bank_kyc_pan",
-                kind="claim",
-                title="Bank, KYC, PAN, or government action claim",
-                detail=("Message claims a bank, KYC/PAN, tax, or utility action alongside a link."),
-                weight_hint=0,
+                rule_hint="channel.anomaly",
+                kind="channel",
+                title="Emergency or family request includes a personal UPI handle",
+                detail="Message includes a personal UPI handle alongside a family/emergency claim.",
+                weight_hint=25,
                 source="trust",
-                confidence=0.95,
+                confidence=0.9,
             )
         )
 
