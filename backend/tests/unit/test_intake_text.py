@@ -151,3 +151,12 @@ def test_normalize_preserves_cyrillic_skeleton_and_upi_handles() -> None:
     # Multi-digit numeric strings like 10min and 5000 are not mangled by leet mapping.
     assert "10min" in toks
     assert "5000" in toks
+
+
+def test_extract_urls_recovers_ocr_garbled_schemes() -> None:
+    from scamhunter.intake.text_norm import extract_urls
+
+    msg = "Click hitps://bit.ly/3hdfckyc or nttos://sbi-kyc.in/update"
+    extracted = extract_urls(msg)
+    assert extracted.urls == ["https://bit.ly/3hdfckyc", "https://sbi-kyc.in/update"]
+    assert extracted.defanged_count == 0

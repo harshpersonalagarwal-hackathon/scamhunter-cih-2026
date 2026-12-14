@@ -9,6 +9,10 @@ ZERO_WIDTH_CHARS = ("\u200b", "\u200c", "\u200d", "\ufeff", "\u2060", "\u00ad")
 _ZERO_WIDTH_TRANS = str.maketrans("", "", "".join(ZERO_WIDTH_CHARS))
 
 _DEFANG_SCHEME_RE = re.compile(r"\bhxxp(s?)://", re.IGNORECASE)
+_OCR_SCHEME_RE = re.compile(
+    r"\b[hn][til1]{2}[po](s?)(?:://|;//|:[/]{1,2})(?=[a-zA-Z0-9-]+\.[a-zA-Z]{2,})",
+    re.IGNORECASE,
+)
 _SPACED_DOT_URL_RE = re.compile(r"(?<![@\w])([a-zA-Z0-9-]+(?:\s*\.\s*[a-zA-Z0-9-]+)+(?:/[^\s]*)?)")
 _SPLIT_LINE_URL_RE = re.compile(
     r"(https?://[^\s]+(?:[/.\-?&=_%]))\r?\n([A-Za-z0-9._~:/?#\[\]@!$&'()*+,;=%-]+)"
@@ -134,8 +138,8 @@ def extract_urls(text: str) -> ExtractedUrls:
             seen.add(key)
             ordered.append(item)
 
-    masked = despaced
-    for match in _SPECIAL_SCHEME_RE.finditer(despaced):
+    masked = _OCR_SCHEME_RE.sub(lambda m: f"http{m.group(1).lower()}://", despaced)
+    for match in _SPECIAL_SCHEME_RE.finditer(masked):
         _add(match.group(0))
     masked = _SPECIAL_SCHEME_RE.sub(" ", masked)
 

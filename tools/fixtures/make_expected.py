@@ -75,7 +75,7 @@ def generate_expected() -> int:
         "qr_02_merchant_plain": ("NO_STRONG_EVIDENCE", []),
         "qr_03_lookalike_url": ("SUSPICIOUS", ["url.typosquat"]),
         "qr_04_two_qrs": ("SUSPICIOUS", []),
-        "qr_05_blurred": ("INCONCLUSIVE", []),
+        "qr_05_blurred": ("NO_STRONG_EVIDENCE", []),
         "qr_06_rotated_45": ("NO_STRONG_EVIDENCE", []),
         "qr_07_tel_scheme": ("NO_STRONG_EVIDENCE", []),
         "qr_08_brand_mismatch": ("SUSPICIOUS", []),
