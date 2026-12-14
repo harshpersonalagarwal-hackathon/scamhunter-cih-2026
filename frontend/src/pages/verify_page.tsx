@@ -45,7 +45,7 @@ export function VerifyPage() {
         <div className="mt-5 rounded-xl border border-dashed border-line bg-canvas p-5">
           <label
             htmlFor={input_id}
-            className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-xl bg-brand-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-900"
+            className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-xl bg-action px-4 py-2.5 text-sm font-semibold text-action-fg transition-colors hover:bg-action-hover"
           >
             <FileSearch className="h-4 w-4" aria-hidden="true" />
             {t("verify_choose_pdf")}

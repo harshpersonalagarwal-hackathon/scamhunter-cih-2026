@@ -65,7 +65,7 @@ export function HistoryPage() {
           <p className="mt-1 text-sm text-muted">{t("history_empty_body")}</p>
           <Link
             to="/"
-            className="mt-4 inline-flex min-h-[44px] items-center rounded-xl bg-brand-700 px-4 py-2 text-sm font-semibold text-white"
+            className="mt-4 inline-flex min-h-[44px] items-center rounded-xl bg-action px-4 py-2 text-sm font-semibold text-action-fg transition-colors hover:bg-action-hover"
           >
             {t("nav_home")}
           </Link>

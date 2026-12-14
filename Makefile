@@ -22,8 +22,8 @@ demo:
 	@mkdir -p backend/var/uploads backend/var/packs
 	@echo "Starting offline ScamHunter demo (SQLite + inline worker, works with Wi-Fi off)..."
 	@trap 'kill 0' EXIT; \
-		(cd backend && DATABASE_URL="sqlite+aiosqlite:///./var/demo.db" QUEUE="inline" DEMO_MODE=1 TEST_MODE=1 OFFLINE_MODE=1 uv run uvicorn scamhunter.main:app --host 127.0.0.1 --port 8000) & \
-		(cd frontend && VITE_API_BASE="" pnpm dev --host 127.0.0.1 --port 5173) & \
+		(cd backend && NO_PROXY=127.0.0.1,localhost no_proxy=127.0.0.1,localhost DATABASE_URL="sqlite+aiosqlite:///./var/demo.db" QUEUE="inline" DEMO_MODE=1 TEST_MODE=1 OFFLINE_MODE=1 uv run uvicorn scamhunter.main:app --host 127.0.0.1 --port 8000) & \
+		(cd frontend && NO_PROXY=127.0.0.1,localhost no_proxy=127.0.0.1,localhost VITE_API_BASE="" pnpm dev --host 127.0.0.1 --port 5173) & \
 		wait
 
 fmt:
@@ -51,7 +51,7 @@ golden:
 
 e2e:
 	@if [ -d e2e ] && [ -f e2e/package.json ]; then \
-		cd e2e && pnpm test; \
+		cd e2e && NO_PROXY=127.0.0.1,localhost no_proxy=127.0.0.1,localhost pnpm test; \
 	elif [ -f frontend/playwright.config.ts ]; then \
 		cd frontend && pnpm exec playwright test; \
 	else \
