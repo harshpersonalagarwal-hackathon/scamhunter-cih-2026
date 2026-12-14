@@ -12,7 +12,8 @@ backend/.venv
 backend/.pytest_cache
 backend/.ruff_cache
 backend/var
-fixtures/cases/apk
+fixtures/cases/apk/*
+!fixtures/cases/apk/echallan_sms.apk
 fixtures/cases/image/*
 !fixtures/cases/image/shot_scam_invest_01.png
 fixtures/cases/qr/*
