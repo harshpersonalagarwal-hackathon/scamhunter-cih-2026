@@ -520,3 +520,60 @@ def test_job_lures_ignore_genuine_placements_salary_and_interviews(text: str) ->
     assert "lure.too_good" not in hints, f"False alarm lure.too_good on: {text}"
     assert "ask.call" not in hints, f"False alarm ask.call on: {text}"
     assert "channel.anomaly" not in hints, f"False alarm channel.anomaly on: {text}"
+
+
+@pytest.mark.parametrize(
+    ("text", "expected_hints"),
+    [
+        (
+            "SBI YONO: update PAN/KYC immediately. Verify here: http://sbi-kyc.example",
+            {"claim.bank_wallet", "ask.click"},
+        ),
+        (
+            "तुमचे बँक खाते आणि केवायसी बंद होईल. तात्काळ येथे लिंकवर क्लिक करा.",
+            {"claim.bank_wallet", "threat.consequence", "ask.click"},
+        ),
+        (
+            "DHL courier parcel held due to unpaid customs duty. Pay clearance fee now.",
+            {"claim.courier", "ask.pay"},
+        ),
+        (
+            "Airtel alert: install AnyDesk or TeamViewer screen sharing app to complete e-KYC.",
+            {"claim.utility_telecom", "ask.install"},
+        ),
+        (
+            "RTO e-challan unpaid. Download echallan.apk immediately to avoid court notice.",
+            {"claim.authority", "ask.install"},
+        ),
+        (
+            "Credit card reward points worth Rs 8,000 expire today. Redeem now via link below.",
+            {"claim.bank_wallet", "threat.urgency", "ask.click"},
+        ),
+        (
+            "FedEx customs clearance: restricted parcel seized, deposit Rs 25000 security bond.",
+            {"claim.courier", "claim.authority", "ask.pay"},
+        ),
+        (
+            "आपका पार्सल कस्टम विभाग में अटका है, छुड़ाने के लिए शुल्क जमा करें।",
+            {"claim.courier", "ask.pay"},
+        ),
+    ],
+)
+def test_remaining_claim_click_and_install_families(text: str, expected_hints: set[str]) -> None:
+    hints = _hints(text)
+    assert expected_hints <= hints, f"Missing {expected_hints - hints} in {hints} for: {text}"
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "Did you visit the bank branch today? Yes, Fixture Bank is closed on Saturday.",
+        "Your Axis Bank credit card statement for Nov is ready. Total due Rs 6,430 by 05-Jan.",
+        "आपका पैकेज आज डिलीवर हो गया है। धन्यवाद, इंडिया पोस्ट।",
+        "Your Flipkart parcel has been delivered today at 2pm. Thank you for shopping.",
+        "Download official bank app from Google Play Store for balance check.",
+    ],
+)
+def test_remaining_families_ignore_benign_bank_courier_and_store_notices(text: str) -> None:
+    hints = _hints(text)
+    assert not (hints & {"ask.click", "ask.install", "ask.pay", "ask.secret", "ask.receive_trap"})

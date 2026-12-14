@@ -466,6 +466,7 @@ families:
           - "security"
           - "deposit"
           - "unlock"
+          - "bond"
           - "fine"
           - "penalty"
           - "शुल्क"
@@ -547,7 +548,7 @@ families:
       - "\\b(?:send|transfer|pay|deposit|bhejo|पाठवा|भेज\\w*)\\b.{0,35}(?:rbi|safe|verification|institutional|vip)\\s+(?:bank\\s+|trading\\s+)?account\\b"
       - "\\b(?:invest|transfer|deposit|pay|निवेश|जमा|गुंतवणूक)\\b.{0,35}\\b(?:vip|institutional|guaranteed|double|upper\\s+circuit|[2-9]x|\\d{2,3}%)\\b"
       - "\\b(?:send|transfer|bhejo|पाठवा|भेज\\w*)\\b.{0,22}\\b(?:rs\\s*)?[1-9]\\d{2,}\\b(?![^.!?\n]*(?:debited|credited|salary|dinner|lunch|split|bill|invoice|maintenance|sip))"
-      - "\\b[1-9]\\d{2,}\\b.{0,38}(?:bhejo|invest|पाठवा|भेज\\w*|जमा\\s*(?:करें|करो|करा)|भरें)"
+      - "\\b[1-9]\\d{2,}\\b.{0,38}(?:bhejo|invest|पाठवा|भेज\\w*|जमा\\s*(?:करें|करो|करा)|ट्रांसफर\\s*(?:करें|करो|करा)|भरें)"
 
   - id: "claim.family"
     kind: "claim"
@@ -812,6 +813,11 @@ families:
           - "deactivated"
           - "account"
           - "institutional"
+          - "clearance"
+          - "seized"
+          - "bond"
+          - "duty"
+          - "held"
           - "स्वीकृत"
           - "अधिकारी"
           - "वारंट"
@@ -827,13 +833,150 @@ families:
       - "\\b(?:mumbai\\s+police|delhi\\s+police|cyber\\s+crime|crime\\s+branch|enforcement\\s+directorate|income\\s+tax\\s+refund|e-?challan|traffic\\s+challan)\\b"
       - "\\bsebi[- ]?(?:approved|registered)\\b(?![^.!?\n]*(?:advisory|beware|unregistered))"
 
+  - id: "claim.bank_wallet"
+    kind: "claim"
+    title: "Claims a bank account, card, KYC, PAN, or wallet/reward service"
+    weight: 20
+    windows:
+      - a:
+          - "bank"
+          - "account"
+          - "kyc"
+          - "pan"
+          - "debit card"
+          - "credit card"
+          - "atm card"
+          - "netbanking"
+          - "net banking"
+          - "internet banking"
+          - "wallet"
+          - "paytm"
+          - "phonepe"
+          - "gpay"
+          - "yono"
+          - "sbi"
+          - "hdfc"
+          - "icici"
+          - "axis"
+          - "kotak"
+          - "pnb"
+          - "canara"
+          - "amazon pay"
+          - "reward"
+          - "reward points"
+          - "केवाईसी"
+          - "केवायसी"
+          - "बैंक"
+          - "बँक"
+          - "खाता"
+          - "खाते"
+          - "पैन"
+          - "नेटबैंकिंग"
+          - "नेटबँकिंग"
+        b:
+          - "kyc"
+          - "pan"
+          - "update"
+          - "verify"
+          - "verification"
+          - "pending"
+          - "incomplete"
+          - "expired"
+          - "expire"
+          - "blocked"
+          - "block"
+          - "suspended"
+          - "closed"
+          - "deactivated"
+          - "hold"
+          - "unblock"
+          - "reactivate"
+          - "redeem"
+          - "alert"
+          - "fraud"
+          - "बंद"
+          - "अपडेट"
+          - "समाप्त"
+          - "पडताळणी"
+          - "ब्लॉक"
+          - "केवाईसी"
+          - "केवायसी"
+        max_gap: 6
+        ordered: false
+        same_sentence: true
+        not_near: ["holiday", "passbook", "statement", "saturday", "sunday", "branch", "debited", "credited", "cheque", "courtesy", "never asks"]
+        not_near_gap: 6
+    regexes:
+      - "\\b(?:sbi\\s*yono|paytm\\s*kyc|amazon\\s*pay\\s*account|hdfc\\s*bank\\s*(?:kyc|alert)|icici\\s*alert|reward\\s*points?|kyc/pan)\\b"
+
+  - id: "claim.courier"
+    kind: "claim"
+    title: "Claims a held parcel, courier delivery, or customs seizure"
+    weight: 25
+    windows:
+      - a: ["parcel", "courier", "shipment", "package", "customs", "fedex", "dhl", "india post", "bluedart", "delhivery", "पार्सल", "कूरियर", "कस्टम"]
+        b: ["held", "stuck", "pending", "unpaid", "duty", "clearance", "illegal", "restricted", "seized", "returned", "fee", "incomplete", "bond", "अटका", "रोक", "शुल्क", "अवैध", "छुड़ाने"]
+        max_gap: 8
+        ordered: false
+        same_sentence: true
+        not_near: ["delivered", "on the way", "out for delivery", "डिलीवर"]
+        not_near_gap: 6
+
+  - id: "ask.click"
+    kind: "ask"
+    title: "Asks you to click a link, verify online, or redeem details on a page"
+    weight: 20
+    negation_guard: true
+    windows:
+      - a: ["click", "tap", "open", "क्लिक", "उघडा", "खोलें"]
+        b: ["here", "link", "below", "url", "portal", "now", "लिंक", "लिंकवर", "येथे", "यहां"]
+        max_gap: 5
+        ordered: false
+        same_sentence: true
+      - a: ["verify", "update", "redeem", "submit", "complete", "reactivate", "re activate", "activate", "clear", "claim", "अपडेट"]
+        b: ["here", "now", "link", "below", "at", "via link", "लिंक", "लिंकवर", "येथे", "यहां"]
+        max_gap: 4
+        ordered: false
+        same_sentence: true
+        not_near: ["official", "branch", "pay by", "due on", "due by", "app or"]
+        not_near_gap: 5
+    regexes:
+      - "\\b(?:click|tap|open)\\s+(?:this\\s+|the\\s+|below\\s+)?(?:https?://|link)\\b"
+      - "\\b(?:verify|update|redeem|submit|claim)\\s+(?:here|now|at)\\b"
+      - "लिंक\\s*(?:पर|वर)\\s*क्लिक"
+
+  - id: "ask.install"
+    kind: "ask"
+    title: "Asks you to install an APK file or screen-sharing app"
+    weight: 50
+    negation_guard: true
+    keywords:
+      - "anydesk"
+      - "teamviewer"
+      - "quicksupport"
+      - "rustdesk"
+      - "screen sharing app"
+      - "screen share"
+      - "apk"
+      - "स्क्रीन शेयर"
+    windows:
+      - a: ["download", "install", "डाउनलोड", "इंस्टॉल", "टाका"]
+        b: ["app", "apk", "echallan", "file", "एपीके", "फाइल"]
+        max_gap: 4
+        ordered: false
+        same_sentence: true
+        not_near: ["official", "google play store", "app store"]
+        not_near_gap: 5
+    regexes:
+      - "\\b[a-z0-9_-]+\\.apk\\b"
+
   - id: "channel.anomaly"
     kind: "channel"
     title: "Suspicious personal handle, mobile number, or unverified payment channel"
     weight: 30
     regexes:
-      - "(?:mistake|accidentally|wrongly|galti(?:\\s+se)?|गलती(?:\\s+se)?|चुकून).{0,100}(?:[a-z0-9._-]+@(?:okaxis|okicici|oksbi|okhdfcbank|paytm|ybl|ibl|axl|upi|fbl|apl|icici|sbi|axisbank)|\\bupi[_ ]?\\d+\\b|(?:\\+91[\\s-]?)?[6-9]\\d{9}|\\bphone[_ ]?\\d+\\b|\\b(?:is|this|my)\\s+(?:number|upi)\\b)"
-      - "(?:urgent(?:ly)?|turant|jaldi|loan|prize|lottery|reward|kyc|verification|customs|refund|parcel|clearance|transfer|send|bhejo|पाठवा|भेजें|वापस|परत).{0,45}(?:[a-z0-9._-]+@(?:okaxis|okicici|oksbi|okhdfcbank|paytm|ybl|ibl|axl|upi|fbl|apl|axisbank)|\\bupi[_ ]?\\d+\\b)"
+      - "(?:mistake|accidentally|wrongly|galti(?:\\s+se)?|गलती(?:\\s+से)?|चुकून).{0,100}(?:[a-z0-9._-]+@(?:okaxis|okicici|oksbi|okhdfcbank|paytm|ybl|ibl|axl|upi|fbl|apl|icici|sbi|axisbank|fixtureupi)|\\bupi[_ ]?\\d+\\b|(?:\\+91[\\s-]?)?[6-9]\\d{9}|\\bphone[_ ]?\\d+\\b|\\b(?:is|this|my)\\s+(?:number|upi)\\b)"
+      - "(?:urgent(?:ly)?|turant|jaldi|loan|prize|lottery|reward|kyc|verification|customs|refund|parcel|clearance|transfer|send|bhejo|पाठवा|भेजें|वापस|परत).{0,45}(?:[a-z0-9._-]+@(?:okaxis|okicici|oksbi|okhdfcbank|paytm|ybl|ibl|axl|upi|fbl|apl|axisbank|fixtureupi)|\\bupi[_ ]?\\d+\\b)"
       - "(?:t\\.me/|wa\\.me/|\\b(?:telegram|whatsapp|hr|recruiter)\\b.{0,35}(?:@[a-z0-9_]{3,}|(?:\\+91[\\s-]?)?[6-9]\\d{9}|\\bphone[_ ]?\\d+\\b))"
       - "(?:\\b(?:bank|kyc|sebi|rbi|police|cbi|customs|electricity|gas|sim|officer|advisor|अधिकारी)\\b.{0,45}(?:(?:\\+91[\\s-]?)?[6-9]\\d{9}|\\bphone[_ ]?\\d+\\b))"
       - "(?:(?:\\+91[\\s-]?)?[6-9]\\d{9}|\\bphone[_ ]?\\d+\\b).{0,35}(?:अधिकारी|संपर्क|officer|advisor)"
