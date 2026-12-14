@@ -8,8 +8,10 @@ docs
 assets
 tools
 fixtures/cases/apk
-fixtures/cases/image
-fixtures/cases/qr
+fixtures/cases/image/*
+!fixtures/cases/image/shot_scam_invest_01.png
+fixtures/cases/qr/*
+!fixtures/cases/qr/qr_01_refund_pay.png
 fixtures/cases/url
 fixtures/expected
 fixtures/train
