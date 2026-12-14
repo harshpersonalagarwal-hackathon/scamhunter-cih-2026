@@ -1,5 +1,5 @@
 SHELL := /bin/bash
-.PHONY: setup dev dev_backend dev_worker dev_frontend demo fmt lint typecheck test golden e2e fixtures verify du clean_heavy smoke
+.PHONY: setup dev dev_backend dev_worker dev_frontend demo fmt lint typecheck test golden e2e eval fixtures verify du clean_heavy smoke
 
 setup:
 	cd backend && uv python install 3.12 && uv sync && uv run playwright install --only-shell chromium
@@ -74,6 +74,9 @@ smoke:
 
 du:
 	@python3 tools/check_storage.py
+
+eval:
+	@cd backend && uv run --no-sync python ../tools/eval.py
 
 clean_heavy:
 	rm -rf backend/.venv frontend/node_modules "$$HOME/Library/Caches/ms-playwright" "$$HOME/.cache/uv" "$$HOME/Library/pnpm/store"
