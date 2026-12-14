@@ -15,13 +15,13 @@ repos:
         files: ^backend/
       - id: frontend-prettier
         name: prettier
-        entry: pnpm --dir frontend exec prettier --write --ignore-unknown
+        entry: bash -c 'cd frontend && pnpm exec prettier --write --ignore-unknown "${@/#frontend\//}"' --
         language: system
         files: ^frontend/
         types_or: [javascript, jsx, ts, tsx, css, json, html]
       - id: frontend-eslint
         name: eslint
-        entry: pnpm --dir frontend exec eslint --fix
+        entry: bash -c 'cd frontend && pnpm exec eslint --fix "${@/#frontend\//}"' --
         language: system
         files: ^frontend/
         types_or: [javascript, jsx, ts, tsx]
