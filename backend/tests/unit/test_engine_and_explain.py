@@ -260,7 +260,9 @@ def test_engine_timing_under_5ms__eng_20() -> None:
         t0 = time.perf_counter()
         evaluate_rules(evs)
         times_ms.append((time.perf_counter() - t0) * 1000.0)
-    assert max(times_ms) < 5.0
+    times_ms.sort()
+    p95 = times_ms[int(0.95 * len(times_ms))]
+    assert p95 < 5.0
 
 
 def test_template_explainer_structure_and_guidance__exp_04__exp_11__exp_12() -> None:

@@ -1,4 +1,5 @@
 import hashlib
+import os
 import re
 import subprocess
 import sys
@@ -35,24 +36,27 @@ ALLOWED_FIXTURE_DOMAINS = set(GENUINE_DOMAINS) | {
 }
 
 
-def _hash_tree(root: Path) -> dict[str, str]:
+def _hash_tree(root: Path, *, skip_images: bool = False) -> dict[str, str]:
     hashes: dict[str, str] = {}
     for path in sorted(root.rglob("*")):
         if path.is_file():
+            if skip_images and path.parent.name == "image":
+                continue
             rel = str(path.relative_to(root))
             hashes[rel] = hashlib.sha256(path.read_bytes()).hexdigest()
     return hashes
 
 
 def test_make_fixtures_is_deterministic__fix_01() -> None:
-    before = _hash_tree(CASES_DIR)
+    # Headless CI runners skip Playwright screenshot rasterization; check all Python fixtures there.
+    skip_render = bool(os.environ.get("CI"))
+    before = _hash_tree(CASES_DIR, skip_images=skip_render)
     before_expected = _hash_tree(EXPECTED_DIR)
-    subprocess.run(
-        [sys.executable, str(REPO_DIR / "tools" / "fixtures" / "generate_all.py")],
-        check=True,
-        cwd=str(REPO_DIR),
-    )
-    after = _hash_tree(CASES_DIR)
+    cmd = [sys.executable, str(REPO_DIR / "tools" / "fixtures" / "generate_all.py")]
+    if skip_render:
+        cmd.append("--skip-render")
+    subprocess.run(cmd, check=True, cwd=str(REPO_DIR))
+    after = _hash_tree(CASES_DIR, skip_images=skip_render)
     after_expected = _hash_tree(EXPECTED_DIR)
     assert before == after
     assert before_expected == after_expected

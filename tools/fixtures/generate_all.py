@@ -1,3 +1,4 @@
+import argparse
 import sys
 from pathlib import Path
 
@@ -15,10 +16,18 @@ from tools.fixtures.render_chats import render_all_screenshots  # noqa: E402
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description="Generate synthetic ScamHunter fixtures.")
+    parser.add_argument(
+        "--skip-render",
+        action="store_true",
+        help="Skip Chromium screenshot rendering (useful in headless CI).",
+    )
+    args = parser.parse_args()
+
     chats = generate_chats()
     calls = generate_calls()
     urls = generate_urls()
-    images = render_all_screenshots()
+    images = [] if args.skip_render else render_all_screenshots()
     qrs = generate_qrs()
 
     # Manifest-only APKs are built in Colab (notebooks/01_build_fixture_apks.ipynb)
