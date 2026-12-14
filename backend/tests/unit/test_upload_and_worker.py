@@ -82,8 +82,8 @@ async def test_arq_worker_jobs_run_cleanly(
     async with session_factory() as session:
         rec = CheckRecord(
             content_hash="abc123",
-            input_kind="image",
-            masked_text=None,
+            input_kind="text",
+            masked_text="Fixture Bank branch is closed on Saturday.",
             status="queued",
         )
         session.add(rec)

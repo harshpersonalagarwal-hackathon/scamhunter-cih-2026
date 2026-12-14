@@ -114,10 +114,13 @@ async def validate_and_store_upload(upload: UploadFile, settings: Settings) -> S
 
     digest = hashlib.sha256(payload).hexdigest()
     upload_dir = settings.upload_path
-    upload_dir.mkdir(parents=True, exist_ok=True)
     dest = upload_dir / digest
-    dest.write_bytes(payload)
-    os.chmod(dest, 0o600)
+    try:
+        upload_dir.mkdir(parents=True, exist_ok=True)
+        dest.write_bytes(payload)
+        os.chmod(dest, 0o600)
+    except OSError as exc:
+        raise UploadError(503, "Temporary storage unavailable. Please try again shortly.") from exc
 
     return StoredUpload(
         kind=kind,

@@ -3,6 +3,7 @@ summaries:
   NO_STRONG_EVIDENCE: "No strong scam signals were found. Still verify the sender independently before acting."
   INCONCLUSIVE: "Not enough clear information to finish checking. Share more text or a clearer screenshot."
   INCONCLUSIVE_SHORT: "There is not enough readable text to check. Paste the full message or link."
+  INCONCLUSIVE_IMAGE_EMPTY: "We could not read any text from this image. Upload a clearer screenshot or paste the text."
 
 next_steps:
   SUSPICIOUS:

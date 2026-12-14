@@ -55,13 +55,17 @@ def render_template_explanation(
     lang: str = "en",
     *,
     short_input: bool = False,
+    empty_image: bool = False,
     evidence: Sequence[TrustEvidence] = (),
 ) -> ExplanationResult:
     """Render grounded verdict summary, reasons, and next steps from local YAML templates."""
     tpl = load_language_templates(lang)
-    summary_key = (
-        "INCONCLUSIVE_SHORT" if (verdict == Verdict.INCONCLUSIVE and short_input) else verdict.value
-    )
+    if verdict == Verdict.INCONCLUSIVE and empty_image:
+        summary_key = "INCONCLUSIVE_IMAGE_EMPTY"
+    elif verdict == Verdict.INCONCLUSIVE and short_input:
+        summary_key = "INCONCLUSIVE_SHORT"
+    else:
+        summary_key = verdict.value
     summary = tpl.summaries.get(summary_key) or tpl.summaries[verdict.value]
     steps = list(tpl.next_steps.get(verdict.value, ()))
 

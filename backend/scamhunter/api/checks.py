@@ -1,5 +1,4 @@
 import hashlib
-import shutil
 from datetime import UTC, datetime, timedelta
 from typing import Annotated
 from uuid import UUID
@@ -28,11 +27,13 @@ from scamhunter.api.schemas import (
 from scamhunter.engine.fuse import FiredRule
 from scamhunter.events import stream_check_events
 from scamhunter.explain.template import render_template_explanation
+from scamhunter.intake.ocr import check_tesseract_langs
 from scamhunter.intake.redact import redact_text
 from scamhunter.intake.text_norm import decode_text_bytes, normalize_whitespace
 from scamhunter.intake.upload import UploadError, validate_and_store_upload
 from scamhunter.logging import get_logger
 from scamhunter.models import CheckRecord
+from scamhunter.trust.evidence import TrustEvidence
 from scamhunter.worker import enqueue_or_run_inline
 
 log = get_logger(__name__)
@@ -50,7 +51,8 @@ async def default_ollama_probe(base_url: str) -> bool:
 
 
 def default_ocr_probe() -> str:
-    return "tesseract" if shutil.which("tesseract") is not None else "unavailable"
+    available, _ = check_tesseract_langs()
+    return "tesseract" if available else "unavailable"
 
 
 def normalize_content_hash(
@@ -257,6 +259,14 @@ async def get_check(
             item.rule_hint == "analysis_incomplete" and item.source == "intake"
             for item in record.evidence_items
         )
+        empty_image = (
+            record.input_kind == "image"
+            and not (record.masked_text or "").strip()
+            and any(
+                item.rule_hint == "analysis_incomplete" and item.source == "ocr"
+                for item in record.evidence_items
+            )
+        )
         localized = render_template_explanation(
             Verdict(record.verdict),
             [
@@ -270,6 +280,19 @@ async def get_check(
             ],
             lang=lang,
             short_input=short_input,
+            empty_image=empty_image,
+            evidence=[
+                TrustEvidence(
+                    rule_hint=item.rule_hint,
+                    kind=item.kind,
+                    title=item.title,
+                    detail=item.detail,
+                    weight_hint=item.weight_hint,
+                    source=item.source,
+                    confidence=item.confidence,
+                )
+                for item in record.evidence_items
+            ],
         )
         summary = localized.summary
         reasons = localized.reasons
