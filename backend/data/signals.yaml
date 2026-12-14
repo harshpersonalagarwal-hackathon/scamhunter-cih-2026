@@ -470,11 +470,15 @@ families:
           - "टैक्स"
           - "आयकर"
           - "जीएसटी"
+          - "प्रोसेसिंग"
+          - "रजिस्ट्रेशन"
+          - "पंजीकरण"
+          - "नोंदणी"
           - "दंड"
-        max_gap: 6
+        max_gap: 7
         ordered: false
         same_sentence: true
-        not_near: ["treasurer", "society", "maintenance", "college", "school", "tuition", "exam", "semester", "library", "lic", "official", "app or"]
+        not_near: ["treasurer", "society", "maintenance", "college", "school", "tuition", "exam", "semester", "library", "lic", "official", "app or", "policy"]
         not_near_gap: 6
       - a:
           - "mistake"
@@ -583,6 +587,60 @@ families:
       - "\\b(?:do\\s+not|dont|never)\\s+tell\\s+(?:anyone|family|your\\s+family)\\b"
       - "(?:घरी|कुटुंबाला|कोणालाही).{0,18}(?:सांगू\\s+नका|नको)"
       - "(?:परिवार|घर|किसी\\s+को).{0,18}(?:न\\s+बताएं|मत\\s+बता)"
+
+  - id: "lure.too_good"
+    kind: "lure"
+    title: "Promises easy money, prizes, approved claims/loans, guaranteed returns, or high daily job pay"
+    weight: 30
+    windows:
+      - a:
+          - "epf"
+          - "epfo"
+          - "pf"
+          - "tax refund"
+          - "income tax refund"
+          - "lottery"
+          - "lucky draw"
+          - "kbc"
+          - "prize"
+          - "reward"
+          - "cashback"
+          - "loan"
+          - "claim"
+          - "bonus"
+          - "इनाम"
+          - "लॉटरी"
+          - "बक्षीस"
+          - "कर्ज"
+          - "पीएफ"
+          - "क्लेम"
+        b:
+          - "won"
+          - "winner"
+          - "approved"
+          - "approve"
+          - "sanctioned"
+          - "pass"
+          - "passed"
+          - "no cibil"
+          - "without cibil"
+          - "instant loan"
+          - "lakh"
+          - "lakhs"
+          - "crore"
+          - "जीता"
+          - "निकली"
+          - "मंजूर"
+          - "पास"
+          - "जिंकले"
+        max_gap: 7
+        ordered: false
+        same_sentence: true
+    regexes:
+      - "\\b(?:won|winner|lucky\\s+draw|kbc\\s+lottery|without\\s+cibil|no\\s+cibil|instant\\s+loan)\\b"
+      - "\\bcongratulations\\b.{0,28}\\b(?:won|winner|lottery|prize|lakh|crore|loan)\\b"
+      - "\\b(?:epf|epfo|tax\\s+refund|income\\s+tax\\s+refund|loan|claim)\\b.{0,35}\\b(?:approved|sanctioned|pass(?:ed)?)\\b"
+      - "(?:लॉटरी|इनाम|बक्षीस|क्लेम|कर्ज).{0,35}(?:मंजूर|निकली|जीती|जिंकले|पास)"
 
   - id: "channel.anomaly"
     kind: "channel"

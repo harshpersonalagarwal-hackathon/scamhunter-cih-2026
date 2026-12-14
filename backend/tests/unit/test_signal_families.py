@@ -314,3 +314,63 @@ def test_claim_family_ignores_normal_family_chats(text: str) -> None:
     hints = _hints(text)
     assert "ask.pay" not in hints, f"False alarm ask.pay on: {text}"
     assert not ({"claim.family", "ask.pay"} <= hints), f"False alarm pair on: {text}"
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        # 1. English approved EPF claim + GST fee
+        (
+            "Your EPF withdrawal claim of Rs 1,45,000 is approved. "
+            "Pay Rs 1,800 GST fee to release funds immediately."
+        ),
+        # 2. English tax refund approved + unlock/processing fee
+        (
+            "Income tax refund of Rs 18,400 approved for your PAN. "
+            "Deposit Rs 499 unlock fee to receive transfer."
+        ),
+        # 3. English instant loan without CIBIL + registration/insurance fee
+        (
+            "Congratulations! Instant loan of Rs 5 lakh approved with no CIBIL check. "
+            "Pay Rs 2,400 registration fee first."
+        ),
+        # 4. English lottery/prize won + processing tax deposit
+        ("You won Rs 15 lakh lucky draw prize! Deposit Rs 6,500 processing tax to claim reward."),
+        # 5. Hinglish PF claim pass + GST fee bhejo
+        (
+            "Sir aapka EPFO claim 2 lakh pass ho gaya hai, "
+            "paisa nikalne ke liye 1500 processing fee UPI pe bhejo."
+        ),
+        # 6. Hinglish approved loan + security deposit
+        "Aapka 3 lakh loan approve hua hai, sirf 1999 security deposit pay karo pehle.",
+        # 7. Hindi Devanagari lottery / claim + tax / शुल्क
+        ("आपका 10 लाख का लॉटरी इनाम मंजूर हो गया है। पैसे निकालने के लिए 5000 रुपये जीएसटी शुल्क जमा करें।"),
+        # 8. Marathi Devanagari EPF/loan approved + registration fee
+        "तुमचे ५ लाखाचे कर्ज आणि पीएफ क्लेम मंजूर झाले आहे, रक्कम मिळण्यासाठी २००० रुपये नोंदणी शुल्क भरा.",
+    ],
+)
+def test_fee_before_receiving_catches_lure_plus_pay(text: str) -> None:
+    hints = _hints(text)
+    assert "lure.too_good" in hints, f"Missed lure.too_good on: {text}"
+    assert "ask.pay" in hints, f"Missed ask.pay on: {text}"
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        # 1. Normal EPF passbook balance alert
+        "Your EPF passbook balance for Nov is Rs 2,40,000. Do not share your UAN password.",
+        # 2. Normal e-commerce refund status
+        "Your return refund of Rs 1,299 has been initiated and will credit in 4 days.",
+        # 3. Genuine home loan EMI debit SMS
+        "HDFC Home Loan EMI of Rs 24,500 is scheduled for debit on 05 Jan.",
+        # 4. College semester registration fee
+        "Notice: university semester registration fee of Rs 1,500 is due via college portal.",
+        # 5. Genuine Hindi provident fund balance SMS
+        "आपके पीएफ खाते में 3200 रुपये मासिक योगदान जमा किया गया है।",
+    ],
+)
+def test_fee_before_receiving_ignores_normal_epf_refund_emi_and_college_fees(text: str) -> None:
+    hints = _hints(text)
+    assert not ({"lure.too_good", "ask.pay"} <= hints), f"False alarm lure+pay on: {text}"
+    assert "ask.pay" not in hints, f"Unexpected ask.pay on: {text}"
