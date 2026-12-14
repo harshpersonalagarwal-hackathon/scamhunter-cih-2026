@@ -67,4 +67,109 @@ spelling_map:
   ekyc: kyc
   netbanking: netbanking
 
-families: []
+families:
+  - id: "ask.secret"
+    kind: "ask"
+    title: "Asks for OTP, PIN, CVV, or password"
+    weight: 65
+    negation_guard: true
+    windows:
+      - a:
+          - "share"
+          - "sharing"
+          - "tell"
+          - "give"
+          - "enter"
+          - "type"
+          - "submit"
+          - "provide"
+          - "forward"
+          - "read"
+          - "reply"
+          - "disclose"
+          - "dictate"
+          - "ask"
+          - "asks"
+          - "asking"
+          - "batao"
+          - "bhejo"
+          - "dedo"
+          - "daalo"
+          - "dalo"
+          - "dalen"
+          - "likho"
+          - "de do"
+          - "chahiye"
+          - "बताएं"
+          - "बताओ"
+          - "बताइए"
+          - "बतायें"
+          - "भेजें"
+          - "भेजो"
+          - "भेजिए"
+          - "दीजिए"
+          - "डालें"
+          - "डालो"
+          - "दर्ज"
+          - "साझा"
+          - "शेयर"
+          - "लिखें"
+          - "मांग"
+          - "मांगता"
+          - "पूछ"
+          - "सांगा"
+          - "द्या"
+          - "पाठवा"
+          - "टाका"
+          - "नोंदवा"
+          - "प्रविष्ट"
+          - "शेअर"
+          - "विचार"
+          - "विचारते"
+        b:
+          - "otp"
+          - "pin"
+          - "mpin"
+          - "tpin"
+          - "upipin"
+          - "upi pin"
+          - "atm pin"
+          - "card pin"
+          - "cvv"
+          - "cvc"
+          - "password"
+          - "passcode"
+          - "verification code"
+          - "secret code"
+          - "ओटीपी"
+          - "पिन"
+          - "यूपीआई पिन"
+          - "सीवीवी"
+          - "पासवर्ड"
+        max_gap: 5
+        ordered: false
+        same_sentence: true
+      - a: ["send", "put", "need"]
+        b:
+          - "otp"
+          - "pin"
+          - "mpin"
+          - "tpin"
+          - "upipin"
+          - "upi pin"
+          - "cvv"
+          - "password"
+          - "passcode"
+        max_gap: 4
+        ordered: true
+        same_sentence: true
+      - a: ["confirm", "verify"]
+        b: ["otp", "pin", "cvv", "password", "ओटीपी", "पिन"]
+        max_gap: 2
+        ordered: true
+        same_sentence: true
+    regexes:
+      - "\\b(?:otp|pin|cvv|password)\\s+(?:that\\s+|which\\s+)?(?:you|u)\\s+(?:just\\s+)?received\\b"
+      - "\\bjust\\s+received\\s+(?:the\\s+|your\\s+|an\\s+)?(?:otp|pin|cvv)\\b"
+      - "\\breply\\b.{0,20}\\b(?:otp|pin|cvv|password)\\b"
+      - "(?:आलेला|आया\\s+हुआ)\\s*(?:ओटीपी|पिन)"

@@ -10,6 +10,9 @@ from scamhunter.trust.evidence import TrustEvidence
 
 _DEFAULT_SIGNALS_PATH = Path(__file__).resolve().parents[2] / "data" / "signals.yaml"
 _SENTENCE_BREAK_RE = re.compile(r"[.?!।\n;]+")
+_NON_NEGATING_OBJECTS: frozenset[str] = frozenset(
+    {"worry", "fear", "panic", "hesitate", "wait", "delay", "miss", "ignore"}
+)
 
 DEFAULT_NEGATION_WORDS: frozenset[str] = frozenset(
     {
@@ -245,7 +248,9 @@ def _is_span_negated(
     lo = max(0, span_start - 4)
     for idx in range(lo, span_start):
         if sentence_ids[idx] == sent_start and tokens[idx].text in neg_words:
-            return True
+            next_tok = tokens[idx + 1].text if idx + 1 < len(tokens) else ""
+            if next_tok not in _NON_NEGATING_OBJECTS:
+                return True
     # Also check inside the span itself (e.g. "never ask ... otp" or "otp mat batao")
     for idx in range(span_start, min(span_end, len(tokens))):
         if tokens[idx].text in neg_words:
