@@ -153,7 +153,11 @@ def load_registry(
     use_test = (
         include_test
         if include_test is not None
-        else (settings.test_mode or settings.demo_mode or settings.app_env == "dev")
+        else (
+            settings.test_mode
+            or settings.demo_mode
+            or settings.app_env in ("dev", "development", "test")
+        )
     )
     key = (resolved, use_test)
 

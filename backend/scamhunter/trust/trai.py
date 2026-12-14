@@ -12,12 +12,15 @@ _TRAI_UPPER_NO_SUFFIX_RE = re.compile(
 )
 _MALFORMED_TRAI_RE = re.compile(r"(?:^|\s)([A-Z]{2})-(?:\s|$|:)")
 _MOBILE_SENDER_RE = re.compile(
-    r"(?:^\s*|\b(?:from|sender)\s*:?\s+)(?:\+91[\s-]?)?([6-9]\d{9}|\[PHONE_\d+\])(?:\s*:|\s*-|\s+|$)",
+    r"(?:^\s*|\b(?:from|sender|call|contact|whatsapp|helpline|officer|dial)\s*(?:on|at|:|-)?\s+)"
+    r"(?:\+91[\s-]?)?([6-9]\d{9}|\[PHONE_\d+\])(?:\s*:|\s*-|\s+|$)",
     re.MULTILINE | re.IGNORECASE,
 )
 
 _GOVT_CLAIMS_RE = re.compile(
-    r"(?i)\b(?:rto|e-?challan|challan|police|cbi|income\s+tax|tax|cyber\s+cell|govt|government|customs|court|warrant)\b"
+    r"(?i)\b(?:rto|e-?challan|challan|police|cbi|income\s+tax|tax|cyber\s+cell|"
+    r"crime\s+branch|narcotics|enforcement|trai|telecom|uidai|aadhaar|govt|"
+    r"government|customs|court|warrant)\b"
     r"|चालान|आरटीओ|सीबीआई|पुलिस|गिरफ्तारी|साइबर\s+सेल"
 )
 _BANK_CLAIMS_RE = re.compile(

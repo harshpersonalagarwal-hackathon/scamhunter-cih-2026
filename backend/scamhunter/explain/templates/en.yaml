@@ -52,6 +52,7 @@ reasons:
   phrase_customs_parcel: "The message demands fees for a stuck courier parcel or customs check."
   phrase_investment_group: "The message promises guaranteed daily profits or asks for tax to withdraw."
   phrase_task_scam: "The message offers easy task pay before asking for prepaid deposits."
+  phrase_prize_lottery: "The message claims you won a lottery, prize, or cashback reward to lure clicks or PIN entry."
   phrase_kyc_expiry: "The message claims KYC expiry today and warns your account will close."
   phrase_urgency_secrecy: "The sender pressures you to act immediately or keep things secret."
   phrase_payment_ask: "The message pushes for an urgent fee or refund transfer."

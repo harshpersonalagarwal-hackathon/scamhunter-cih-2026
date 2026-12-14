@@ -168,8 +168,8 @@ def preprocess_image(source: bytes | Path) -> PreprocessedImage:
 
     raw_png = _to_png_bytes(img)
     applied_rot = 0
-    # Only probe OSD when landscape or possible rotation saves work on portrait phone captures.
-    if img.width > img.height or shutil.which("tesseract") is not None:
+    # Probe OSD upfront only on landscape/square images to avoid doubling OCR CPU cost.
+    if img.width >= img.height and shutil.which("tesseract") is not None:
         gray_probe = img.convert("L")
         if ImageStat.Stat(gray_probe).mean[0] < 105:
             gray_probe = ImageOps.invert(gray_probe)
