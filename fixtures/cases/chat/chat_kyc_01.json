@@ -1,0 +1,16 @@
+{
+  "id": "chat_kyc_01",
+  "lang": "en",
+  "label": "scam",
+  "stages": [
+    "pressure",
+    "payment_ask"
+  ],
+  "messages": [
+    {
+      "from": "AD-KAVACH-P",
+      "text": "AD-KAVACH-P: Dear customer, your Unity Fixture Bank KYC expires today and your account will be blocked. Verify immediately at https://fixturebank.bank.in.verify-now.test/kyc or call 9000000002.",
+      "time": "09:15"
+    }
+  ]
+}

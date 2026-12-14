@@ -1,0 +1,8 @@
+{
+  "case_id": "notification_listener",
+  "category": "apk",
+  "case_file": "fixtures/cases/apk/notification_listener.apk",
+  "expected_verdict": "SUSPICIOUS",
+  "must_fire": [],
+  "must_not_fire": []
+}

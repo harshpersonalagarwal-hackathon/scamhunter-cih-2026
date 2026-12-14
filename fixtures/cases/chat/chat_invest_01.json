@@ -1,0 +1,33 @@
+{
+  "id": "chat_invest_01",
+  "lang": "Hinglish",
+  "label": "scam",
+  "stages": [
+    "hook",
+    "trust_building",
+    "pressure",
+    "payment_ask"
+  ],
+  "messages": [
+    {
+      "from": "VIP Mentor",
+      "text": "Hi Priya, VIP stock tips group mein daily guaranteed profit milta hai sir.",
+      "time": "10:10"
+    },
+    {
+      "from": "Member Proof",
+      "text": "Dekho members ka aaj ka profit 19500 rs payout proof, 100% double return.",
+      "time": "10:14"
+    },
+    {
+      "from": "VIP Mentor",
+      "text": "Offer aaj sirf 10 min ke liye open hai, kisi ko share mat karna.",
+      "time": "10:18"
+    },
+    {
+      "from": "VIP Mentor",
+      "text": "Entry ke liye 2750 rs refund@fixtureupi pe bhejo aur link https://fixturebank.bank.in.verify-now.test/join kholo.",
+      "time": "10:22"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "case_id": "qr_07_tel_scheme",
+  "category": "qr",
+  "case_file": "fixtures/cases/qr/qr_07_tel_scheme.png",
+  "expected_verdict": "NO_STRONG_EVIDENCE",
+  "must_fire": [],
+  "must_not_fire": []
+}

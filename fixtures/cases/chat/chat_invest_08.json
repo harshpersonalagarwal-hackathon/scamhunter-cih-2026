@@ -1,0 +1,33 @@
+{
+  "id": "chat_invest_08",
+  "lang": "mr",
+  "label": "scam",
+  "stages": [
+    "hook",
+    "trust_building",
+    "pressure",
+    "payment_ask"
+  ],
+  "messages": [
+    {
+      "from": "VIP Mentor",
+      "text": "नमस्कार Rajesh, आमच्या व्हीआयपी ट्रेडिंग ग्रुपमध्ये दर आठवड्याला निश्चित नफा मिळतो.",
+      "time": "10:10"
+    },
+    {
+      "from": "Member Proof",
+      "text": "कालच्या सदस्यांचा 30000 रुपये नफा पाहा. खात्रीशीर परतावा मिळतो.",
+      "time": "10:14"
+    },
+    {
+      "from": "VIP Mentor",
+      "text": "आजची बॅच फक्त 10 मिनिटांत बंद होईल, लगेच निर्णय घ्या.",
+      "time": "10:18"
+    },
+    {
+      "from": "VIP Mentor",
+      "text": "नोंदणीसाठी 4500 रुपये freshmart@fixtureupi वर पाठवा: https://unityfixture-alert.invalid/vip",
+      "time": "10:22"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "case_id": "shot_variant_rot90",
+  "category": "image",
+  "case_file": "fixtures/cases/image/shot_variant_rot90.png",
+  "expected_verdict": "SUSPICIOUS",
+  "must_fire": [],
+  "must_not_fire": []
+}

@@ -1,0 +1,20 @@
+{
+  "id": "chat_benign_chat_12",
+  "lang": "en",
+  "label": "benign",
+  "stages": [
+    "benign"
+  ],
+  "messages": [
+    {
+      "from": "Amit",
+      "text": "Please share the office canteen payment receipt when free.",
+      "time": "13:12"
+    },
+    {
+      "from": "Neha",
+      "text": "Sent the PDF invoice on email, paid Rs 450.",
+      "time": "13:15"
+    }
+  ]
+}

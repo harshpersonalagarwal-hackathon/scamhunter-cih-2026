@@ -1,0 +1,27 @@
+{
+  "id": "chat_tax_withdraw_04",
+  "lang": "en",
+  "label": "scam",
+  "stages": [
+    "trust_building",
+    "payment_ask",
+    "pressure"
+  ],
+  "messages": [
+    {
+      "from": "Desk Admin",
+      "text": "Your trading profit of Rs 65000 is ready for release.",
+      "time": "14:01"
+    },
+    {
+      "from": "Desk Admin",
+      "text": "Pay 15% tax fee Rs 7500 first to support@okfixture to withdraw your profit.",
+      "time": "14:03"
+    },
+    {
+      "from": "Desk Admin",
+      "text": "If unpaid in 30 minutes your wallet freezes permanently.",
+      "time": "14:05"
+    }
+  ]
+}

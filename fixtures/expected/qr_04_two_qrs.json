@@ -1,0 +1,8 @@
+{
+  "case_id": "qr_04_two_qrs",
+  "category": "qr",
+  "case_file": "fixtures/cases/qr/qr_04_two_qrs.png",
+  "expected_verdict": "SUSPICIOUS",
+  "must_fire": [],
+  "must_not_fire": []
+}

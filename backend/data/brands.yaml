@@ -1,0 +1,49 @@
+# Fictional identities used for synthetic testing and development.
+# Team members can add verified real Indian bank/govt brands under `brands` before production.
+
+brands: []
+
+test_brands:
+  - name: "Fixture Bank"
+    aliases: ["fixturebank", "fxbank", "fixture bank"]
+    official_domains: ["fixturebank.bank.in"]
+    sender_ids: ["FXBANK"]
+    kind: "bank"
+  - name: "Unity Fixture Bank"
+    aliases: ["unityfixture", "unity fixture", "unitybank"]
+    official_domains: ["unityfixture.bank.in"]
+    sender_ids: ["UNTYFX"]
+    kind: "bank"
+  - name: "Kavach Sahakari Bank"
+    aliases: ["kavachbank", "kavach sahakari", "kavach"]
+    official_domains: ["kavachsahakari.bank.in"]
+    sender_ids: ["KAVACH"]
+    kind: "bank"
+  - name: "Fixture Govt"
+    aliases: ["fxgovt", "fixture govt", "tax fixture", "cyber fixture"]
+    official_domains: ["fxgovt.gov.in"]
+    sender_ids: ["FXGOVT"]
+    kind: "govt"
+  - name: "Fixture RTO"
+    aliases: ["fxrto", "rto e-challan", "echallan", "vahan fixture"]
+    official_domains: ["fxrto.gov.in"]
+    sender_ids: ["FXRTO"]
+    kind: "govt"
+
+test_shorteners:
+  - "fxurl.test"
+  - "go.fx.test"
+  - "link.fx.example"
+
+risky_tlds:
+  - "xyz"
+  - "top"
+  - "click"
+  - "loan"
+  - "tk"
+  - "ml"
+  - "ga"
+  - "cf"
+  - "gq"
+  - "buzz"
+  - "work"

@@ -1,0 +1,27 @@
+{
+  "id": "chat_task_scam_03",
+  "lang": "en",
+  "label": "scam",
+  "stages": [
+    "hook",
+    "trust_building",
+    "payment_ask"
+  ],
+  "messages": [
+    {
+      "from": "HR Recruiter",
+      "text": "Work from home part-time task: like 3 videos and earn Rs 1500 daily.",
+      "time": "11:02"
+    },
+    {
+      "from": "HR Recruiter",
+      "text": "You completed trial task! Now complete prepaid merchant task Rs 3000.",
+      "time": "11:15"
+    },
+    {
+      "from": "HR Recruiter",
+      "text": "Transfer Rs 3000 to freshmart@fixtureupi and unlock Rs 4200 bonus at https://kavach-kyc.example/task",
+      "time": "11:20"
+    }
+  ]
+}

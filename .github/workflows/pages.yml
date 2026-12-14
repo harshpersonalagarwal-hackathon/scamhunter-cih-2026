@@ -1,0 +1,65 @@
+name: Deploy GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "pnpm"
+          cache-dependency-path: frontend/pnpm-lock.yaml
+
+      - name: Install and build frontend app
+        working-directory: frontend
+        env:
+          VITE_BASE_PATH: "/scamhunter-cih-2026/app/"
+          VITE_API_BASE: ${{ vars.VITE_API_BASE }}
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm build
+
+      - name: Assemble _site with static pitch pages and /app/ SPA
+        run: |
+          rm -rf _site
+          mkdir -p _site/app
+          cp index.html overview.html .nojekyll _site/
+          cp -r docs assets _site/
+          cp -r frontend/dist/* _site/app/
+          cp _site/app/index.html _site/app/404.html
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "_site"
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

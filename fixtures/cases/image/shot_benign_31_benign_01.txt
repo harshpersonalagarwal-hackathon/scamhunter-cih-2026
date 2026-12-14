@@ -1,0 +1,2 @@
+Did you visit the bank branch today for passbook printing?
+Yes, Fixture Bank is closed on Saturday.

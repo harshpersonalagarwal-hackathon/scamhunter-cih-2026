@@ -1,0 +1,15 @@
+{
+  "id": "chat_benign_otp_05",
+  "lang": "en",
+  "label": "benign",
+  "stages": [
+    "benign"
+  ],
+  "messages": [
+    {
+      "from": "AD-UNTYFX-T",
+      "text": "AD-UNTYFX-T: 410685 is your OTP for Kavach Sahakari Bank login. Do not share it with anyone. For help visit https://unityfixture.bank.in.",
+      "time": "10:30"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "chat_tax_withdraw_06",
+  "lang": "Hinglish",
+  "label": "scam",
+  "stages": [
+    "trust_building",
+    "payment_ask",
+    "pressure"
+  ],
+  "messages": [
+    {
+      "from": "Admin",
+      "text": "Aapka 75000 rs profit withdrawal ke liye ready hai.",
+      "time": "14:01"
+    },
+    {
+      "from": "Admin",
+      "text": "Paise nikalne ke liye pehle 8500 rs tax fee refund@fixtureupi pe pay karo.",
+      "time": "14:03"
+    },
+    {
+      "from": "Admin",
+      "text": "30 min mein pay nahi kiya toh account freeze ho jayega.",
+      "time": "14:05"
+    }
+  ]
+}

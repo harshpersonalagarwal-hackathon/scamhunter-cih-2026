@@ -1,0 +1,15 @@
+{
+  "id": "chat_benign_otp_01",
+  "lang": "en",
+  "label": "benign",
+  "stages": [
+    "benign"
+  ],
+  "messages": [
+    {
+      "from": "AD-UNTYFX-T",
+      "text": "AD-UNTYFX-T: 410137 is your OTP for Unity Fixture Bank login. Do not share it with anyone. For help visit https://unityfixture.bank.in.",
+      "time": "10:30"
+    }
+  ]
+}

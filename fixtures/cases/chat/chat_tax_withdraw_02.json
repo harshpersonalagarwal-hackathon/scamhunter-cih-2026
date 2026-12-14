@@ -1,0 +1,27 @@
+{
+  "id": "chat_tax_withdraw_02",
+  "lang": "hi",
+  "label": "scam",
+  "stages": [
+    "trust_building",
+    "payment_ask",
+    "pressure"
+  ],
+  "messages": [
+    {
+      "from": "ग्रुप एडमिन",
+      "text": "आपका 55000 रुपये का मुनाफा तैयार है।",
+      "time": "14:01"
+    },
+    {
+      "from": "ग्रुप एडमिन",
+      "text": "निकासी के लिए पहले 6500 रुपये टैक्स फीस verify@okfixture पर जमा करें।",
+      "time": "14:03"
+    },
+    {
+      "from": "ग्रुप एडमिन",
+      "text": "जल्दी करें वरना खाता लॉक हो जाएगा।",
+      "time": "14:05"
+    }
+  ]
+}

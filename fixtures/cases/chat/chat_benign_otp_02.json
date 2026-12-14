@@ -1,0 +1,15 @@
+{
+  "id": "chat_benign_otp_02",
+  "lang": "en",
+  "label": "benign",
+  "stages": [
+    "benign"
+  ],
+  "messages": [
+    {
+      "from": "AD-FXBANK-T",
+      "text": "AD-FXBANK-T: 410274 is your OTP for Kavach Sahakari Bank login. Do not share it with anyone. For help visit https://fixturebank.bank.in.",
+      "time": "10:30"
+    }
+  ]
+}

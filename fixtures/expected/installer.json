@@ -1,0 +1,8 @@
+{
+  "case_id": "installer",
+  "category": "apk",
+  "case_file": "fixtures/cases/apk/installer.apk",
+  "expected_verdict": "SUSPICIOUS",
+  "must_fire": [],
+  "must_not_fire": []
+}

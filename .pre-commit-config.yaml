@@ -1,0 +1,32 @@
+repos:
+  - repo: local
+    hooks:
+      - id: ruff-check
+        name: ruff check
+        entry: uv run --project backend ruff check --fix
+        language: system
+        types: [python]
+        files: ^backend/
+      - id: ruff-format
+        name: ruff format
+        entry: uv run --project backend ruff format
+        language: system
+        types: [python]
+        files: ^backend/
+      - id: frontend-prettier
+        name: prettier
+        entry: bash -c 'cd frontend && pnpm exec prettier --write --ignore-unknown "${@/#frontend\//}"' --
+        language: system
+        files: ^frontend/
+        types_or: [javascript, jsx, ts, tsx, css, json, html]
+      - id: frontend-eslint
+        name: eslint
+        entry: bash -c 'cd frontend && pnpm exec eslint --fix "${@/#frontend\//}"' --
+        language: system
+        files: ^frontend/
+        types_or: [javascript, jsx, ts, tsx]
+      - id: strip-notebook-outputs
+        name: strip notebook outputs
+        entry: python3 tools/strip_notebooks.py
+        language: system
+        files: ^notebooks/.*\.ipynb$

@@ -1,0 +1,20 @@
+{
+  "id": "chat_benign_chat_19",
+  "lang": "Hinglish",
+  "label": "benign",
+  "stages": [
+    "benign"
+  ],
+  "messages": [
+    {
+      "from": "Priya",
+      "text": "Aaj office mein salary credit ho gayi.",
+      "time": "12:00"
+    },
+    {
+      "from": "Neha",
+      "text": "Badhiya, weekend pe movie plan karein?",
+      "time": "12:02"
+    }
+  ]
+}

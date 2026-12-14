@@ -1,0 +1,8 @@
+{
+  "case_id": "qr_11_in_chat",
+  "category": "qr",
+  "case_file": "fixtures/cases/qr/qr_11_in_chat.png",
+  "expected_verdict": "SUSPICIOUS",
+  "must_fire": [],
+  "must_not_fire": []
+}

@@ -1,0 +1,222 @@
+rules:
+  - id: "url.typosquat"
+    when: "'url.typosquat' in evidence_hints"
+    weight: 60
+    hard: true
+    reason_key: "url_typosquat"
+
+  - id: "url.lookalike_subdomain"
+    when: "'url.lookalike_subdomain' in evidence_hints"
+    weight: 65
+    hard: true
+    reason_key: "url_lookalike_subdomain"
+
+  - id: "url.lookalike_gov_subdomain"
+    when: "'url.lookalike_gov_subdomain' in evidence_hints"
+    weight: 65
+    hard: true
+    reason_key: "url_lookalike_gov_subdomain"
+
+  - id: "url.idn_homoglyph"
+    when: "'url.idn_homoglyph' in evidence_hints"
+    weight: 65
+    hard: true
+    reason_key: "url_idn_homoglyph"
+
+  - id: "url.dangerous_scheme"
+    when: "'url.dangerous_scheme' in evidence_hints"
+    weight: 70
+    hard: true
+    reason_key: "url_dangerous_scheme"
+
+  - id: "url.ip_literal"
+    when: "'url.ip_literal' in evidence_hints"
+    weight: 50
+    hard: false
+    reason_key: "url_ip_literal"
+
+  - id: "url.userinfo_at"
+    when: "'url.userinfo_at' in evidence_hints"
+    weight: 45
+    hard: false
+    reason_key: "url_userinfo_at"
+
+  - id: "url.shortener"
+    when: "'url.shortener' in evidence_hints"
+    weight: 25
+    hard: false
+    reason_key: "url_shortener"
+
+  - id: "url.risky_tld"
+    when: "'url.risky_tld' in evidence_hints"
+    weight: 25
+    hard: false
+    reason_key: "url_risky_tld"
+
+  - id: "url.defanged"
+    when: "'url.defanged' in evidence_hints"
+    weight: 25
+    hard: false
+    reason_key: "url_defanged"
+
+  - id: "url.spaced_dots"
+    when: "'url.spaced_dots' in evidence_hints"
+    weight: 25
+    hard: false
+    reason_key: "url_spaced_dots"
+
+  - id: "url.very_long"
+    when: "'url.very_long' in evidence_hints"
+    weight: 25
+    hard: false
+    reason_key: "url_very_long"
+
+  - id: "url.emoji_domain"
+    when: "'url.emoji_domain' in evidence_hints"
+    weight: 35
+    hard: false
+    reason_key: "url_emoji_domain"
+
+  - id: "url.percent_encoded_host"
+    when: "'url.percent_encoded_host' in evidence_hints"
+    weight: 30
+    hard: false
+    reason_key: "url_percent_encoded_host"
+
+  - id: "url.intent_scheme"
+    when: "'url.intent_scheme' in evidence_hints"
+    weight: 40
+    hard: false
+    reason_key: "url_intent_scheme"
+
+  - id: "url.upi_intent"
+    when: "'url.upi_intent' in evidence_hints"
+    weight: 15
+    hard: false
+    reason_key: "url_upi_intent"
+
+  - id: "url.unusual_port"
+    when: "'url.unusual_port' in evidence_hints"
+    weight: 15
+    hard: false
+    reason_key: "url_unusual_port"
+
+  - id: "url.too_many_skipped"
+    when: "'url.too_many_skipped' in evidence_hints"
+    weight: 10
+    hard: false
+    reason_key: "url_too_many_skipped"
+
+  - id: "trai.govt_wrong_suffix"
+    when: "'trai.govt_wrong_suffix' in evidence_hints"
+    weight: 65
+    hard: true
+    reason_key: "trai_govt_wrong_suffix"
+
+  - id: "trai.promotional_kyc"
+    when: "'trai.promotional_kyc' in evidence_hints"
+    weight: 45
+    hard: false
+    reason_key: "trai_promotional_kyc"
+
+  - id: "trai.mobile_bank_sender"
+    when: "'trai.mobile_bank_sender' in evidence_hints"
+    weight: 45
+    hard: false
+    reason_key: "trai_mobile_bank_sender"
+
+  - id: "trai.no_suffix"
+    when: "'trai.no_suffix' in evidence_hints"
+    weight: 15
+    hard: false
+    reason_key: "trai_no_suffix"
+
+  - id: "trai.malformed"
+    when: "'trai.malformed' in evidence_hints"
+    weight: 10
+    hard: false
+    reason_key: "trai_malformed"
+
+  - id: "phrase.digital_arrest"
+    when: "'phrase.digital_arrest' in evidence_hints"
+    weight: 65
+    hard: true
+    reason_key: "phrase_digital_arrest"
+
+  - id: "phrase.screen_share"
+    when: "'phrase.screen_share' in evidence_hints"
+    weight: 65
+    hard: true
+    reason_key: "phrase_screen_share"
+
+  - id: "phrase.loan_harassment"
+    when: "'phrase.loan_harassment' in evidence_hints"
+    weight: 65
+    hard: true
+    reason_key: "phrase_loan_harassment"
+
+  - id: "phrase.apk_lure"
+    when: "'phrase.apk_lure' in evidence_hints"
+    weight: 45
+    hard: false
+    reason_key: "phrase_apk_lure"
+
+  - id: "phrase.electricity_threat"
+    when: "'phrase.electricity_threat' in evidence_hints"
+    weight: 45
+    hard: false
+    reason_key: "phrase_electricity_threat"
+
+  - id: "phrase.customs_parcel"
+    when: "'phrase.customs_parcel' in evidence_hints"
+    weight: 45
+    hard: false
+    reason_key: "phrase_customs_parcel"
+
+  - id: "phrase.investment_group"
+    when: "'phrase.investment_group' in evidence_hints"
+    weight: 50
+    hard: false
+    reason_key: "phrase_investment_group"
+
+  - id: "phrase.task_scam"
+    when: "'phrase.task_scam' in evidence_hints"
+    weight: 50
+    hard: false
+    reason_key: "phrase_task_scam"
+
+  - id: "phrase.kyc_expiry"
+    when: "'phrase.kyc_expiry' in evidence_hints"
+    weight: 35
+    hard: false
+    reason_key: "phrase_kyc_expiry"
+
+  - id: "phrase.urgency_secrecy"
+    when: "'phrase.urgency_secrecy' in evidence_hints"
+    weight: 20
+    hard: false
+    reason_key: "phrase_urgency_secrecy"
+
+  - id: "phrase.payment_ask"
+    when: "'phrase.payment_ask' in evidence_hints"
+    weight: 25
+    hard: false
+    reason_key: "phrase_payment_ask"
+
+  - id: "trust.bank_in"
+    when: "'trust.bank_in' in evidence_hints and not incomplete"
+    weight: -15
+    hard: false
+    reason_key: "trust_bank_in"
+
+  - id: "trust.gov_in"
+    when: "'trust.gov_in' in evidence_hints and not incomplete"
+    weight: -15
+    hard: false
+    reason_key: "trust_gov_in"
+
+  - id: "trust.trai_govt"
+    when: "'trust.trai_govt' in evidence_hints and not incomplete"
+    weight: -15
+    hard: false
+    reason_key: "trust_trai_govt"

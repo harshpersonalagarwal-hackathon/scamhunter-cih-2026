@@ -1,0 +1,8 @@
+{
+  "case_id": "hindi_label",
+  "category": "apk",
+  "case_file": "fixtures/cases/apk/hindi_label.apk",
+  "expected_verdict": "SUSPICIOUS",
+  "must_fire": [],
+  "must_not_fire": []
+}

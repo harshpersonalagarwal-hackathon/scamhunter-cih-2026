@@ -1,0 +1,16 @@
+{
+  "id": "chat_loan_02",
+  "lang": "Hinglish",
+  "label": "scam",
+  "stages": [
+    "pressure",
+    "payment_ask"
+  ],
+  "messages": [
+    {
+      "from": "9000000043",
+      "text": "Loan app recovery warning: Aaj 8500 rs verify@okfixture pe bhejo warna saare contacts ko message bhej denge.",
+      "time": "20:10"
+    }
+  ]
+}

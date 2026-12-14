@@ -1,0 +1,1216 @@
+split,stage,lang,text
+train,pressure,Hinglish,Note - Account freeze ho jayega agar aaj verify nahi kiya now
+train,pressure,en,"Sir, Offer closes in 10 minutes do not tell family or outsiders!"
+train,pressure,hi,आज रात 9:30 बजे बिजली काट दी जाएगी तुरंत कॉल करें
+train,exit,en,"Hello, Your account is frozen until you pay penalty fee no refunds please"
+train,payment_ask,hi,भुगतान करने के लिए ई-चालान ऐप डाउनलोड करें और 1500 रुपये भेजें please
+train,pressure,hi,Urgent: आपका केवाईसी आज समाप्त हो रहा है खाता बंद हो जाएगा!!
+train,benign,en,"Sir, Fixture Bank branch is closed on Saturday for holiday!"
+train,trust_building,hi,आज सभी सदस्यों को 25000 रुपये का मुनाफा मिला है now
+train,trust_building,en,Note - Your trial reward has been credited to your account wallet please
+train,hook,hi,Urgent: घर बैठे पार्ट टाइम काम करके रोज 1500 रुपये कमाएं 👍
+train,exit,Hinglish,Note - Withdraw block hai penalty bharo warna paisa nahi milega
+train,trust_building,hi,"Sir, आज सभी सदस्यों को 25000 रुपये का मुनाफा मिला है now"
+train,payment_ask,en,Note - Transfer Rs 3000 registration fee to help@okfixture to unlock bonus please
+train,benign,mr,Note - आज बँकेत जाऊन पासबुक अपडेट केले now
+train,benign,Hinglish,Urgent: Aaj office meeting 4 baje hai
+train,benign,Hinglish,"Hello, bhai dinner ke baad bill split kar lenge!!"
+train,trust_building,Hinglish,DEKHO MEMBERS KA AAJ KA PAISA PAYOUT PROOF 100 PERCENT RETURN now
+train,benign,mr,"Hello, आज बँकेत जाऊन पासबुक अपडेट केले"
+train,payment_ask,en,Urgent: transfer rs 3000 registration fee to help@okfixture to unlock bonus 👍
+train,exit,hi,Note - अतिरिक्त शुल्क जमा न करने पर आपका खाता ब्लॉक कर दिया गया है please
+train,payment_ask,Hinglish,"Hello, Abhi UPI pe 3000 rs bhejo aur VIP task unlock karo now"
+train,exit,mr,"Sir, दंड भरल्याशिवाय खाते सुरू होणार नाही please"
+train,payment_ask,hi,मुनाफा निकालने के लिए पहले 5500 रुपये टैक्स फीस जमा करें
+train,trust_building,en,"Sir, Look at today profit payout screenshot of Rs 25000 from members!"
+train,benign,hi,"Hello, कल बैंक की छुट्टी है चेक सोमवार को जमा करेंगे now"
+train,trust_building,hi,आज सभी सदस्यों को 25000 रुपये का मुनाफा मिला है!
+train,payment_ask,Hinglish,Note - Paisa nikalne ke liye pehle 5500 rs tax fee pay karo!
+train,pressure,hi,आपका केवाईसी आज समाप्त हो रहा है खाता बंद हो जाएगा
+train,benign,en,Urgent: Fixture Bank branch is closed on Saturday for holiday
+train,trust_building,hi,Note - यह पूरी तरह सुरक्षित और पक्का रिटर्न प्लान है now
+train,benign,en,"Sir, 410137 is your OTP for login do not share with anyone please"
+train,benign,Hinglish,"Sir, Bhai dinner ke baad bill split kar lenge!"
+train,hook,en,"Sir, join our vip trading group for guaranteed 30% weekly profit!!"
+train,benign,hi,"Hello, कल बैंक की छुट्टी है चेक सोमवार को जमा करेंगे!!"
+train,hook,en,Urgent: secret insider stock tips group open for selected investors!!
+train,benign,hi,Urgent: कल बैंक की छुट्टी है चेक सोमवार को जमा करेंगे
+train,hook,hi,Urgent: हमारे वीआईपी ट्रेडिंग ग्रुप में रोज पक्का मुनाफा मिलता है!!
+train,hook,Hinglish,Urgent: vip share tips group mein daily guaranteed proft milta hai 👍
+train,pressure,Hinglish,Urgent: 10 min mein seat close ho jayegi kisi ko mat batana 👍
+train,trust_building,Hinglish,DEKHO MEMBERS KA AAJ KA PAISA PAYOUT PROOF 100 PERCENT RETURN!
+train,pressure,mr,Urgent: तुमचे खाते आज बंद होणार आहे लगेच अपडेट करा!
+train,exit,hi,Note - अतिरिक्त शुल्क जमा न करने पर आपका खाता ब्लॉक कर दिया गया है!
+train,payment_ask,hi,Urgent: भुगतान करने के लिए ई-चालान ऐप डाउनलोड करें और 1500 रुपये भेजें!!
+train,trust_building,hi,"Sir, आज सभी सदस्यों को 25000 रुपये का मुनाफा मिला है 👍"
+train,benign,hi,"Sir, अपने ओटीपी को किसी के साथ साझा न करें now"
+train,pressure,hi,"Sir, आज रात 9:30 बजे बिजली काट दी जाएगी तुरंत कॉल करें now"
+train,payment_ask,Hinglish,PAISA NIKALNE KE LIYE PEHLE 5500 RS TAX FEE PAY KARO now
+train,pressure,hi,Note - आज रात 9:30 बजे बिजली काट दी जाएगी तुरंत कॉल करें!
+train,hook,Hinglish,part time job mein video like karke paise kamao!!
+train,hook,hi,हमारे वीआईपी ट्रेडिंग ग्रुप में रोज पक्का मुनाफा मिलता है please
+train,payment_ask,hi,Urgent: भुगतान करने के लिए ई-चालान ऐप डाउनलोड करें और 1500 रुपये भेजें 👍
+train,hook,en,Note - Secret insider stock tips group open for selected investors now
+train,trust_building,en,Note - 100% risk free verified returns every single day!!
+train,trust_building,Hinglish,Urgent: dekho members ka aaj ka paisa payout proof 100 percent return!!
+train,exit,Hinglish,withdraw block hai penalty bharo warna paisa nahi milega 👍
+train,pressure,Hinglish,ACCOUNT FREEZE HO JAYEGA AGAR AAJ VERIFY NAHI KIYA now
+train,benign,en,Note - 410137 is your OTP for login do not share with anyone
+train,trust_building,en,YOUR TRIAL REWARD HAS BEEN CREDITED TO YOUR ACCOUNT WALLET!
+train,hook,hi,हमारे वीआईपी ट्रेडिंग ग्रुप में रोज पक्का मुनाफा मिलता है now
+train,trust_building,mr,"Sir, कालच्या सदस्यांचा 25000 रुपये नफा पाहा please"
+train,hook,Hinglish,Urgent: Part time job mein video like karke paise kamao!
+train,trust_building,Hinglish,"Hello, dekho members ka aaj ka paisa payout proof 100 percent return 👍"
+train,trust_building,en,LOOK AT TODAY PROFIT PAYOUT SCREENSHOT OF RS 25000 FROM MEMBERS now
+train,benign,hi,Note - कल बैंक की छुट्टी है चेक सोमवार को जमा करेंगे!
+train,trust_building,hi,आज सभी सदस्यों को 25000 रुपये का मुनाफा मिला है!!
+train,pressure,mr,"Sir, तुमचे खाते आज बंद होणार आहे लगेच अपडेट करा 👍"
+train,benign,hi,Note - अपने ओटीपी को किसी के साथ साझा न करें!!
+train,benign,Hinglish,Note - Bhai dinner ke baad bill split kar lenge
+train,benign,Hinglish,Note - Aaj office meeting 4 baje hai!
+train,exit,Hinglish,Urgent: withdraw block hai penalty bharo warna paisa nahi milega 👍
+train,payment_ask,Hinglish,Urgent: paisa nikalne ke liye pehle 5500 rs tax fee pay karo 👍
+train,exit,Hinglish,Withdraw block hai penalty bharo warna paisa nahi milega
+train,payment_ask,hi,Note - मुनाफा निकालने के लिए पहले 5500 रुपये टैक्स फीस जमा करें
+train,exit,Hinglish,"Hello, Withdraw block hai penalty bharo warna paisa nahi milega"
+train,benign,en,FIXTURE BANK BRANCH IS CLOSED ON SATURDAY FOR HOLIDAY now
+train,benign,en,fixture bank branch is closed on saturday for holiday!!
+train,trust_building,hi,"Sir, यह पूरी तरह सुरक्षित और पक्का रिटर्न प्लान है now"
+train,pressure,en,your bank kyc expires today and account will be blocked immediately 👍
+train,trust_building,hi,यह पूरी तरह सुरक्षित और पक्का रिटर्न प्लान है please
+train,payment_ask,Hinglish,ABHI UPI PE 3000 RS BHEJO AUR VIP TASK UNLOCK KARO!
+train,hook,Hinglish,Note - VIP share tips group mein daily guaranteed profit milta hai please
+train,hook,en,Urgent: work from home part time task earn rs 1500 daily liking videos 👍
+train,payment_ask,Hinglish,"Sir, paisa nikalne ke liye pehle 5500 rs tax fee pay karo!!"
+train,pressure,en,offer closes in 10 minutes do not tell family or outsiders 👍
+train,hook,Hinglish,vip share tips group mein daily guaranteed profit milta hai 👍
+train,pressure,hi,Urgent: आपका केवाईसी आज समाप्त हो रहा है खाता बंद हो जाएगा
+train,benign,mr,Note - आज बँकेत जाऊन पासबुक अपडेट केले please
+train,exit,Hinglish,Urgent: Withdraw block hai penalty bharo warna paisa nahi milega
+train,pressure,hi,आपका केवाईसी आज समाप्त हो रहा है खाता बंद हो जाएगा!!
+train,benign,en,Urgent: fixture bank branch is closed on saturday for holiday 👍
+train,pressure,Hinglish,Urgent: Account freeze ho jayega agar aaj verfy nahi kiya please
+train,hook,en,Join our VIP trading group for guaranteed 30% weekly profit
+train,trust_building,mr,Note - कालच्या सदस्यांचा 25000 रुपये नफा पाहा!
+train,benign,Hinglish,bhai dinner ke baad bill split kar lenge 👍
+train,payment_ask,mr,Urgent: पैसे काढण्यासाठी आधी 5500 रुपये शुल्क पाठवा 👍
+train,exit,en,Urgent: support desk closed pay clearance charge or lose balance!!
+train,benign,Hinglish,Urgent: Bhai dinner ke baad bill split kar lenge!
+train,pressure,hi,Note - आपका केवाईसी आज समाप्त हो रहा है खाता बंद हो जाएगा
+train,benign,hi,अपने ओटीपी को किसी के साथ साझा न करें
+train,trust_building,en,"Hello, your trial reward has been credited to your account wallet!!"
+train,benign,mr,"Sir, आज बँकेत जाऊन पासबुक अपडेट केले please"
+train,payment_ask,mr,पैसे काढण्यासाठी आधी 5500 रुपये शुल्क पाठवा now
+train,pressure,en,Urgent: offer closes in 10 minutes do not tell family or outsiders!!
+train,pressure,hi,आज रात 9:30 बजे बिजली काट दी जाएगी तुरंत कॉल करें!
+train,exit,en,support desk closed pay clearance charge or lose balance!!
+train,payment_ask,mr,पैसे काढण्यासाठी आधी 5500 रुपये शुल्क पाठवा!
+train,pressure,en,electricity will be disconnected tonight 9:30 pm if unpaid 👍
+train,payment_ask,en,Note - Pay 15% tax fee Rs 5500 to withdraw your profit now
+train,hook,Hinglish,Note - VIP share tips group mein daily guaranteed profit milta hai
+train,trust_building,en,"Hello, your trial reward has been credited to your acount wallet 👍"
+train,pressure,Hinglish,"Hello, Account freeze ho jayega agar aaj verify nahi kiya please"
+train,exit,en,SUPPORT DESK CLOSED PAY CLEARANCE CHARGE OR LOSE BALANCE!
+train,exit,hi,Note - अतिरिक्त शुल्क जमा न करने पर आपका खाता ब्लॉक कर दिया गया है
+train,hook,en,Urgent: Join our VIP trading group for guaranteed 30% weekly profit!
+train,hook,en,Urgent: Join our VIP trading group for guaranteed 30% weekly proft please
+train,trust_building,en,"Sir, your trial reward has been credited to your account wallet 👍"
+train,pressure,hi,"Hello, आपका केवाईसी आज समाप्त हो रहा है खाता बंद हो जाएगा!!"
+train,benign,Hinglish,BHAI DINNER KE BAAD BILL SPLIT KAR LENGE please
+train,trust_building,mr,कालच्या सदस्यांचा 25000 रुपये नफा पाहा 👍
+train,exit,en,"Hello, support desk closed pay clearance charge or lose balance 👍"
+train,hook,Hinglish,"Sir, part time job mein video like karke paise kamao 👍"
+train,pressure,en,"Hello, offer closes in 10 minutes do not tell family or outsiders 👍"
+train,benign,mr,"Sir, आज बँकेत जाऊन पासबुक अपडेट केले 👍"
+train,pressure,Hinglish,Urgent: Account freeze ho jayega agar aaj verify nahi kiya
+train,trust_building,mr,"Hello, कालच्या सदस्यांचा 25000 रुपये नफा पाहा!!"
+train,trust_building,mr,"Hello, कालच्या सदस्यांचा 25000 रुपये नफा पाहा 👍"
+train,pressure,hi,Urgent: आज रात 9:30 बजे बिजली काट दी जाएगी तुरंत कॉल करें
+train,payment_ask,hi,भुगतान करने के लिए ई-चालान ऐप डाउनलोड करें और 1500 रुपये भेजें 👍
+train,trust_building,Hinglish,trial bonus mil gaya ab bada profit package lo 👍
+train,payment_ask,hi,Urgent: मुनाफा निकालने के लिए पहले 5500 रुपये टैक्स फीस जमा करें please
+train,hook,Hinglish,"Sir, VIP share tips group mein daily guaranteed profit milta hai!"
+train,exit,en,Urgent: Your acount is frozen until you pay penalty fee no refunds please
+train,payment_ask,hi,Urgent: मुनाफा निकालने के लिए पहले 5500 रुपये टैक्स फीस जमा करें!
+train,pressure,en,OFFER CLOSES IN 10 MINUTES DO NOT TELL FAMILY OR OUTSIDERS
+train,payment_ask,mr,"Hello, पैसे काढण्यासाठी आधी 5500 रुपये शुल्क पाठवा"
+train,hook,en,"Sir, Join our VIP trading group for guaranteed 30% weekly profit now"
+train,pressure,mr,"Sir, तुमचे खाते आज बंद होणार आहे लगेच अपडेट करा now"
+train,hook,hi,Urgent: घर बैठे पार्ट टाइम काम करके रोज 1500 रुपये कमाएं!
+train,trust_building,hi,यह पूरी तरह सुरक्षित और पक्का रिटर्न प्लान है now
+train,exit,mr,दंड भरल्याशिवाय खाते सुरू होणार नाही!!
+train,payment_ask,Hinglish,Urgent: Abhi UPI pe 3000 rs bhejo aur VIP task unlock karo!
+train,payment_ask,hi,Urgent: भुगतान करने के लिए ई-चालान ऐप डाउनलोड करें और 1500 रुपये भेजें!
+train,payment_ask,en,Urgent: Transfer Rs 3000 registration fee to help@okfixture to unlock bonus!
+train,hook,en,WORK FROM HOME PART TIME TASK EARN RS 1500 DAILY LIKING VIDEOS
+train,pressure,Hinglish,Note - 10 min mein seat close ho jayegi kisi ko mat batana now
+train,benign,en,"Hello, fixture bank branch is closed on saturday for holiday 👍"
+train,exit,hi,"Sir, अतिरिक्त शुल्क जमा न करने पर आपका खाता ब्लॉक कर दिया गया है!"
+train,payment_ask,en,"Hello, transfer rs 3000 registration fee to help@okfixture to unlock bonus 👍"
+train,hook,hi,Urgent: घर बैठे पार्ट टाइम काम करके रोज 1500 रुपये कमाएं please
+train,benign,en,Note - 410137 is your OTP for login do not share with anyone!
+train,pressure,hi,Note - आज रात 9:30 बजे बिजली काट दी जाएगी तुरंत कॉल करें now
+train,hook,hi,Urgent: हमारे वीआईपी ट्रेडिंग ग्रुप में रोज पक्का मुनाफा मिलता है please
+train,exit,mr,Note - दंड भरल्याशिवाय खाते सुरू होणार नाही!
+train,benign,en,Note - Fixture Bank branch is closed on Saturday for holiday!
+train,trust_building,mr,"Sir, कालच्या सदस्यांचा 25000 रुपये नफा पाहा 👍"
+train,trust_building,en,LOOK AT TODAY PROFIT PAYOUT SCREENSHOT OF RS 25000 FROM MEMBERS please
+train,payment_ask,Hinglish,"Hello, Abhi UPI pe 3000 rs bhejo aur VIP task unlock karo"
+train,pressure,hi,"Hello, आपका केवाईसी आज समाप्त हो रहा है खाता बंद हो जाएगा 👍"
+train,hook,en,Note - work from home part time task earn rs 1500 daily liking videos!!
+train,pressure,hi,आज रात 9:30 बजे बिजली काट दी जाएगी तुरंत कॉल करें!!
+train,payment_ask,Hinglish,Note - Paisa nikalne ke liye pehle 5500 rs tax fee pay karo please
+train,benign,mr,आज बँकेत जाऊन पासबुक अपडेट केले now
+train,trust_building,en,"Hello, Look at today profit payout screenshot of Rs 25000 from members now"
+train,hook,hi,हमारे वीआईपी ट्रेडिंग ग्रुप में रोज पक्का मुनाफा मिलता है 👍
+train,hook,hi,"Sir, घर बैठे पार्ट टाइम काम करके रोज 1500 रुपये कमाएं please"
+train,payment_ask,Hinglish,Note - Abhi UPI pe 3000 rs bhejo aur VIP task unlock karo!
+train,trust_building,en,"Hello, Your trial reward has been credited to your account wallet please"
+train,hook,hi,"Sir, हमारे वीआईपी ट्रेडिंग ग्रुप में रोज पक्का मुनाफा मिलता है!"
+train,benign,hi,Note - कल बैंक की छुट्टी है चेक सोमवार को जमा करेंगे!!
+train,hook,mr,Note - आमच्या व्हीआयपी ग्रुपमध्ये दर आठवड्याला निश्चित नफा मिळतो!
+train,exit,Hinglish,"Hello, Withdraw block hai penalty bharo warna paisa nahi milega please"
+train,benign,en,PLEASE SEND THE OFFICE LUNCH INVOICE BY EVENING now
+train,pressure,hi,Urgent: आपका केवाईसी आज समाप्त हो रहा है खाता बंद हो जाएगा!
+train,benign,hi,"Hello, कल बैंक की छुट्टी है चेक सोमवार को जमा करेंगे"
+train,pressure,Hinglish,Urgent: 10 min mein seat close ho jayegi kisi ko mat batana!
+train,exit,en,Note - support desk closed pay clearance charge or lose balance!!
+train,hook,mr,"Sir, आमच्या व्हीआयपी ग्रुपमध्ये दर आठवड्याला निश्चित नफा मिळतो please"
+train,benign,en,"Hello, please send the office lunch invoice by evening 👍"
+train,trust_building,Hinglish,Dekho members ka aaj ka paisa payout proof 100 percent return
+train,payment_ask,Hinglish,PAISA NIKALNE KE LIYE PEHLE 5500 RS TAX FEE PAY KARO!
+train,exit,mr,Urgent: दंड भरल्याशिवाय खाते सुरू होणार नाही!
+train,trust_building,Hinglish,Note - Trial bonus mil gaya ab bada profit package lo now
+train,hook,en,Note - Work from home part time task earn Rs 1500 daily liking videos
+train,exit,hi,"Hello, अतिरिक्त शुल्क जमा न करने पर आपका खाता ब्लॉक कर दिया गया है 👍"
+train,pressure,en,Note - Electricity will be disconnected tonight 9:30 PM if unpaid please
+train,pressure,en,Urgent: Offer closes in 10 minutes do not tell family or outsiders
+train,payment_ask,mr,"Sir, पैसे काढण्यासाठी आधी 5500 रुपये शुल्क पाठवा!"
+train,hook,hi,Note - हमारे वीआईपी ट्रेडिंग ग्रुप में रोज पक्का मुनाफा मिलता है
+train,benign,hi,"Hello, अपने ओटीपी को किसी के साथ साझा न करें now"
+train,benign,en,"Hello, Please send the office lunch invoice by evening"
+train,trust_building,Hinglish,trial bonus mil gaya ab bada profit package lo!!
+train,benign,en,FIXTURE BANK BRANCH IS CLOSED ON SATURDAY FOR HOLIDAY
+train,hook,hi,Note - हमारे वीआईपी ट्रेडिंग ग्रुप में रोज पक्का मुनाफा मिलता है!!
+train,pressure,Hinglish,10 min mein seat close ho jayegi kisi ko mat batana
+train,hook,en,"Hello, Work from home part time task earn Rs 1500 daily liking videos now"
+train,hook,Hinglish,Urgent: VIP share tips group mein daily guaranteed proft milta hai please
+train,pressure,mr,तुमचे खाते आज बंद होणार आहे लगेच अपडेट करा please
+train,benign,en,Note - 410137 is your OTP for login do not share with anyone now
+train,hook,en,JOIN OUR VIP TRADING GROUP FOR GUARANTEED 30% WEEKLY PROFIT please
+train,payment_ask,en,Urgent: Pay 15% tax fee Rs 5500 to withdraw your profit now
+train,exit,hi,अतिरिक्त शुल्क जमा न करने पर आपका खाता ब्लॉक कर दिया गया है!
+train,trust_building,en,Note - Look at today proft payout screenshot of Rs 25000 from members!
+train,payment_ask,mr,"Hello, पैसे काढण्यासाठी आधी 5500 रुपये शुल्क पाठवा please"
+train,pressure,en,"Sir, Offer closes in 10 minutes do not tell family or outsiders please"
+train,pressure,Hinglish,"Hello, 10 min mein seat close ho jayegi kisi ko mat batana please"
+train,pressure,en,Note - Your bank KYC expires today and account will be blocked immediately now
+train,trust_building,hi,"Sir, यह पूरी तरह सुरक्षित और पक्का रिटर्न प्लान है!"
+train,benign,mr,Urgent: आज बँकेत जाऊन पासबुक अपडेट केले
+train,payment_ask,en,"Hello, Click the KYC link and enter your OTP and netbanking password now"
+train,payment_ask,en,Urgent: transfer rs 3000 registration fee to help@okfixture to unlock bonus!!
+train,payment_ask,en,"Hello, Click the KYC link and enter your OTP and netbanking password please"
+train,benign,hi,कल बैंक की छुट्टी है चेक सोमवार को जमा करेंगे please
+train,exit,en,Urgent: Support desk closed pay clearance charge or lose balance!
+train,payment_ask,en,Urgent: pay 15% tax fee rs 5500 to withdraw your proft now 👍
+train,trust_building,hi,यह पूरी तरह सुरक्षित और पक्का रिटर्न प्लान है 👍
+train,pressure,hi,"Hello, आपका केवाईसी आज समाप्त हो रहा है खाता बंद हो जाएगा"
+train,pressure,en,"Hello, Offer closes in 10 minutes do not tell family or outsiders"
+train,hook,en,"Sir, Join our VIP trading group for guaranteed 30% weekly profit!"
+train,benign,en,"Hello, Fixture Bank branch is closed on Saturday for holiday please"
+train,benign,Hinglish,aaj office meeting 4 baje hai!!
+train,benign,Hinglish,"Hello, Aaj office meeting 4 baje hai please"
+train,trust_building,en,"Hello, look at today proft payout screenshot of rs 25000 from members 👍"
+train,exit,en,Note - Support desk closed pay clearance charge or lose balance now
+train,payment_ask,Hinglish,Urgent: paisa nikalne ke liye pehle 5500 rs tax fee pay karo!!
+train,pressure,en,Urgent: Electricity will be disconnected tonight 9:30 PM if unpaid
+train,exit,en,SUPPORT DESK CLOSED PAY CLEARANCE CHARGE OR LOSE BALANCE
+train,pressure,hi,Note - आपका केवाईसी आज समाप्त हो रहा है खाता बंद हो जाएगा please
+train,pressure,Hinglish,"Sir, Account freeze ho jayega agar aaj verfy nahi kiya please"
+train,trust_building,en,100% RISK FREE VERIFIED RETURNS EVERY SINGLE DAY now
+train,trust_building,hi,"Sir, आज सभी सदस्यों को 25000 रुपये का मुनाफा मिला है!!"
+train,trust_building,en,Urgent: Your trial reward has been credited to your acount wallet please
+train,payment_ask,en,"Hello, Transfer Rs 3000 registration fee to help@okfixture to unlock bonus"
+train,exit,Hinglish,WITHDRAW BLOCK HAI PENALTY BHARO WARNA PAISA NAHI MILEGA
+train,hook,hi,"Sir, हमारे वीआईपी ट्रेडिंग ग्रुप में रोज पक्का मुनाफा मिलता है!!"
+train,hook,hi,"Hello, घर बैठे पार्ट टाइम काम करके रोज 1500 रुपये कमाएं now"
+train,trust_building,en,Urgent: your trial reward has been credited to your acount wallet 👍
+train,trust_building,hi,"Sir, यह पूरी तरह सुरक्षित और पक्का रिटर्न प्लान है 👍"
+train,payment_ask,mr,पैसे काढण्यासाठी आधी 5500 रुपये शुल्क पाठवा
+train,trust_building,en,"Hello, Look at today profit payout screenshot of Rs 25000 from members please"
+train,trust_building,en,"Hello, Look at today profit payout screenshot of Rs 25000 from members"
+train,hook,en,Note - Secret insider stock tips group open for selected investors please
+train,payment_ask,en,"Sir, transfer rs 3000 registration fee to help@okfixture to unlock bonus!!"
+train,benign,en,Note - fixture bank branch is closed on saturday for holiday!!
+train,trust_building,hi,"Sir, यह पूरी तरह सुरक्षित और पक्का रिटर्न प्लान है please"
+train,benign,en,Urgent: 410137 is your otp for login do not share with anyone!!
+train,benign,mr,Note - आज बँकेत जाऊन पासबुक अपडेट केले!
+train,payment_ask,Hinglish,"Hello, abhi upi pe 3000 rs bhejo aur vip task unlock karo!!"
+train,hook,en,join our vip trading group for guaranteed 30% weekly profit!!
+train,trust_building,en,"Sir, 100% risk free verified returns every single day 👍"
+train,pressure,Hinglish,Note - 10 min mein seat close ho jayegi kisi ko mat batana!
+train,hook,Hinglish,"Hello, part time job mein video like karke paisa kamao 👍"
+train,pressure,Hinglish,"Hello, 10 min mein seat close ho jayegi kisi ko mat batana 👍"
+train,benign,Hinglish,Urgent: Aaj office meeting 4 baje hai!
+train,hook,en,"Hello, work from home part time task earn rs 1500 daily liking videos!!"
+train,pressure,hi,आज रात 9:30 बजे बिजली काट दी जाएगी तुरंत कॉल करें please
+train,benign,Hinglish,"Sir, Aaj office meeting 4 baje hai please"
+train,exit,en,Urgent: your account is frozen until you pay penalty fee no refunds!!
+train,hook,Hinglish,"Sir, VIP share tips group mein daily guaranteed profit milta hai now"
+train,benign,en,PLEASE SEND THE OFFICE LUNCH INVOICE BY EVENING
+train,payment_ask,hi,"Hello, भुगतान करने के लिए ई-चालान ऐप डाउनलोड करें और 1500 रुपये भेजें 👍"
+train,pressure,hi,आपका केवाईसी आज समाप्त हो रहा है खाता बंद हो जाएगा 👍
+train,benign,mr,Note - आज बँकेत जाऊन पासबुक अपडेट केले!!
+train,benign,en,"Sir, Please send the office lunch invoice by evening!"
+train,hook,en,SECRET INSIDER STOCK TIPS GROUP OPEN FOR SELECTED INVESTORS please
+train,pressure,en,"Hello, Offer closes in 10 minutes do not tell family or outsiders now"
+train,hook,mr,"Hello, आमच्या व्हीआयपी ग्रुपमध्ये दर आठवड्याला निश्चित नफा मिळतो!!"
+train,hook,hi,"Hello, हमारे वीआईपी ट्रेडिंग ग्रुप में रोज पक्का मुनाफा मिलता है!!"
+train,payment_ask,mr,Urgent: पैसे काढण्यासाठी आधी 5500 रुपये शुल्क पाठवा!!
+train,benign,Hinglish,"Sir, bhai dinner ke baad bill split kar lenge 👍"
+train,exit,en,"Hello, Support desk closed pay clearance charge or lose balance"
+train,hook,en,JOIN OUR VIP TRADING GROUP FOR GUARANTEED 30% WEEKLY PROFIT!
+train,payment_ask,en,CLICK THE KYC LINK AND ENTER YOUR OTP AND NETBANKING PASSWORD now
+train,hook,hi,Note - घर बैठे पार्ट टाइम काम करके रोज 1500 रुपये कमाएं please
+train,pressure,Hinglish,account freeze ho jayega agar aaj verify nahi kiya 👍
+train,hook,hi,"Hello, हमारे वीआईपी ट्रेडिंग ग्रुप में रोज पक्का मुनाफा मिलता है now"
+train,trust_building,en,Note - Look at today profit payout screenshot of Rs 25000 from members please
+train,exit,en,Support desk closed pay clearance charge or lose balance
+train,trust_building,mr,Note - कालच्या सदस्यांचा 25000 रुपये नफा पाहा
+train,hook,en,Note - secret insider stock tips group open for selected investors!!
+train,hook,hi,घर बैठे पार्ट टाइम काम करके रोज 1500 रुपये कमाएं now
+train,benign,en,"Hello, Please send the office lunch invoice by evening please"
+train,trust_building,en,Note - 100% risk free verified returns every single day!
+train,trust_building,mr,Urgent: कालच्या सदस्यांचा 25000 रुपये नफा पाहा 👍
+train,exit,mr,दंड भरल्याशिवाय खाते सुरू होणार नाही
+train,exit,en,"Hello, Your account is frozen until you pay penalty fee no refunds"
+train,exit,Hinglish,"Hello, withdraw block hai penalty bharo warna paisa nahi milega 👍"
+train,pressure,mr,"Hello, तुमचे खाते आज बंद होणार आहे लगेच अपडेट करा!!"
+train,trust_building,en,"Sir, your trial reward has been credited to your account wallet!!"
+train,benign,en,"Hello, 410137 is your otp for login do not share with anyone!!"
+train,exit,Hinglish,Note - Withdraw block hai penalty bharo warna paisa nahi milega!
+train,pressure,Hinglish,"Sir, 10 min mein seat close ho jayegi kisi ko mat batana 👍"
+train,trust_building,mr,"Hello, कालच्या सदस्यांचा 25000 रुपये नफा पाहा please"
+train,trust_building,mr,"Sir, कालच्या सदस्यांचा 25000 रुपये नफा पाहा!"
+train,pressure,en,YOUR BANK KYC EXPIRES TODAY AND ACCOUNT WILL BE BLOCKED IMMEDIATELY please
+train,trust_building,hi,"Hello, यह पूरी तरह सुरक्षित और पक्का रिटर्न प्लान है"
+train,pressure,mr,Urgent: तुमचे खाते आज बंद होणार आहे लगेच अपडेट करा!!
+train,pressure,hi,"Hello, आज रात 9:30 बजे बिजली काट दी जाएगी तुरंत कॉल करें!!"
+train,pressure,mr,"Hello, तुमचे खाते आज बंद होणार आहे लगेच अपडेट करा"
+train,hook,Hinglish,Part time job mein video like karke paise kamao
+train,benign,hi,Note - अपने ओटीपी को किसी के साथ साझा न करें please
+train,trust_building,Hinglish,Urgent: Trial bonus mil gaya ab bada profit package lo!
+train,payment_ask,hi,"Hello, मुनाफा निकालने के लिए पहले 5500 रुपये टैक्स फीस जमा करें!!"
+train,benign,Hinglish,AAJ OFFICE MEETING 4 BAJE HAI
+train,benign,hi,Urgent: कल बैंक की छुट्टी है चेक सोमवार को जमा करेंगे!!
+train,payment_ask,Hinglish,"Sir, Abhi UPI pe 3000 rs bhejo aur VIP task unlock karo now"
+train,hook,en,"Sir, Work from home part time task earn Rs 1500 daily liking videos!"
+train,hook,en,Urgent: Secret insider stock tips group open for selected investors
+train,benign,Hinglish,aaj office meeting 4 baje hai 👍
+train,trust_building,en,YOUR TRIAL REWARD HAS BEEN CREDITED TO YOUR ACCOUNT WALLET
+train,benign,en,"Hello, please send the office lunch invoice by evening!!"
+train,hook,en,Urgent: Work from home part time task earn Rs 1500 daily liking videos!
+train,hook,Hinglish,Note - Part time job mein video like karke paise kamao now
+train,benign,mr,Urgent: आज बँकेत जाऊन पासबुक अपडेट केले 👍
+train,hook,en,Urgent: Work from home part time task earn Rs 1500 daily liking videos
+train,pressure,Hinglish,Note - 10 min mein seat close ho jayegi kisi ko mat batana!!
+train,benign,en,Note - Please send the office lunch invoice by evening please
+train,pressure,hi,आज रात 9:30 बजे बिजली काट दी जाएगी तुरंत कॉल करें 👍
+train,payment_ask,Hinglish,paisa nikalne ke liye pehle 5500 rs tax fee pay karo 👍
+train,pressure,Hinglish,10 MIN MEIN SEAT CLOSE HO JAYEGI KISI KO MAT BATANA!
+train,trust_building,en,look at today profit payout screenshot of rs 25000 from members 👍
+train,payment_ask,en,Urgent: click the kyc link and enter your otp and netbanking password!!
+train,pressure,mr,Urgent: तुमचे खाते आज बंद होणार आहे लगेच अपडेट करा please
+train,trust_building,Hinglish,Trial bonus mil gaya ab bada profit package lo
+train,trust_building,Hinglish,TRIAL BONUS MIL GAYA AB BADA PROFIT PACKAGE LO please
+train,trust_building,Hinglish,"Hello, trial bonus mil gaya ab bada proft package lo 👍"
+train,hook,en,Work from home part time task earn Rs 1500 daily liking videos
+train,pressure,hi,आज रात 9:30 बजे बिजली काट दी जाएगी तुरंत कॉल करें
+train,exit,en,"Sir, Support desk closed pay clearance charge or lose balance now"
+train,pressure,en,Note - Offer closes in 10 minutes do not tell family or outsiders!
+train,payment_ask,Hinglish,Note - paisa nikalne ke liye pehle 5500 rs tax fee pay karo!!
+train,trust_building,hi,Urgent: आज सभी सदस्यों को 25000 रुपये का मुनाफा मिला है!
+train,pressure,en,Note - Electricity will be disconnected tonight 9:30 PM if unpaid!
+train,hook,Hinglish,Urgent: VIP share tips group mein daily guaranteed profit milta hai
+train,pressure,Hinglish,"Hello, Account freeze ho jayega agar aaj verify nahi kiya now"
+train,hook,hi,Note - हमारे वीआईपी ट्रेडिंग ग्रुप में रोज पक्का मुनाफा मिलता है now
+train,benign,en,410137 IS YOUR OTP FOR LOGIN DO NOT SHARE WITH ANYONE now
+train,trust_building,en,100% RISK FREE VERIFIED RETURNS EVERY SINGLE DAY!
+train,trust_building,en,Look at today profit payout screenshot of Rs 25000 from members
+train,benign,en,FIXTURE BANK BRANCH IS CLOSED ON SATURDAY FOR HOLIDAY please
+train,exit,en,Note - your account is frozen until you pay penalty fee no refunds!!
+train,payment_ask,en,Urgent: click the kyc link and enter your otp and netbanking password 👍
+train,trust_building,Hinglish,"Hello, Trial bonus mil gaya ab bada profit package lo now"
+train,payment_ask,en,"Sir, Transfer Rs 3000 registration fee to help@okfixture to unlock bonus please"
+train,benign,mr,आज बँकेत जाऊन पासबुक अपडेट केले!!
+train,payment_ask,en,"Hello, pay 15% tax fee rs 5500 to withdraw your profit now!!"
+train,payment_ask,hi,मुनाफा निकालने के लिए पहले 5500 रुपये टैक्स फीस जमा करें
+train,trust_building,hi,"Hello, यह पूरी तरह सुरक्षित और पक्का रिटर्न प्लान है 👍"
+train,benign,Hinglish,Urgent: bhai dinner ke baad bill split kar lenge 👍
+train,exit,mr,दंड भरल्याशिवाय खाते सुरू होणार नाही
+train,payment_ask,Hinglish,Urgent: abhi upi pe 3000 rs bhejo aur vip task unlock karo 👍
+train,trust_building,hi,"Hello, यह पूरी तरह सुरक्षित और पक्का रिटर्न प्लान है now"
+train,trust_building,hi,Note - आज सभी सदस्यों को 25000 रुपये का मुनाफा मिला है
+train,payment_ask,hi,भुगतान करने के लिए ई-चालान ऐप डाउनलोड करें और 1500 रुपये भेजें
+train,payment_ask,en,"Sir, pay 15% tax fee rs 5500 to withdraw your profit now 👍"
+train,hook,en,Urgent: join our vip trading group for guaranteed 30% weekly proft 👍
+train,benign,Hinglish,Note - Aaj office meeting 4 baje hai
+train,benign,Hinglish,Aaj office meeting 4 baje hai
+train,exit,hi,Urgent: अतिरिक्त शुल्क जमा न करने पर आपका खाता ब्लॉक कर दिया गया है
+train,payment_ask,en,"Hello, Pay 15% tax fee Rs 5500 to withdraw your profit now please"
+train,trust_building,en,look at today profit payout screenshot of rs 25000 from members!!
+train,exit,en,"Sir, support desk closed pay clearance charge or lose balance 👍"
+train,pressure,en,Urgent: Electricity will be disconnected tonight 9:30 PM if unpaid please
+train,payment_ask,en,PAY 15% TAX FEE RS 5500 TO WITHDRAW YOUR PROFIT NOW now
+train,payment_ask,en,Urgent: Transfer Rs 3000 registration fee to help@okfixture to unlock bonus
+train,pressure,hi,आज रात 9:30 बजे बिजली काट दी जाएगी तुरंत कॉल करें now
+train,hook,Hinglish,"Sir, vip share tips group mein daily guaranteed profit milta hai 👍"
+train,payment_ask,en,"Sir, pay 15% tax fee rs 5500 to withdraw your profit now!!"
+train,trust_building,hi,Urgent: आज सभी सदस्यों को 25000 रुपये का मुनाफा मिला है
+train,trust_building,hi,"Hello, आज सभी सदस्यों को 25000 रुपये का मुनाफा मिला है please"
+train,benign,en,410137 IS YOUR OTP FOR LOGIN DO NOT SHARE WITH ANYONE!
+train,trust_building,en,Your trial reward has been credited to your account wallet
+train,payment_ask,en,"Sir, transfer rs 3000 registration fee to help@okfixture to unlock bonus 👍"
+train,hook,hi,Urgent: हमारे वीआईपी ट्रेडिंग ग्रुप में रोज पक्का मुनाफा मिलता है 👍
+train,exit,Hinglish,Urgent: Withdraw block hai penalty bharo warna paisa nahi milega!
+train,trust_building,Hinglish,Urgent: Trial bonus mil gaya ab bada proft package lo please
+train,benign,Hinglish,"Sir, Aaj office meeting 4 baje hai now"
+train,hook,mr,"Hello, आमच्या व्हीआयपी ग्रुपमध्ये दर आठवड्याला निश्चित नफा मिळतो"
+train,hook,en,"Hello, Work from home part time task earn Rs 1500 daily liking videos"
+train,trust_building,Hinglish,Urgent: Dekho members ka aaj ka paisa payout proof 100 percent return!
+train,exit,Hinglish,withdraw block hai penalty bharo warna paisa nahi milega!!
+train,pressure,hi,"Sir, आपका केवाईसी आज समाप्त हो रहा है खाता बंद हो जाएगा now"
+train,payment_ask,Hinglish,Paisa nikalne ke liye pehle 5500 rs tax fee pay karo
+train,trust_building,mr,Urgent: कालच्या सदस्यांचा 25000 रुपये नफा पाहा!!
+train,hook,en,"Hello, Secret insider stock tips group open for selected investors"
+train,hook,en,Note - Work from home part time task earn Rs 1500 daily liking videos!
+train,benign,Hinglish,Urgent: aaj office meeting 4 baje hai!!
+train,pressure,en,Urgent: Electricity will be disconnected tonight 9:30 PM if unpaid!
+train,pressure,en,Note - offer closes in 10 minutes do not tell family or outsiders!!
+train,pressure,en,Note - Your bank KYC expires today and account will be blocked immediately
+train,payment_ask,en,Note - Pay 15% tax fee Rs 5500 to withdraw your profit now please
+train,exit,en,Note - Support desk closed pay clearance charge or lose balance please
+train,benign,en,please send the office lunch invoice by evening!!
+train,benign,hi,कल बैंक की छुट्टी है चेक सोमवार को जमा करेंगे
+train,exit,hi,अतिरिक्त शुल्क जमा न करने पर आपका खाता ब्लॉक कर दिया गया है
+train,payment_ask,en,PAY 15% TAX FEE RS 5500 TO WITHDRAW YOUR PROFIT NOW!
+train,benign,Hinglish,BHAI DINNER KE BAAD BILL SPLIT KAR LENGE now
+train,benign,hi,"Sir, कल बैंक की छुट्टी है चेक सोमवार को जमा करेंगे!"
+train,payment_ask,en,PAY 15% TAX FEE RS 5500 TO WITHDRAW YOUR PROFIT NOW please
+train,payment_ask,hi,"Hello, मुनाफा निकालने के लिए पहले 5500 रुपये टैक्स फीस जमा करें now"
+train,benign,Hinglish,Urgent: aaj office meeting 4 baje hai 👍
+train,hook,en,Note - Work from home part time task earn Rs 1500 daily liking videos please
+train,trust_building,Hinglish,Note - trial bonus mil gaya ab bada profit package lo!!
+train,payment_ask,en,transfer rs 3000 registration fee to help@okfixture to unlock bonus!!
+train,pressure,en,Urgent: your bank kyc expires today and acount will be blocked immediately 👍
+train,pressure,hi,"Sir, आपका केवाईसी आज समाप्त हो रहा है खाता बंद हो जाएगा 👍"
+train,hook,Hinglish,"Sir, Part time job mein video like karke paise kamao!"
+train,benign,en,Please send the office lunch invoice by evening
+train,pressure,en,YOUR BANK KYC EXPIRES TODAY AND ACCOUNT WILL BE BLOCKED IMMEDIATELY!
+train,payment_ask,Hinglish,Urgent: Paisa nikalne ke liye pehle 5500 rs tax fee pay karo
+train,benign,hi,Note - अपने ओटीपी को किसी के साथ साझा न करें now
+train,exit,en,"Sir, Your account is frozen until you pay penalty fee no refunds now"
+train,benign,en,"Hello, 410137 is your otp for login do not share with anyone 👍"
+train,pressure,hi,"Hello, आज रात 9:30 बजे बिजली काट दी जाएगी तुरंत कॉल करें please"
+train,pressure,Hinglish,"Sir, account freeze ho jayega agar aaj verify nahi kiya!!"
+train,exit,hi,अतिरिक्त शुल्क जमा न करने पर आपका खाता ब्लॉक कर दिया गया है!!
+train,benign,Hinglish,"Hello, aaj office meeting 4 baje hai 👍"
+train,exit,mr,Urgent: दंड भरल्याशिवाय खाते सुरू होणार नाही 👍
+train,benign,hi,"Hello, अपने ओटीपी को किसी के साथ साझा न करें!!"
+train,payment_ask,en,Note - Transfer Rs 3000 registration fee to help@okfixture to unlock bonus
+train,benign,en,"Sir, please send the office lunch invoice by evening!!"
+train,hook,Hinglish,"Sir, VIP share tips group mein daily guaranteed proft milta hai please"
+train,hook,mr,"Sir, आमच्या व्हीआयपी ग्रुपमध्ये दर आठवड्याला निश्चित नफा मिळतो!!"
+train,trust_building,mr,"Sir, कालच्या सदस्यांचा 25000 रुपये नफा पाहा now"
+train,pressure,en,"Sir, Electricity will be disconnected tonight 9:30 PM if unpaid now"
+train,payment_ask,en,"Hello, Click the KYC link and enter your OTP and netbanking password"
+train,hook,mr,Urgent: आमच्या व्हीआयपी ग्रुपमध्ये दर आठवड्याला निश्चित नफा मिळतो
+train,payment_ask,hi,"Sir, भुगतान करने के लिए ई-चालान ऐप डाउनलोड करें और 1500 रुपये भेजें!!"
+train,trust_building,Hinglish,"Hello, Dekho members ka aaj ka paisa payout proof 100 percent return please"
+train,payment_ask,hi,भुगतान करने के लिए ई-चालान ऐप डाउनलोड करें और 1500 रुपये भेजें now
+train,payment_ask,hi,भुगतान करने के लिए ई-चालान ऐप डाउनलोड करें और 1500 रुपये भेजें
+train,hook,Hinglish,VIP SHARE TIPS GROUP MEIN DAILY GUARANTEED PROFIT MILTA HAI please
+train,trust_building,mr,कालच्या सदस्यांचा 25000 रुपये नफा पाहा please
+train,benign,hi,कल बैंक की छुट्टी है चेक सोमवार को जमा करेंगे!
+train,pressure,en,ELECTRICITY WILL BE DISCONNECTED TONIGHT 9:30 PM IF UNPAID
+train,pressure,en,Urgent: Offer closes in 10 minutes do not tell family or outsiders!
+train,pressure,en,electricity will be disconnected tonight 9:30 pm if unpaid!!
+train,benign,en,Urgent: Please send the office lunch invoice by evening please
+train,hook,en,Urgent: secret insider stock tips group open for selected investors 👍
+train,pressure,mr,"Sir, तुमचे खाते आज बंद होणार आहे लगेच अपडेट करा please"
+train,pressure,mr,तुमचे खाते आज बंद होणार आहे लगेच अपडेट करा!!
+train,hook,mr,आमच्या व्हीआयपी ग्रुपमध्ये दर आठवड्याला निश्चित नफा मिळतो!
+train,hook,hi,हमारे वीआईपी ट्रेडिंग ग्रुप में रोज पक्का मुनाफा मिलता है
+train,benign,hi,"Hello, कल बैंक की छुट्टी है चेक सोमवार को जमा करेंगे 👍"
+train,benign,Hinglish,Urgent: Aaj office meeting 4 baje hai please
+train,pressure,Hinglish,Note - Account freeze ho jayega agar aaj verify nahi kiya please
+train,exit,mr,Note - दंड भरल्याशिवाय खाते सुरू होणार नाही now
+train,trust_building,mr,"Hello, कालच्या सदस्यांचा 25000 रुपये नफा पाहा now"
+train,pressure,Hinglish,Note - 10 min mein seat close ho jayegi kisi ko mat batana please
+train,hook,en,"Hello, Work from home part time task earn Rs 1500 daily liking videos please"
+train,pressure,mr,"Hello, तुमचे खाते आज बंद होणार आहे लगेच अपडेट करा now"
+train,trust_building,Hinglish,Urgent: trial bonus mil gaya ab bada proft package lo 👍
+train,hook,en,"Sir, Join our VIP trading group for guaranteed 30% weekly proft please"
+train,benign,en,410137 is your otp for login do not share with anyone 👍
+train,benign,Hinglish,Urgent: Bhai dinner ke baad bill split kar lenge please
+train,exit,en,Urgent: your acount is frozen until you pay penalty fee no refunds 👍
+train,payment_ask,Hinglish,"Hello, Paisa nikalne ke liye pehle 5500 rs tax fee pay karo now"
+train,trust_building,Hinglish,dekho members ka aaj ka paisa payout proof 100 percent return!!
+train,trust_building,en,your trial reward has been credited to your account wallet!!
+train,payment_ask,en,click the kyc link and enter your otp and netbanking password 👍
+train,hook,hi,Note - घर बैठे पार्ट टाइम काम करके रोज 1500 रुपये कमाएं!!
+train,benign,en,"Sir, Fixture Bank branch is closed on Saturday for holiday now"
+train,exit,mr,"Sir, दंड भरल्याशिवाय खाते सुरू होणार नाही!"
+train,benign,mr,Urgent: आज बँकेत जाऊन पासबुक अपडेट केले!!
+train,trust_building,en,Note - 100% risk free verified returns every single day
+train,hook,en,WORK FROM HOME PART TIME TASK EARN RS 1500 DAILY LIKING VIDEOS please
+train,pressure,Hinglish,10 min mein seat close ho jayegi kisi ko mat batana!!
+train,hook,hi,"Sir, घर बैठे पार्ट टाइम काम करके रोज 1500 रुपये कमाएं!!"
+train,pressure,hi,Urgent: आपका केवाईसी आज समाप्त हो रहा है खाता बंद हो जाएगा please
+train,payment_ask,hi,"Hello, भुगतान करने के लिए ई-चालान ऐप डाउनलोड करें और 1500 रुपये भेजें please"
+train,pressure,Hinglish,Note - Account freeze ho jayega agar aaj verify nahi kiya
+train,benign,en,"Sir, fixture bank branch is closed on saturday for holiday 👍"
+train,benign,en,Fixture Bank branch is closed on Saturday for holiday
+train,benign,Hinglish,"Hello, Bhai dinner ke baad bill split kar lenge now"
+train,payment_ask,en,Urgent: Click the KYC link and enter your OTP and netbanking password please
+train,trust_building,mr,Urgent: कालच्या सदस्यांचा 25000 रुपये नफा पाहा please
+train,hook,en,WORK FROM HOME PART TIME TASK EARN RS 1500 DAILY LIKING VIDEOS!
+train,payment_ask,hi,Urgent: भुगतान करने के लिए ई-चालान ऐप डाउनलोड करें और 1500 रुपये भेजें
+train,trust_building,hi,Urgent: यह पूरी तरह सुरक्षित और पक्का रिटर्न प्लान है
+train,hook,mr,"Sir, आमच्या व्हीआयपी ग्रुपमध्ये दर आठवड्याला निश्चित नफा मिळतो 👍"
+train,trust_building,hi,"Hello, आज सभी सदस्यों को 25000 रुपये का मुनाफा मिला है now"
+train,benign,mr,आज बँकेत जाऊन पासबुक अपडेट केले
+train,payment_ask,Hinglish,Note - abhi upi pe 3000 rs bhejo aur vip task unlock karo!!
+train,pressure,hi,"Sir, आपका केवाईसी आज समाप्त हो रहा है खाता बंद हो जाएगा please"
+train,trust_building,hi,Note - आज सभी सदस्यों को 25000 रुपये का मुनाफा मिला है!
+train,pressure,en,"Hello, offer closes in 10 minutes do not tell family or outsiders!!"
+train,pressure,mr,Note - तुमचे खाते आज बंद होणार आहे लगेच अपडेट करा!!
+train,benign,en,Note - please send the office lunch invoice by evening!!
+train,pressure,en,Note - Offer closes in 10 minutes do not tell family or outsiders
+train,pressure,Hinglish,account freeze ho jayega agar aaj verify nahi kiya!!
+train,trust_building,en,"Hello, 100% risk free verified returns every single day!!"
+train,hook,mr,Note - आमच्या व्हीआयपी ग्रुपमध्ये दर आठवड्याला निश्चित नफा मिळतो please
+train,exit,Hinglish,Urgent: Withdraw block hai penalty bharo warna paisa nahi milega please
+train,hook,hi,हमारे वीआईपी ट्रेडिंग ग्रुप में रोज पक्का मुनाफा मिलता है!
+train,benign,en,"Sir, 410137 is your otp for login do not share with anyone!!"
+train,payment_ask,en,"Sir, Pay 15% tax fee Rs 5500 to withdraw your proft now please"
+train,payment_ask,Hinglish,Note - Paisa nikalne ke liye pehle 5500 rs tax fee pay karo now
+train,payment_ask,mr,Urgent: पैसे काढण्यासाठी आधी 5500 रुपये शुल्क पाठवा
+train,benign,en,"Sir, please send the office lunch invoice by evening 👍"
+train,payment_ask,Hinglish,Urgent: Paisa nikalne ke liye pehle 5500 rs tax fee pay karo please
+train,trust_building,hi,"Sir, आज सभी सदस्यों को 25000 रुपये का मुनाफा मिला है!"
+train,exit,Hinglish,"Sir, Withdraw block hai penalty bharo warna paisa nahi milega!"
+train,hook,en,"Sir, Work from home part time task earn Rs 1500 daily liking videos now"
+train,benign,en,FIXTURE BANK BRANCH IS CLOSED ON SATURDAY FOR HOLIDAY!
+train,hook,Hinglish,Urgent: part time job mein video like karke paise kamao!!
+train,pressure,en,Note - your bank kyc expires today and account will be blocked immediately!!
+train,pressure,Hinglish,"Sir, 10 min mein seat close ho jayegi kisi ko mat batana!"
+train,trust_building,en,"Hello, look at today profit payout screenshot of rs 25000 from members!!"
+train,exit,Hinglish,"Sir, withdraw block hai penalty bharo warna paisa nahi milega 👍"
+train,benign,en,Note - 410137 is your otp for login do not share with anyone!!
+train,benign,en,"Hello, 410137 is your OTP for login do not share with anyone now"
+train,trust_building,Hinglish,Urgent: trial bonus mil gaya ab bada profit package lo!!
+train,trust_building,Hinglish,TRIAL BONUS MIL GAYA AB BADA PROFIT PACKAGE LO now
+train,exit,en,"Sir, Your account is frozen until you pay penalty fee no refunds!"
+train,benign,Hinglish,"Sir, aaj office meeting 4 baje hai!!"
+train,trust_building,en,"Sir, 100% risk free verified returns every single day!!"
+train,hook,en,"Sir, secret insider stock tips group open for selected investors 👍"
+train,benign,hi,"Hello, अपने ओटीपी को किसी के साथ साझा न करें"
+train,payment_ask,en,Urgent: Click the KYC link and enter your OTP and netbanking password
+train,benign,Hinglish,Bhai dinner ke baad bill split kar lenge
+train,exit,Hinglish,"Sir, Withdraw block hai penalty bharo warna paisa nahi milega now"
+train,payment_ask,Hinglish,Urgent: Abhi UPI pe 3000 rs bhejo aur VIP task unlock karo please
+train,exit,hi,अतिरिक्त शुल्क जमा न करने पर आपका खाता ब्लॉक कर दिया गया है now
+train,payment_ask,hi,Note - भुगतान करने के लिए ई-चालान ऐप डाउनलोड करें और 1500 रुपये भेजें now
+train,pressure,en,"Hello, Electricity will be disconnected tonight 9:30 PM if unpaid"
+train,benign,mr,Note - आज बँकेत जाऊन पासबुक अपडेट केले
+train,payment_ask,en,"Hello, Pay 15% tax fee Rs 5500 to withdraw your profit now now"
+train,benign,en,Urgent: Fixture Bank branch is closed on Saturday for holiday please
+train,benign,mr,"Sir, आज बँकेत जाऊन पासबुक अपडेट केले!"
+train,trust_building,en,"Sir, 100% risk free verified returns every single day!"
+train,pressure,mr,तुमचे खाते आज बंद होणार आहे लगेच अपडेट करा
+train,trust_building,hi,"Sir, आज सभी सदस्यों को 25000 रुपये का मुनाफा मिला है please"
+train,trust_building,en,Urgent: 100% risk free verified returns every single day!!
+train,pressure,Hinglish,Note - Account freeze ho jayega agar aaj verfy nahi kiya!
+train,payment_ask,mr,पैसे काढण्यासाठी आधी 5500 रुपये शुल्क पाठवा
+train,exit,en,"Hello, Support desk closed pay clearance charge or lose balance please"
+train,hook,en,SECRET INSIDER STOCK TIPS GROUP OPEN FOR SELECTED INVESTORS!
+train,payment_ask,en,click the kyc link and enter your otp and netbanking password!!
+train,exit,en,YOUR ACCOUNT IS FROZEN UNTIL YOU PAY PENALTY FEE NO REFUNDS
+train,trust_building,en,Urgent: look at today proft payout screenshot of rs 25000 from members 👍
+train,pressure,hi,Note - आपका केवाईसी आज समाप्त हो रहा है खाता बंद हो जाएगा!
+train,payment_ask,en,Note - Transfer Rs 3000 registration fee to help@okfixture to unlock bonus!
+train,payment_ask,Hinglish,"Sir, Paisa nikalne ke liye pehle 5500 rs tax fee pay karo!"
+train,payment_ask,en,Pay 15% tax fee Rs 5500 to withdraw your profit now
+train,payment_ask,Hinglish,"Sir, paisa nikalne ke liye pehle 5500 rs tax fee pay karo 👍"
+train,trust_building,mr,कालच्या सदस्यांचा 25000 रुपये नफा पाहा!
+train,exit,hi,"Hello, अतिरिक्त शुल्क जमा न करने पर आपका खाता ब्लॉक कर दिया गया है now"
+train,benign,en,"Sir, 410137 is your otp for login do not share with anyone 👍"
+train,hook,Hinglish,PART TIME JOB MEIN VIDEO LIKE KARKE PAISE KAMAO please
+train,trust_building,hi,आज सभी सदस्यों को 25000 रुपये का मुनाफा मिला है 👍
+train,hook,Hinglish,"Hello, VIP share tips group mein daily guaranteed profit milta hai please"
+train,exit,mr,Note - दंड भरल्याशिवाय खाते सुरू होणार नाही!!
+train,benign,en,"Sir, Please send the office lunch invoice by evening now"
+train,trust_building,hi,Urgent: आज सभी सदस्यों को 25000 रुपये का मुनाफा मिला है!!
+train,pressure,en,"Sir, Your bank KYC expires today and account will be blocked immediately!"
+train,trust_building,hi,Note - यह पूरी तरह सुरक्षित और पक्का रिटर्न प्लान है!!
+train,trust_building,Hinglish,Urgent: Dekho members ka aaj ka paisa payout proof 100 percent return please
+train,exit,Hinglish,"Sir, withdraw block hai penalty bharo warna paisa nahi milega!!"
+train,pressure,en,"Hello, your bank kyc expires today and account will be blocked immediately!!"
+train,payment_ask,hi,"Sir, मुनाफा निकालने के लिए पहले 5500 रुपये टैक्स फीस जमा करें please"
+train,benign,en,please send the office lunch invoice by evening 👍
+train,hook,mr,Urgent: आमच्या व्हीआयपी ग्रुपमध्ये दर आठवड्याला निश्चित नफा मिळतो please
+train,hook,hi,Urgent: हमारे वीआईपी ट्रेडिंग ग्रुप में रोज पक्का मुनाफा मिलता है!
+train,payment_ask,Hinglish,Note - Paisa nikalne ke liye pehle 5500 rs tax fee pay karo
+train,exit,en,Urgent: Support desk closed pay clearance charge or lose balance please
+train,exit,Hinglish,"Hello, withdraw block hai penalty bharo warna paisa nahi milega!!"
+train,payment_ask,mr,Note - पैसे काढण्यासाठी आधी 5500 रुपये शुल्क पाठवा!
+train,payment_ask,hi,मुनाफा निकालने के लिए पहले 5500 रुपये टैक्स फीस जमा करें!
+train,trust_building,hi,Note - आज सभी सदस्यों को 25000 रुपये का मुनाफा मिला है!!
+train,trust_building,Hinglish,Urgent: Trial bonus mil gaya ab bada profit package lo
+train,hook,en,Note - Secret insider stock tips group open for selected investors
+train,pressure,en,Note - Offer closes in 10 minutes do not tell family or outsiders please
+train,benign,en,"Hello, fixture bank branch is closed on saturday for holiday!!"
+train,payment_ask,hi,"Hello, भुगतान करने के लिए ई-चालान ऐप डाउनलोड करें और 1500 रुपये भेजें!!"
+train,exit,Hinglish,Urgent: withdraw block hai penalty bharo warna paisa nahi milega!!
+train,hook,mr,"Hello, आमच्या व्हीआयपी ग्रुपमध्ये दर आठवड्याला निश्चित नफा मिळतो 👍"
+train,pressure,mr,तुमचे खाते आज बंद होणार आहे लगेच अपडेट करा 👍
+train,hook,en,"Sir, Secret insider stock tips group open for selected investors please"
+train,exit,en,Urgent: Your account is frozen until you pay penalty fee no refunds!
+train,trust_building,mr,कालच्या सदस्यांचा 25000 रुपये नफा पाहा
+train,payment_ask,Hinglish,"Sir, abhi upi pe 3000 rs bhejo aur vip task unlock karo 👍"
+train,pressure,Hinglish,"Hello, 10 min mein seat close ho jayegi kisi ko mat batana!!"
+train,benign,en,Note - Fixture Bank branch is closed on Saturday for holiday please
+train,hook,hi,"Hello, हमारे वीआईपी ट्रेडिंग ग्रुप में रोज पक्का मुनाफा मिलता है please"
+train,pressure,mr,"Hello, तुमचे खाते आज बंद होणार आहे लगेच अपडेट करा please"
+train,trust_building,Hinglish,"Sir, trial bonus mil gaya ab bada profit package lo!!"
+train,trust_building,en,"Sir, Your trial reward has been credited to your account wallet!"
+train,payment_ask,mr,Urgent: पैसे काढण्यासाठी आधी 5500 रुपये शुल्क पाठवा please
+train,hook,Hinglish,"Sir, Part time job mein video like karke paisa kamao please"
+train,pressure,hi,"Hello, आपका केवाईसी आज समाप्त हो रहा है खाता बंद हो जाएगा now"
+train,payment_ask,mr,Note - पैसे काढण्यासाठी आधी 5500 रुपये शुल्क पाठवा
+train,exit,en,Note - Support desk closed pay clearance charge or lose balance!
+train,exit,mr,Urgent: दंड भरल्याशिवाय खाते सुरू होणार नाही please
+train,payment_ask,en,CLICK THE KYC LINK AND ENTER YOUR OTP AND NETBANKING PASSWORD please
+train,trust_building,Hinglish,Urgent: dekho members ka aaj ka paisa payout proof 100 percent return 👍
+train,exit,mr,"Sir, दंड भरल्याशिवाय खाते सुरू होणार नाही 👍"
+train,benign,Hinglish,"Hello, Aaj office meeting 4 baje hai now"
+train,exit,mr,दंड भरल्याशिवाय खाते सुरू होणार नाही 👍
+train,hook,en,secret insider stock tips group open for selected investors 👍
+train,hook,hi,"Hello, घर बैठे पार्ट टाइम काम करके रोज 1500 रुपये कमाएं"
+train,benign,hi,Urgent: कल बैंक की छुट्टी है चेक सोमवार को जमा करेंगे 👍
+train,pressure,Hinglish,"Hello, Account freeze ho jayega agar aaj verify nahi kiya"
+train,trust_building,Hinglish,DEKHO MEMBERS KA AAJ KA PAISA PAYOUT PROOF 100 PERCENT RETURN please
+train,exit,Hinglish,Note - Withdraw block hai penalty bharo warna paisa nahi milega now
+train,trust_building,en,Urgent: Look at today proft payout screenshot of Rs 25000 from members please
+train,hook,en,join our vip trading group for guaranteed 30% weekly profit 👍
+train,benign,Hinglish,"Sir, Bhai dinner ke baad bill split kar lenge now"
+train,payment_ask,mr,"Hello, पैसे काढण्यासाठी आधी 5500 रुपये शुल्क पाठवा now"
+train,hook,Hinglish,VIP SHARE TIPS GROUP MEIN DAILY GUARANTEED PROFIT MILTA HAI
+train,benign,Hinglish,Note - Bhai dinner ke baad bill split kar lenge now
+train,hook,mr,आमच्या व्हीआयपी ग्रुपमध्ये दर आठवड्याला निश्चित नफा मिळतो now
+train,payment_ask,Hinglish,Note - Abhi UPI pe 3000 rs bhejo aur VIP task unlock karo now
+train,pressure,en,Note - Electricity will be disconnected tonight 9:30 PM if unpaid
+train,benign,en,Urgent: please send the office lunch invoice by evening!!
+train,pressure,en,"Hello, Electricity will be disconnected tonight 9:30 PM if unpaid now"
+train,trust_building,en,100% risk free verified returns every single day 👍
+train,pressure,en,"Hello, Electricity will be disconnected tonight 9:30 PM if unpaid please"
+train,hook,Hinglish,VIP SHARE TIPS GROUP MEIN DAILY GUARANTEED PROFIT MILTA HAI!
+train,pressure,en,"Sir, Offer closes in 10 minutes do not tell family or outsiders now"
+train,exit,hi,"Hello, अतिरिक्त शुल्क जमा न करने पर आपका खाता ब्लॉक कर दिया गया है"
+train,trust_building,Hinglish,Note - dekho members ka aaj ka paisa payout proof 100 percent return!!
+train,trust_building,hi,"Hello, यह पूरी तरह सुरक्षित और पक्का रिटर्न प्लान है!!"
+train,pressure,mr,"Hello, तुमचे खाते आज बंद होणार आहे लगेच अपडेट करा 👍"
+train,trust_building,en,your trial reward has been credited to your account wallet 👍
+train,payment_ask,hi,Note - भुगतान करने के लिए ई-चालान ऐप डाउनलोड करें और 1500 रुपये भेजें!
+train,pressure,Hinglish,Urgent: 10 min mein seat close ho jayegi kisi ko mat batana!!
+train,pressure,en,"Hello, Your bank KYC expires today and account will be blocked immediately please"
+train,pressure,hi,"Hello, आज रात 9:30 बजे बिजली काट दी जाएगी तुरंत कॉल करें"
+train,hook,mr,"Hello, आमच्या व्हीआयपी ग्रुपमध्ये दर आठवड्याला निश्चित नफा मिळतो please"
+train,trust_building,en,Note - Look at today profit payout screenshot of Rs 25000 from members
+train,payment_ask,en,Note - pay 15% tax fee rs 5500 to withdraw your profit now!!
+train,trust_building,en,Urgent: Your trial reward has been credited to your account wallet
+train,trust_building,mr,कालच्या सदस्यांचा 25000 रुपये नफा पाहा now
+train,payment_ask,hi,"Sir, भुगतान करने के लिए ई-चालान ऐप डाउनलोड करें और 1500 रुपये भेजें please"
+train,trust_building,mr,Note - कालच्या सदस्यांचा 25000 रुपये नफा पाहा please
+train,payment_ask,en,"Hello, click the kyc link and enter your otp and netbanking password 👍"
+train,hook,Hinglish,PART TIME JOB MEIN VIDEO LIKE KARKE PAISE KAMAO
+train,hook,Hinglish,Urgent: part time job mein video like karke paisa kamao 👍
+train,benign,en,fixture bank branch is closed on saturday for holiday 👍
+train,payment_ask,mr,"Sir, पैसे काढण्यासाठी आधी 5500 रुपये शुल्क पाठवा please"
+train,benign,Hinglish,Note - bhai dinner ke baad bill split kar lenge!!
+train,pressure,Hinglish,10 MIN MEIN SEAT CLOSE HO JAYEGI KISI KO MAT BATANA please
+train,hook,hi,Urgent: घर बैठे पार्ट टाइम काम करके रोज 1500 रुपये कमाएं!!
+train,pressure,Hinglish,"Hello, 10 min mein seat close ho jayegi kisi ko mat batana"
+train,payment_ask,hi,"Sir, भुगतान करने के लिए ई-चालान ऐप डाउनलोड करें और 1500 रुपये भेजें now"
+train,hook,mr,Note - आमच्या व्हीआयपी ग्रुपमध्ये दर आठवड्याला निश्चित नफा मिळतो!!
+train,exit,en,Note - Your acount is frozen until you pay penalty fee no refunds!
+train,exit,en,"Sir, support desk closed pay clearance charge or lose balance!!"
+train,payment_ask,Hinglish,"Hello, paisa nikalne ke liye pehle 5500 rs tax fee pay karo!!"
+train,pressure,en,Urgent: Your bank KYC expires today and acount will be blocked immediately please
+train,hook,Hinglish,part time job mein video like karke paise kamao 👍
+train,payment_ask,Hinglish,"Hello, Abhi UPI pe 3000 rs bhejo aur VIP task unlock karo please"
+train,trust_building,en,Note - Look at today profit payout screenshot of Rs 25000 from members now
+train,hook,hi,घर बैठे पार्ट टाइम काम करके रोज 1500 रुपये कमाएं
+train,benign,en,410137 is your OTP for login do not share with anyone
+train,pressure,Hinglish,10 min mein seat close ho jayegi kisi ko mat batana 👍
+train,payment_ask,en,TRANSFER RS 3000 REGISTRATION FEE TO HELP@OKFIXTURE TO UNLOCK BONUS
+train,pressure,en,"Hello, Offer closes in 10 minutes do not tell family or outsiders please"
+train,trust_building,en,Urgent: Look at today profit payout screenshot of Rs 25000 from members
+train,hook,Hinglish,PART TIME JOB MEIN VIDEO LIKE KARKE PAISE KAMAO now
+train,pressure,en,offer closes in 10 minutes do not tell family or outsiders!!
+train,exit,mr,"Hello, दंड भरल्याशिवाय खाते सुरू होणार नाही please"
+train,exit,hi,Urgent: अतिरिक्त शुल्क जमा न करने पर आपका खाता ब्लॉक कर दिया गया है!!
+train,trust_building,Hinglish,Urgent: Dekho members ka aaj ka paisa payout proof 100 percent return
+train,payment_ask,en,PAY 15% TAX FEE RS 5500 TO WITHDRAW YOUR PROFIT NOW
+train,benign,en,"Sir, Fixture Bank branch is closed on Saturday for holiday please"
+train,payment_ask,en,"Sir, Pay 15% tax fee Rs 5500 to withdraw your profit now now"
+train,hook,en,Note - Join our VIP trading group for guaranteed 30% weekly profit
+train,trust_building,Hinglish,Note - Dekho members ka aaj ka paisa payout proof 100 percent return please
+train,benign,hi,Note - अपने ओटीपी को किसी के साथ साझा न करें
+train,benign,Hinglish,Note - Bhai dinner ke baad bill split kar lenge!
+train,benign,mr,आज बँकेत जाऊन पासबुक अपडेट केले!
+train,exit,Hinglish,WITHDRAW BLOCK HAI PENALTY BHARO WARNA PAISA NAHI MILEGA now
+train,hook,Hinglish,Note - VIP share tips group mein daily guaranteed proft milta hai!
+train,trust_building,Hinglish,"Sir, Dekho members ka aaj ka paisa payout proof 100 percent return please"
+train,payment_ask,Hinglish,"Sir, Abhi UPI pe 3000 rs bhejo aur VIP task unlock karo please"
+train,pressure,Hinglish,Note - 10 min mein seat close ho jayegi kisi ko mat batana
+train,trust_building,en,"Sir, Look at today proft payout screenshot of Rs 25000 from members please"
+train,hook,en,Urgent: work from home part time task earn rs 1500 daily liking videos!!
+train,payment_ask,hi,भुगतान करने के लिए ई-चालान ऐप डाउनलोड करें और 1500 रुपये भेजें!!
+train,trust_building,hi,आज सभी सदस्यों को 25000 रुपये का मुनाफा मिला है please
+train,pressure,Hinglish,Account freeze ho jayega agar aaj verify nahi kiya
+train,benign,hi,Urgent: अपने ओटीपी को किसी के साथ साझा न करें 👍
+train,exit,en,Note - Support desk closed pay clearance charge or lose balance
+train,benign,Hinglish,Note - Aaj office meeting 4 baje hai now
+train,pressure,en,YOUR BANK KYC EXPIRES TODAY AND ACCOUNT WILL BE BLOCKED IMMEDIATELY now
+train,hook,hi,Note - हमारे वीआईपी ट्रेडिंग ग्रुप में रोज पक्का मुनाफा मिलता है please
+train,pressure,en,"Sir, your bank kyc expires today and account will be blocked immediately!!"
+train,pressure,en,YOUR BANK KYC EXPIRES TODAY AND ACCOUNT WILL BE BLOCKED IMMEDIATELY
+train,trust_building,en,"Hello, 100% risk free verified returns every single day now"
+train,exit,mr,"Hello, दंड भरल्याशिवाय खाते सुरू होणार नाही"
+train,hook,hi,घर बैठे पार्ट टाइम काम करके रोज 1500 रुपये कमाएं
+train,hook,Hinglish,"Hello, Part time job mein video like karke paise kamao now"
+train,payment_ask,en,Urgent: pay 15% tax fee rs 5500 to withdraw your profit now!!
+train,trust_building,hi,Note - आज सभी सदस्यों को 25000 रुपये का मुनाफा मिला है please
+train,pressure,mr,तुमचे खाते आज बंद होणार आहे लगेच अपडेट करा!
+train,payment_ask,en,"Hello, Pay 15% tax fee Rs 5500 to withdraw your profit now"
+train,benign,Hinglish,"Hello, Aaj office meeting 4 baje hai"
+train,payment_ask,en,Urgent: Click the KYC link and enter your OTP and netbanking password!
+train,payment_ask,en,"Sir, Pay 15% tax fee Rs 5500 to withdraw your profit now!"
+train,trust_building,en,"Hello, Your trial reward has been credited to your account wallet now"
+train,hook,Hinglish,"Sir, part time job mein video like karke paise kamao!!"
+train,payment_ask,en,TRANSFER RS 3000 REGISTRATION FEE TO HELP@OKFIXTURE TO UNLOCK BONUS please
+train,hook,en,Note - Join our VIP trading group for guaranteed 30% weekly profit please
+train,trust_building,Hinglish,Note - Dekho members ka aaj ka paisa payout proof 100 percent return!
+train,payment_ask,en,"Sir, Transfer Rs 3000 registration fee to help@okfixture to unlock bonus now"
+train,hook,en,"Sir, secret insider stock tips group open for selected investors!!"
+train,benign,hi,अपने ओटीपी को किसी के साथ साझा न करें now
+train,pressure,en,Urgent: Offer closes in 10 minutes do not tell family or outsiders please
+train,benign,Hinglish,bhai dinner ke baad bill split kar lenge!!
+train,pressure,mr,Urgent: तुमचे खाते आज बंद होणार आहे लगेच अपडेट करा 👍
+train,hook,mr,आमच्या व्हीआयपी ग्रुपमध्ये दर आठवड्याला निश्चित नफा मिळतो please
+train,exit,en,SUPPORT DESK CLOSED PAY CLEARANCE CHARGE OR LOSE BALANCE please
+train,benign,Hinglish,Note - Bhai dinner ke baad bill split kar lenge please
+train,exit,en,Note - Your account is frozen until you pay penalty fee no refunds now
+train,payment_ask,Hinglish,PAISA NIKALNE KE LIYE PEHLE 5500 RS TAX FEE PAY KARO please
+train,benign,hi,"Sir, अपने ओटीपी को किसी के साथ साझा न करें!"
+train,trust_building,hi,यह पूरी तरह सुरक्षित और पक्का रिटर्न प्लान है
+train,exit,Hinglish,Note - Withdraw block hai penalty bharo warna paisa nahi milega please
+train,trust_building,en,"Sir, 100% risk free verified returns every single day now"
+train,payment_ask,hi,"Sir, मुनाफा निकालने के लिए पहले 5500 रुपये टैक्स फीस जमा करें 👍"
+train,pressure,en,Urgent: your bank kyc expires today and account will be blocked immediately!!
+train,trust_building,en,Urgent: 100% risk free verified returns every single day
+train,payment_ask,en,"Sir, click the kyc link and enter your otp and netbanking password!!"
+train,benign,en,Urgent: 410137 is your otp for login do not share with anyone 👍
+train,hook,Hinglish,Note - part time job mein video like karke paise kamao!!
+train,trust_building,en,"Sir, look at today profit payout screenshot of rs 25000 from members 👍"
+train,hook,en,"Sir, Work from home part time task earn Rs 1500 daily liking videos please"
+train,pressure,en,Note - Offer closes in 10 minutes do not tell family or outsiders now
+train,hook,en,Urgent: Work from home part time task earn Rs 1500 daily liking videos please
+train,trust_building,en,LOOK AT TODAY PROFIT PAYOUT SCREENSHOT OF RS 25000 FROM MEMBERS!
+train,payment_ask,mr,पैसे काढण्यासाठी आधी 5500 रुपये शुल्क पाठवा please
+train,trust_building,hi,"Sir, यह पूरी तरह सुरक्षित और पक्का रिटर्न प्लान है!!"
+train,pressure,en,"Sir, electricity will be disconnected tonight 9:30 pm if unpaid 👍"
+train,trust_building,hi,यह पूरी तरह सुरक्षित और पक्का रिटर्न प्लान है
+train,benign,hi,कल बैंक की छुट्टी है चेक सोमवार को जमा करेंगे!!
+train,benign,hi,Note - अपने ओटीपी को किसी के साथ साझा न करें!
+train,hook,mr,Note - आमच्या व्हीआयपी ग्रुपमध्ये दर आठवड्याला निश्चित नफा मिळतो
+train,hook,hi,"Sir, हमारे वीआईपी ट्रेडिंग ग्रुप में रोज पक्का मुनाफा मिलता है 👍"
+train,benign,hi,कल बैंक की छुट्टी है चेक सोमवार को जमा करेंगे now
+train,hook,Hinglish,Urgent: Part time job mein video like karke paise kamao
+train,trust_building,en,YOUR TRIAL REWARD HAS BEEN CREDITED TO YOUR ACCOUNT WALLET please
+train,benign,hi,"Hello, अपने ओटीपी को किसी के साथ साझा न करें 👍"
+train,hook,en,"Hello, Secret insider stock tips group open for selected investors please"
+train,payment_ask,en,"Sir, click the kyc link and enter your otp and netbanking password 👍"
+train,hook,mr,आमच्या व्हीआयपी ग्रुपमध्ये दर आठवड्याला निश्चित नफा मिळतो!!
+train,trust_building,en,"Hello, Your trial reward has been credited to your account wallet"
+train,payment_ask,hi,"Hello, भुगतान करने के लिए ई-चालान ऐप डाउनलोड करें और 1500 रुपये भेजें"
+train,payment_ask,hi,Note - मुनाफा निकालने के लिए पहले 5500 रुपये टैक्स फीस जमा करें now
+train,hook,mr,आमच्या व्हीआयपी ग्रुपमध्ये दर आठवड्याला निश्चित नफा मिळतो
+train,exit,en,Urgent: support desk closed pay clearance charge or lose balance 👍
+train,hook,Hinglish,Note - VIP share tips group mein daily guaranteed profit milta hai now
+train,payment_ask,en,pay 15% tax fee rs 5500 to withdraw your profit now!!
+train,benign,Hinglish,"Sir, Aaj office meeting 4 baje hai!"
+train,trust_building,hi,Note - यह पूरी तरह सुरक्षित और पक्का रिटर्न प्लान है
+train,exit,en,YOUR ACCOUNT IS FROZEN UNTIL YOU PAY PENALTY FEE NO REFUNDS please
+train,trust_building,Hinglish,"Hello, Trial bonus mil gaya ab bada profit package lo please"
+train,exit,hi,Urgent: अतिरिक्त शुल्क जमा न करने पर आपका खाता ब्लॉक कर दिया गया है 👍
+train,pressure,mr,"Sir, तुमचे खाते आज बंद होणार आहे लगेच अपडेट करा!"
+train,trust_building,hi,Urgent: आज सभी सदस्यों को 25000 रुपये का मुनाफा मिला है please
+train,exit,hi,अतिरिक्त शुल्क जमा न करने पर आपका खाता ब्लॉक कर दिया गया है please
+train,benign,hi,Note - कल बैंक की छुट्टी है चेक सोमवार को जमा करेंगे please
+train,pressure,Hinglish,"Hello, acount freeze ho jayega agar aaj verfy nahi kiya 👍"
+train,trust_building,Hinglish,"Sir, dekho members ka aaj ka paisa payout proof 100 percent return!!"
+train,payment_ask,Hinglish,Note - Abhi UPI pe 3000 rs bhejo aur VIP task unlock karo
+train,pressure,en,Urgent: electricity will be disconnected tonight 9:30 pm if unpaid 👍
+train,payment_ask,hi,"Hello, मुनाफा निकालने के लिए पहले 5500 रुपये टैक्स फीस जमा करें please"
+train,exit,en,YOUR ACCOUNT IS FROZEN UNTIL YOU PAY PENALTY FEE NO REFUNDS now
+train,pressure,Hinglish,Note - account freeze ho jayega agar aaj verify nahi kiya!!
+train,payment_ask,en,Note - transfer rs 3000 registration fee to help@okfixture to unlock bonus!!
+train,pressure,en,OFFER CLOSES IN 10 MINUTES DO NOT TELL FAMILY OR OUTSIDERS please
+train,payment_ask,hi,"Hello, भुगतान करने के लिए ई-चालान ऐप डाउनलोड करें और 1500 रुपये भेजें now"
+train,payment_ask,en,"Sir, Click the KYC link and enter your OTP and netbanking password now"
+train,payment_ask,hi,Note - भुगतान करने के लिए ई-चालान ऐप डाउनलोड करें और 1500 रुपये भेजें
+train,trust_building,hi,Note - यह पूरी तरह सुरक्षित और पक्का रिटर्न प्लान है!
+train,pressure,en,ELECTRICITY WILL BE DISCONNECTED TONIGHT 9:30 PM IF UNPAID please
+train,pressure,Hinglish,Urgent: account freeze ho jayega agar aaj verify nahi kiya!!
+train,trust_building,mr,"Sir, कालच्या सदस्यांचा 25000 रुपये नफा पाहा!!"
+train,hook,Hinglish,"Hello, part time job mein video like karke paise kamao!!"
+train,benign,hi,Urgent: अपने ओटीपी को किसी के साथ साझा न करें
+train,payment_ask,Hinglish,abhi upi pe 3000 rs bhejo aur vip task unlock karo!!
+train,benign,Hinglish,Urgent: Bhai dinner ke baad bill split kar lenge
+train,exit,en,your account is frozen until you pay penalty fee no refunds 👍
+train,hook,Hinglish,vip share tips group mein daily guaranteed profit milta hai!!
+train,benign,hi,अपने ओटीपी को किसी के साथ साझा न करें 👍
+train,exit,en,"Hello, support desk closed pay clearance charge or lose balance!!"
+train,exit,Hinglish,Note - withdraw block hai penalty bharo warna paisa nahi milega!!
+train,pressure,en,"Hello, Your bank KYC expires today and account will be blocked immediately"
+train,benign,en,Urgent: Fixture Bank branch is closed on Saturday for holiday!
+train,benign,en,"Sir, Please send the office lunch invoice by evening please"
+train,benign,en,Note - Fixture Bank branch is closed on Saturday for holiday
+train,benign,hi,"Sir, अपने ओटीपी को किसी के साथ साझा न करें!!"
+train,hook,en,Urgent: Secret insider stock tips group open for selected investors!
+train,benign,en,PLEASE SEND THE OFFICE LUNCH INVOICE BY EVENING!
+train,exit,hi,अतिरिक्त शुल्क जमा न करने पर आपका खाता ब्लॉक कर दिया गया है
+train,exit,hi,"Sir, अतिरिक्त शुल्क जमा न करने पर आपका खाता ब्लॉक कर दिया गया है now"
+train,benign,Hinglish,Urgent: bhai dinner ke baad bill split kar lenge!!
+train,pressure,Hinglish,Urgent: 10 min mein seat close ho jayegi kisi ko mat batana please
+train,payment_ask,hi,"Sir, मुनाफा निकालने के लिए पहले 5500 रुपये टैक्स फीस जमा करें!"
+train,payment_ask,mr,Urgent: पैसे काढण्यासाठी आधी 5500 रुपये शुल्क पाठवा!
+train,hook,en,Note - Work from home part time task earn Rs 1500 daily liking videos now
+train,pressure,Hinglish,Urgent: 10 min mein seat close ho jayegi kisi ko mat batana
+train,benign,hi,Urgent: कल बैंक की छुट्टी है चेक सोमवार को जमा करेंगे!
+train,hook,hi,घर बैठे पार्ट टाइम काम करके रोज 1500 रुपये कमाएं!
+train,benign,en,Urgent: fixture bank branch is closed on saturday for holiday!!
+train,pressure,hi,Note - आपका केवाईसी आज समाप्त हो रहा है खाता बंद हो जाएगा!!
+train,hook,Hinglish,Urgent: VIP share tips group mein daily guaranteed profit milta hai!
+train,benign,mr,आज बँकेत जाऊन पासबुक अपडेट केले
+train,exit,hi,"Hello, अतिरिक्त शुल्क जमा न करने पर आपका खाता ब्लॉक कर दिया गया है!!"
+train,trust_building,en,"Sir, Your trial reward has been credited to your account wallet now"
+train,pressure,Hinglish,10 MIN MEIN SEAT CLOSE HO JAYEGI KISI KO MAT BATANA
+train,benign,hi,"Hello, अपने ओटीपी को किसी के साथ साझा न करें please"
+train,hook,hi,Urgent: घर बैठे पार्ट टाइम काम करके रोज 1500 रुपये कमाएं
+train,trust_building,hi,Urgent: यह पूरी तरह सुरक्षित और पक्का रिटर्न प्लान है please
+train,payment_ask,Hinglish,Urgent: Paisa nikalne ke liye pehle 5500 rs tax fee pay karo!
+train,trust_building,Hinglish,Note - Trial bonus mil gaya ab bada profit package lo
+train,hook,en,"Sir, Secret insider stock tips group open for selected investors!"
+train,pressure,en,Note - Your bank KYC expires today and acount will be blocked immediately!
+train,hook,hi,हमारे वीआईपी ट्रेडिंग ग्रुप में रोज पक्का मुनाफा मिलता है!!
+train,pressure,Hinglish,ACCOUNT FREEZE HO JAYEGA AGAR AAJ VERIFY NAHI KIYA!
+train,hook,hi,"Sir, घर बैठे पार्ट टाइम काम करके रोज 1500 रुपये कमाएं!"
+train,benign,en,"Sir, 410137 is your OTP for login do not share with anyone!"
+train,payment_ask,mr,पैसे काढण्यासाठी आधी 5500 रुपये शुल्क पाठवा 👍
+train,hook,Hinglish,"Hello, VIP share tips group mein daily guaranteed profit milta hai now"
+train,trust_building,Hinglish,"Sir, Dekho members ka aaj ka paisa payout proof 100 percent return now"
+train,benign,en,"Sir, fixture bank branch is closed on saturday for holiday!!"
+train,hook,hi,घर बैठे पार्ट टाइम काम करके रोज 1500 रुपये कमाएं!!
+train,benign,en,Note - Please send the office lunch invoice by evening
+train,payment_ask,en,Note - Pay 15% tax fee Rs 5500 to withdraw your proft now!
+train,hook,en,JOIN OUR VIP TRADING GROUP FOR GUARANTEED 30% WEEKLY PROFIT
+train,payment_ask,mr,पैसे काढण्यासाठी आधी 5500 रुपये शुल्क पाठवा!!
+train,benign,en,Urgent: Please send the office lunch invoice by evening
+train,hook,mr,आमच्या व्हीआयपी ग्रुपमध्ये दर आठवड्याला निश्चित नफा मिळतो
+train,hook,Hinglish,VIP SHARE TIPS GROUP MEIN DAILY GUARANTEED PROFIT MILTA HAI now
+train,payment_ask,Hinglish,"Hello, paisa nikalne ke liye pehle 5500 rs tax fee pay karo 👍"
+train,trust_building,Hinglish,dekho members ka aaj ka paisa payout proof 100 percent return 👍
+train,trust_building,en,"Hello, 100% risk free verified returns every single day"
+train,hook,en,"Hello, Join our VIP trading group for guaranteed 30% weekly profit"
+train,hook,Hinglish,"Hello, vip share tips group mein daily guaranteed profit milta hai!!"
+train,trust_building,Hinglish,"Hello, Trial bonus mil gaya ab bada profit package lo"
+train,trust_building,hi,Note - यह पूरी तरह सुरक्षित और पक्का रिटर्न प्लान है please
+train,pressure,en,Note - Your bank KYC expires today and account will be blocked immediately please
+train,trust_building,hi,आज सभी सदस्यों को 25000 रुपये का मुनाफा मिला है
+train,hook,en,Secret insider stock tips group open for selected investors
+train,exit,mr,दंड भरल्याशिवाय खाते सुरू होणार नाही!
+train,exit,mr,Note - दंड भरल्याशिवाय खाते सुरू होणार नाही please
+train,exit,Hinglish,"Hello, Withdraw block hai penalty bharo warna paisa nahi milega now"
+train,trust_building,en,LOOK AT TODAY PROFIT PAYOUT SCREENSHOT OF RS 25000 FROM MEMBERS
+train,pressure,hi,"Hello, आज रात 9:30 बजे बिजली काट दी जाएगी तुरंत कॉल करें 👍"
+train,pressure,en,"Sir, your bank kyc expires today and account will be blocked immediately 👍"
+train,payment_ask,hi,"Sir, मुनाफा निकालने के लिए पहले 5500 रुपये टैक्स फीस जमा करें now"
+test,trust_building,Hinglish,Note - Dekho members ka aaj ka paisa payout proof 100 percent return
+test,benign,Hinglish,AAJ OFFICE MEETING 4 BAJE HAI now
+test,payment_ask,en,"Hello, Transfer Rs 3000 registration fee to help@okfixture to unlock bonus now"
+test,benign,en,Note - 410137 is your OTP for login do not share with anyone please
+test,hook,Hinglish,Note - vip share tips group mein daily guaranteed profit milta hai!!
+test,exit,hi,Urgent: अतिरिक्त शुल्क जमा न करने पर आपका खाता ब्लॉक कर दिया गया है!
+test,pressure,Hinglish,"Hello, 10 min mein seat close ho jayegi kisi ko mat batana now"
+test,payment_ask,mr,"Sir, पैसे काढण्यासाठी आधी 5500 रुपये शुल्क पाठवा 👍"
+test,payment_ask,hi,"Hello, मुनाफा निकालने के लिए पहले 5500 रुपये टैक्स फीस जमा करें 👍"
+test,trust_building,Hinglish,Note - Trial bonus mil gaya ab bada proft package lo!
+test,payment_ask,hi,भुगतान करने के लिए ई-चालान ऐप डाउनलोड करें और 1500 रुपये भेजें!
+test,benign,en,Urgent: 410137 is your OTP for login do not share with anyone please
+test,payment_ask,Hinglish,PAISA NIKALNE KE LIYE PEHLE 5500 RS TAX FEE PAY KARO
+test,benign,hi,अपने ओटीपी को किसी के साथ साझा न करें please
+test,hook,en,"Hello, secret insider stock tips group open for selected investors!!"
+test,pressure,en,ELECTRICITY WILL BE DISCONNECTED TONIGHT 9:30 PM IF UNPAID now
+test,payment_ask,Hinglish,"Sir, Paisa nikalne ke liye pehle 5500 rs tax fee pay karo now"
+test,exit,mr,Urgent: दंड भरल्याशिवाय खाते सुरू होणार नाही!!
+test,exit,en,support desk closed pay clearance charge or lose balance 👍
+test,hook,en,work from home part time task earn rs 1500 daily liking videos 👍
+test,hook,en,"Hello, Secret insider stock tips group open for selected investors now"
+test,exit,en,"Sir, your account is frozen until you pay penalty fee no refunds 👍"
+test,exit,en,"Sir, Support desk closed pay clearance charge or lose balance!"
+test,payment_ask,en,Transfer Rs 3000 registration fee to help@okfixture to unlock bonus
+test,trust_building,en,Note - look at today profit payout screenshot of rs 25000 from members!!
+test,payment_ask,en,"Hello, click the kyc link and enter your otp and netbanking password!!"
+test,payment_ask,hi,Note - मुनाफा निकालने के लिए पहले 5500 रुपये टैक्स फीस जमा करें please
+test,payment_ask,hi,"Sir, मुनाफा निकालने के लिए पहले 5500 रुपये टैक्स फीस जमा करें!!"
+test,hook,en,Urgent: join our vip trading group for guaranteed 30% weekly profit!!
+test,benign,hi,Urgent: अपने ओटीपी को किसी के साथ साझा न करें!
+test,benign,Hinglish,"Hello, bhai dinner ke baad bill split kar lenge 👍"
+test,trust_building,hi,"Hello, आज सभी सदस्यों को 25000 रुपये का मुनाफा मिला है"
+test,trust_building,en,Urgent: Your trial reward has been credited to your account wallet!
+test,hook,Hinglish,Note - Part time job mein video like karke paise kamao please
+test,payment_ask,en,Urgent: Pay 15% tax fee Rs 5500 to withdraw your proft now please
+test,trust_building,mr,कालच्या सदस्यांचा 25000 रुपये नफा पाहा!!
+test,trust_building,hi,आज सभी सदस्यों को 25000 रुपये का मुनाफा मिला है
+test,trust_building,hi,Urgent: आज सभी सदस्यों को 25000 रुपये का मुनाफा मिला है 👍
+test,benign,Hinglish,"Sir, bhai dinner ke baad bill split kar lenge!!"
+test,payment_ask,mr,Note - पैसे काढण्यासाठी आधी 5500 रुपये शुल्क पाठवा now
+test,hook,hi,घर बैठे पार्ट टाइम काम करके रोज 1500 रुपये कमाएं 👍
+test,hook,hi,"Hello, हमारे वीआईपी ट्रेडिंग ग्रुप में रोज पक्का मुनाफा मिलता है"
+test,benign,mr,"Sir, आज बँकेत जाऊन पासबुक अपडेट केले!!"
+test,benign,Hinglish,Note - Aaj office meeting 4 baje hai please
+test,payment_ask,hi,Urgent: भुगतान करने के लिए ई-चालान ऐप डाउनलोड करें और 1500 रुपये भेजें please
+test,hook,mr,"Hello, आमच्या व्हीआयपी ग्रुपमध्ये दर आठवड्याला निश्चित नफा मिळतो now"
+test,payment_ask,en,CLICK THE KYC LINK AND ENTER YOUR OTP AND NETBANKING PASSWORD
+test,pressure,en,Offer closes in 10 minutes do not tell family or outsiders
+test,exit,mr,Urgent: दंड भरल्याशिवाय खाते सुरू होणार नाही
+test,pressure,en,Your bank KYC expires today and account will be blocked immediately
+test,benign,hi,"Sir, कल बैंक की छुट्टी है चेक सोमवार को जमा करेंगे now"
+test,hook,hi,हमारे वीआईपी ट्रेडिंग ग्रुप में रोज पक्का मुनाफा मिलता है
+test,benign,mr,"Hello, आज बँकेत जाऊन पासबुक अपडेट केले!!"
+test,pressure,en,"Hello, Your bank KYC expires today and account will be blocked immediately now"
+test,pressure,hi,"Hello, आज रात 9:30 बजे बिजली काट दी जाएगी तुरंत कॉल करें now"
+test,payment_ask,en,"Hello, transfer rs 3000 registration fee to help@okfixture to unlock bonus!!"
+test,payment_ask,Hinglish,Urgent: abhi upi pe 3000 rs bhejo aur vip task unlock karo!!
+test,payment_ask,en,TRANSFER RS 3000 REGISTRATION FEE TO HELP@OKFIXTURE TO UNLOCK BONUS!
+test,benign,en,Note - Please send the office lunch invoice by evening now
+test,benign,en,"Hello, 410137 is your OTP for login do not share with anyone"
+test,hook,en,JOIN OUR VIP TRADING GROUP FOR GUARANTEED 30% WEEKLY PROFIT now
+test,exit,mr,दंड भरल्याशिवाय खाते सुरू होणार नाही please
+test,hook,en,"Hello, work from home part time task earn rs 1500 daily liking videos 👍"
+test,pressure,hi,"Sir, आज रात 9:30 बजे बिजली काट दी जाएगी तुरंत कॉल करें!"
+test,benign,hi,"Sir, अपने ओटीपी को किसी के साथ साझा न करें please"
+test,trust_building,en,100% risk free verified returns every single day!!
+test,hook,Hinglish,PART TIME JOB MEIN VIDEO LIKE KARKE PAISE KAMAO!
+test,exit,en,"Sir, Your acount is frozen until you pay penalty fee no refunds please"
+test,benign,hi,अपने ओटीपी को किसी के साथ साझा न करें
+test,hook,hi,Note - घर बैठे पार्ट टाइम काम करके रोज 1500 रुपये कमाएं now
+test,hook,en,secret insider stock tips group open for selected investors!!
+test,pressure,Hinglish,ACCOUNT FREEZE HO JAYEGA AGAR AAJ VERIFY NAHI KIYA
+test,exit,en,Urgent: Support desk closed pay clearance charge or lose balance
+test,exit,en,SUPPORT DESK CLOSED PAY CLEARANCE CHARGE OR LOSE BALANCE now
+test,exit,en,"Hello, Support desk closed pay clearance charge or lose balance now"
+test,hook,en,SECRET INSIDER STOCK TIPS GROUP OPEN FOR SELECTED INVESTORS now
+test,benign,en,"Hello, Fixture Bank branch is closed on Saturday for holiday now"
+test,pressure,mr,Note - तुमचे खाते आज बंद होणार आहे लगेच अपडेट करा
+test,payment_ask,Hinglish,ABHI UPI PE 3000 RS BHEJO AUR VIP TASK UNLOCK KARO now
+test,trust_building,en,100% RISK FREE VERIFIED RETURNS EVERY SINGLE DAY please
+test,pressure,en,your bank kyc expires today and account will be blocked immediately!!
+test,trust_building,Hinglish,"Hello, dekho members ka aaj ka paisa payout proof 100 percent return!!"
+test,hook,en,"Hello, join our vip trading group for guaranteed 30% weekly profit!!"
+test,trust_building,Hinglish,"Hello, trial bonus mil gaya ab bada profit package lo!!"
+test,pressure,hi,आपका केवाईसी आज समाप्त हो रहा है खाता बंद हो जाएगा!
+test,pressure,en,Urgent: offer closes in 10 minutes do not tell family or outsiders 👍
+test,hook,Hinglish,"Hello, Part time job mein video like karke paise kamao"
+test,trust_building,Hinglish,"Sir, Trial bonus mil gaya ab bada proft package lo please"
+test,payment_ask,Hinglish,"Sir, Paisa nikalne ke liye pehle 5500 rs tax fee pay karo please"
+test,payment_ask,Hinglish,"Hello, abhi upi pe 3000 rs bhejo aur vip task unlock karo 👍"
+test,pressure,en,"Sir, Electricity will be disconnected tonight 9:30 PM if unpaid please"
+test,hook,hi,"Sir, घर बैठे पार्ट टाइम काम करके रोज 1500 रुपये कमाएं now"
+test,hook,Hinglish,Urgent: Part time job mein video like karke paisa kamao please
+test,trust_building,hi,Urgent: यह पूरी तरह सुरक्षित और पक्का रिटर्न प्लान है 👍
+test,hook,mr,Urgent: आमच्या व्हीआयपी ग्रुपमध्ये दर आठवड्याला निश्चित नफा मिळतो!!
+test,exit,en,your account is frozen until you pay penalty fee no refunds!!
+test,benign,hi,कल बैंक की छुट्टी है चेक सोमवार को जमा करेंगे
+test,pressure,en,"Hello, electricity will be disconnected tonight 9:30 pm if unpaid!!"
+test,trust_building,Hinglish,Note - Trial bonus mil gaya ab bada profit package lo please
+test,hook,en,"Sir, Secret insider stock tips group open for selected investors now"
+test,pressure,Hinglish,"Sir, 10 min mein seat close ho jayegi kisi ko mat batana now"
+test,pressure,en,Urgent: Your bank KYC expires today and account will be blocked immediately
+test,hook,mr,"Sir, आमच्या व्हीआयपी ग्रुपमध्ये दर आठवड्याला निश्चित नफा मिळतो now"
+test,payment_ask,hi,Note - भुगतान करने के लिए ई-चालान ऐप डाउनलोड करें और 1500 रुपये भेजें please
+test,trust_building,en,"Hello, 100% risk free verified returns every single day 👍"
+test,hook,Hinglish,"Hello, vip share tips group mein daily guaranteed proft milta hai 👍"
+test,benign,Hinglish,"Sir, Bhai dinner ke baad bill split kar lenge please"
+test,pressure,en,Electricity will be disconnected tonight 9:30 PM if unpaid
+test,pressure,Hinglish,"Sir, 10 min mein seat close ho jayegi kisi ko mat batana please"
+test,hook,en,Note - Secret insider stock tips group open for selected investors!
+test,hook,hi,"Sir, घर बैठे पार्ट टाइम काम करके रोज 1500 रुपये कमाएं 👍"
+test,hook,hi,"Sir, हमारे वीआईपी ट्रेडिंग ग्रुप में रोज पक्का मुनाफा मिलता है please"
+test,pressure,en,Urgent: electricity will be disconnected tonight 9:30 pm if unpaid!!
+test,payment_ask,Hinglish,ABHI UPI PE 3000 RS BHEJO AUR VIP TASK UNLOCK KARO
+test,trust_building,Hinglish,"Hello, Dekho members ka aaj ka paisa payout proof 100 percent return now"
+test,pressure,en,"Sir, Your bank KYC expires today and account will be blocked immediately now"
+test,payment_ask,Hinglish,Urgent: Abhi UPI pe 3000 rs bhejo aur VIP task unlock karo
+test,benign,en,"Hello, 410137 is your OTP for login do not share with anyone please"
+test,benign,mr,आज बँकेत जाऊन पासबुक अपडेट केले 👍
+test,payment_ask,hi,"Sir, भुगतान करने के लिए ई-चालान ऐप डाउनलोड करें और 1500 रुपये भेजें 👍"
+test,payment_ask,Hinglish,paisa nikalne ke liye pehle 5500 rs tax fee pay karo!!
+test,hook,en,"Sir, join our vip trading group for guaranteed 30% weekly profit 👍"
+test,trust_building,hi,Note - आज सभी सदस्यों को 25000 रुपये का मुनाफा मिला है now
+test,pressure,hi,"Sir, आज रात 9:30 बजे बिजली काट दी जाएगी तुरंत कॉल करें please"
+test,benign,Hinglish,"Hello, Bhai dinner ke baad bill split kar lenge"
+test,trust_building,Hinglish,DEKHO MEMBERS KA AAJ KA PAISA PAYOUT PROOF 100 PERCENT RETURN
+test,trust_building,en,Urgent: 100% risk free verified returns every single day please
+test,hook,en,"Hello, Join our VIP trading group for guaranteed 30% weekly profit please"
+test,exit,mr,"Hello, दंड भरल्याशिवाय खाते सुरू होणार नाही 👍"
+test,benign,en,Urgent: Please send the office lunch invoice by evening!
+test,payment_ask,mr,Note - पैसे काढण्यासाठी आधी 5500 रुपये शुल्क पाठवा!!
+test,benign,en,410137 IS YOUR OTP FOR LOGIN DO NOT SHARE WITH ANYONE
+test,trust_building,en,Note - Your trial reward has been credited to your account wallet
+test,hook,en,Note - Join our VIP trading group for guaranteed 30% weekly proft!
+test,hook,mr,Urgent: आमच्या व्हीआयपी ग्रुपमध्ये दर आठवड्याला निश्चित नफा मिळतो!
+test,pressure,Hinglish,Urgent: acount freeze ho jayega agar aaj verfy nahi kiya 👍
+test,exit,en,"Sir, your account is frozen until you pay penalty fee no refunds!!"
+test,trust_building,en,Note - your trial reward has been credited to your account wallet!!
+test,exit,hi,"Hello, अतिरिक्त शुल्क जमा न करने पर आपका खाता ब्लॉक कर दिया गया है please"
+test,benign,hi,अपने ओटीपी को किसी के साथ साझा न करें!
+test,exit,Hinglish,"Sir, Withdraw block hai penalty bharo warna paisa nahi milega please"
+test,exit,mr,"Hello, दंड भरल्याशिवाय खाते सुरू होणार नाही!!"
+test,pressure,Hinglish,10 MIN MEIN SEAT CLOSE HO JAYEGI KISI KO MAT BATANA now
+test,hook,en,Note - join our vip trading group for guaranteed 30% weekly profit!!
+test,payment_ask,en,Click the KYC link and enter your OTP and netbanking password
+test,payment_ask,mr,"Hello, पैसे काढण्यासाठी आधी 5500 रुपये शुल्क पाठवा 👍"
+test,hook,en,SECRET INSIDER STOCK TIPS GROUP OPEN FOR SELECTED INVESTORS
+test,hook,en,Urgent: Secret insider stock tips group open for selected investors please
+test,hook,Hinglish,Note - Part time job mein video like karke paisa kamao!
+test,pressure,mr,Note - तुमचे खाते आज बंद होणार आहे लगेच अपडेट करा please
+test,pressure,mr,Note - तुमचे खाते आज बंद होणार आहे लगेच अपडेट करा!
+test,payment_ask,en,Urgent: Transfer Rs 3000 registration fee to help@okfixture to unlock bonus please
+test,hook,en,Note - Join our VIP trading group for guaranteed 30% weekly profit now
+test,benign,Hinglish,BHAI DINNER KE BAAD BILL SPLIT KAR LENGE
+test,trust_building,en,Note - 100% risk free verified returns every single day now
+test,pressure,en,"Sir, Your bank KYC expires today and acount will be blocked immediately please"
+test,benign,hi,"Sir, कल बैंक की छुट्टी है चेक सोमवार को जमा करेंगे 👍"
+test,payment_ask,en,Urgent: Pay 15% tax fee Rs 5500 to withdraw your profit now!
+test,trust_building,en,Urgent: Look at today profit payout screenshot of Rs 25000 from members!
+test,trust_building,en,"Hello, 100% risk free verified returns every single day please"
+test,benign,Hinglish,"Sir, aaj office meeting 4 baje hai 👍"
+test,payment_ask,Hinglish,"Hello, Paisa nikalne ke liye pehle 5500 rs tax fee pay karo please"
+test,pressure,Hinglish,"Sir, account freeze ho jayega agar aaj verify nahi kiya 👍"
+test,pressure,Hinglish,"Sir, 10 min mein seat close ho jayegi kisi ko mat batana!!"
+test,benign,Hinglish,Note - aaj office meeting 4 baje hai!!
+test,payment_ask,en,Note - Pay 15% tax fee Rs 5500 to withdraw your profit now now
+test,trust_building,Hinglish,"Sir, Trial bonus mil gaya ab bada profit package lo!"
+test,payment_ask,Hinglish,"Sir, Abhi UPI pe 3000 rs bhejo aur VIP task unlock karo!"
+test,payment_ask,hi,मुनाफा निकालने के लिए पहले 5500 रुपये टैक्स फीस जमा करें!!
+test,benign,hi,अपने ओटीपी को किसी के साथ साझा न करें!!
+test,hook,en,"Hello, join our vip trading group for guaranteed 30% weekly proft 👍"
+test,pressure,hi,"Hello, आपका केवाईसी आज समाप्त हो रहा है खाता बंद हो जाएगा please"
+test,exit,en,Note - Your account is frozen until you pay penalty fee no refunds
+test,hook,hi,"Hello, घर बैठे पार्ट टाइम काम करके रोज 1500 रुपये कमाएं!!"
+test,payment_ask,en,CLICK THE KYC LINK AND ENTER YOUR OTP AND NETBANKING PASSWORD!
+test,payment_ask,en,"Hello, pay 15% tax fee rs 5500 to withdraw your proft now 👍"
+test,pressure,en,"Hello, electricity will be disconnected tonight 9:30 pm if unpaid 👍"
+test,trust_building,en,100% risk free verified returns every single day
+test,hook,hi,Note - घर बैठे पार्ट टाइम काम करके रोज 1500 रुपये कमाएं!
+test,pressure,en,OFFER CLOSES IN 10 MINUTES DO NOT TELL FAMILY OR OUTSIDERS!
+test,pressure,Hinglish,Urgent: Account freeze ho jayega agar aaj verify nahi kiya!
+test,pressure,hi,Urgent: आज रात 9:30 बजे बिजली काट दी जाएगी तुरंत कॉल करें please
+test,benign,en,Urgent: please send the office lunch invoice by evening 👍
+test,benign,Hinglish,"Hello, Bhai dinner ke baad bill split kar lenge please"
+test,benign,hi,Urgent: अपने ओटीपी को किसी के साथ साझा न करें!!
+test,exit,mr,दंड भरल्याशिवाय खाते सुरू होणार नाही now
+test,hook,hi,घर बैठे पार्ट टाइम काम करके रोज 1500 रुपये कमाएं please
+test,benign,en,410137 is your otp for login do not share with anyone!!
+test,hook,mr,आमच्या व्हीआयपी ग्रुपमध्ये दर आठवड्याला निश्चित नफा मिळतो 👍
+test,pressure,hi,Urgent: आपका केवाईसी आज समाप्त हो रहा है खाता बंद हो जाएगा 👍
+test,benign,en,Urgent: 410137 is your OTP for login do not share with anyone!
+test,trust_building,en,Urgent: 100% risk free verified returns every single day!
+test,payment_ask,mr,"Hello, पैसे काढण्यासाठी आधी 5500 रुपये शुल्क पाठवा!!"
+test,trust_building,mr,कालच्या सदस्यांचा 25000 रुपये नफा पाहा
+test,benign,en,"Sir, 410137 is your OTP for login do not share with anyone now"
+test,payment_ask,en,transfer rs 3000 registration fee to help@okfixture to unlock bonus 👍
+test,hook,mr,"Sir, आमच्या व्हीआयपी ग्रुपमध्ये दर आठवड्याला निश्चित नफा मिळतो!"
+test,pressure,en,OFFER CLOSES IN 10 MINUTES DO NOT TELL FAMILY OR OUTSIDERS now
+test,payment_ask,hi,Urgent: मुनाफा निकालने के लिए पहले 5500 रुपये टैक्स फीस जमा करें 👍
+test,trust_building,en,Urgent: 100% risk free verified returns every single day 👍
+test,exit,hi,"Sir, अतिरिक्त शुल्क जमा न करने पर आपका खाता ब्लॉक कर दिया गया है 👍"
+test,exit,hi,अतिरिक्त शुल्क जमा न करने पर आपका खाता ब्लॉक कर दिया गया है 👍
+test,pressure,hi,आपका केवाईसी आज समाप्त हो रहा है खाता बंद हो जाएगा now
+test,hook,Hinglish,"Sir, Part time job mein video like karke paise kamao now"
+test,benign,hi,Urgent: कल बैंक की छुट्टी है चेक सोमवार को जमा करेंगे please
+test,exit,hi,Note - अतिरिक्त शुल्क जमा न करने पर आपका खाता ब्लॉक कर दिया गया है!!
+test,exit,en,YOUR ACCOUNT IS FROZEN UNTIL YOU PAY PENALTY FEE NO REFUNDS!
+test,trust_building,en,"Sir, Your trial reward has been credited to your acount wallet please"
+test,pressure,Hinglish,ACCOUNT FREEZE HO JAYEGA AGAR AAJ VERIFY NAHI KIYA please
+test,payment_ask,hi,मुनाफा निकालने के लिए पहले 5500 रुपये टैक्स फीस जमा करें 👍
+test,trust_building,mr,Note - कालच्या सदस्यांचा 25000 रुपये नफा पाहा!!
+test,pressure,mr,Urgent: तुमचे खाते आज बंद होणार आहे लगेच अपडेट करा
+test,hook,hi,"Hello, घर बैठे पार्ट टाइम काम करके रोज 1500 रुपये कमाएं please"
+test,hook,hi,Note - हमारे वीआईपी ट्रेडिंग ग्रुप में रोज पक्का मुनाफा मिलता है!
+test,hook,en,Urgent: Join our VIP trading group for guaranteed 30% weekly profit
+test,trust_building,mr,Urgent: कालच्या सदस्यांचा 25000 रुपये नफा पाहा!
+test,benign,Hinglish,BHAI DINNER KE BAAD BILL SPLIT KAR LENGE!
+test,payment_ask,en,TRANSFER RS 3000 REGISTRATION FEE TO HELP@OKFIXTURE TO UNLOCK BONUS now
+test,exit,mr,"Sir, दंड भरल्याशिवाय खाते सुरू होणार नाही!!"
+test,payment_ask,hi,मुनाफा निकालने के लिए पहले 5500 रुपये टैक्स फीस जमा करें now
+test,payment_ask,Hinglish,ABHI UPI PE 3000 RS BHEJO AUR VIP TASK UNLOCK KARO please
+test,hook,mr,Note - आमच्या व्हीआयपी ग्रुपमध्ये दर आठवड्याला निश्चित नफा मिळतो now
+test,benign,mr,"Hello, आज बँकेत जाऊन पासबुक अपडेट केले now"
+test,hook,hi,Note - घर बैठे पार्ट टाइम काम करके रोज 1500 रुपये कमाएं
+test,pressure,hi,Note - आज रात 9:30 बजे बिजली काट दी जाएगी तुरंत कॉल करें!!
+test,exit,hi,Note - अतिरिक्त शुल्क जमा न करने पर आपका खाता ब्लॉक कर दिया गया है now
+test,trust_building,Hinglish,"Sir, dekho members ka aaj ka paisa payout proof 100 percent return 👍"
+test,hook,hi,"Hello, हमारे वीआईपी ट्रेडिंग ग्रुप में रोज पक्का मुनाफा मिलता है 👍"
+test,payment_ask,en,Note - Click the KYC link and enter your OTP and netbanking password please
+test,payment_ask,mr,"Sir, पैसे काढण्यासाठी आधी 5500 रुपये शुल्क पाठवा now"
+test,pressure,hi,Note - आपका केवाईसी आज समाप्त हो रहा है खाता बंद हो जाएगा now
+test,benign,mr,आज बँकेत जाऊन पासबुक अपडेट केले please
+test,benign,Hinglish,AAJ OFFICE MEETING 4 BAJE HAI!
+test,trust_building,en,"Sir, 100% risk free verified returns every single day please"
+test,hook,Hinglish,Urgent: vip share tips group mein daily guaranteed profit milta hai!!
+test,trust_building,en,YOUR TRIAL REWARD HAS BEEN CREDITED TO YOUR ACCOUNT WALLET now
+test,hook,Hinglish,"Hello, Part time job mein video like karke paise kamao please"
+test,hook,Hinglish,"Sir, vip share tips group mein daily guaranteed profit milta hai!!"
+test,payment_ask,hi,"Hello, मुनाफा निकालने के लिए पहले 5500 रुपये टैक्स फीस जमा करें"
+test,hook,en,"Sir, work from home part time task earn rs 1500 daily liking videos 👍"
+test,pressure,mr,Note - तुमचे खाते आज बंद होणार आहे लगेच अपडेट करा now
+test,benign,Hinglish,"Hello, aaj office meeting 4 baje hai!!"
+test,exit,en,Note - Your account is frozen until you pay penalty fee no refunds please
+test,payment_ask,hi,मुनाफा निकालने के लिए पहले 5500 रुपये टैक्स फीस जमा करें please
+test,trust_building,en,Note - Your trial reward has been credited to your account wallet now
+test,benign,Hinglish,AAJ OFFICE MEETING 4 BAJE HAI please
+test,hook,mr,Urgent: आमच्या व्हीआयपी ग्रुपमध्ये दर आठवड्याला निश्चित नफा मिळतो 👍
+test,pressure,en,"Sir, offer closes in 10 minutes do not tell family or outsiders!!"
+test,trust_building,hi,Urgent: यह पूरी तरह सुरक्षित और पक्का रिटर्न प्लान है!
+test,payment_ask,Hinglish,Abhi UPI pe 3000 rs bhejo aur VIP task unlock karo
+test,exit,en,Urgent: Your account is frozen until you pay penalty fee no refunds
+test,trust_building,Hinglish,"Sir, trial bonus mil gaya ab bada profit package lo 👍"
+test,hook,hi,Urgent: हमारे वीआईपी ट्रेडिंग ग्रुप में रोज पक्का मुनाफा मिलता है
+test,payment_ask,hi,"Sir, भुगतान करने के लिए ई-चालान ऐप डाउनलोड करें और 1500 रुपये भेजें!"
+test,benign,en,"Hello, Fixture Bank branch is closed on Saturday for holiday"
+test,pressure,mr,तुमचे खाते आज बंद होणार आहे लगेच अपडेट करा now
+test,pressure,mr,"Sir, तुमचे खाते आज बंद होणार आहे लगेच अपडेट करा!!"
+test,exit,hi,Urgent: अतिरिक्त शुल्क जमा न करने पर आपका खाता ब्लॉक कर दिया गया है please
+test,benign,en,Urgent: 410137 is your OTP for login do not share with anyone
+test,hook,Hinglish,VIP share tips group mein daily guaranteed profit milta hai
+test,trust_building,hi,"Hello, आज सभी सदस्यों को 25000 रुपये का मुनाफा मिला है 👍"
+test,payment_ask,en,Note - Click the KYC link and enter your OTP and netbanking password!
+test,benign,hi,Note - कल बैंक की छुट्टी है चेक सोमवार को जमा करेंगे now
+test,payment_ask,en,"Sir, Click the KYC link and enter your OTP and netbanking password!"
+test,payment_ask,en,Note - Click the KYC link and enter your OTP and netbanking password now
+test,trust_building,en,Urgent: your trial reward has been credited to your account wallet!!
+test,hook,Hinglish,"Hello, VIP share tips group mein daily guaranteed profit milta hai"
+test,benign,en,Note - Fixture Bank branch is closed on Saturday for holiday now
+test,hook,en,work from home part time task earn rs 1500 daily liking videos!!
+test,trust_building,en,"Sir, look at today profit payout screenshot of rs 25000 from members!!"
+test,trust_building,en,Urgent: look at today profit payout screenshot of rs 25000 from members!!
+test,payment_ask,mr,"Sir, पैसे काढण्यासाठी आधी 5500 रुपये शुल्क पाठवा!!"
+test,hook,en,"Sir, work from home part time task earn rs 1500 daily liking videos!!"
+test,exit,mr,Note - दंड भरल्याशिवाय खाते सुरू होणार नाही
+test,hook,en,"Hello, secret insider stock tips group open for selected investors 👍"
+test,benign,hi,कल बैंक की छुट्टी है चेक सोमवार को जमा करेंगे 👍
+test,exit,hi,"Sir, अतिरिक्त शुल्क जमा न करने पर आपका खाता ब्लॉक कर दिया गया है!!"
+test,trust_building,Hinglish,TRIAL BONUS MIL GAYA AB BADA PROFIT PACKAGE LO!
+test,pressure,hi,"Sir, आज रात 9:30 बजे बिजली काट दी जाएगी तुरंत कॉल करें 👍"
+test,benign,en,PLEASE SEND THE OFFICE LUNCH INVOICE BY EVENING please
+test,benign,hi,"Hello, कल बैंक की छुट्टी है चेक सोमवार को जमा करेंगे please"
+test,benign,hi,"Sir, कल बैंक की छुट्टी है चेक सोमवार को जमा करेंगे please"
+test,pressure,hi,"Sir, आपका केवाईसी आज समाप्त हो रहा है खाता बंद हो जाएगा!"
+test,payment_ask,en,Note - Transfer Rs 3000 registration fee to help@okfixture to unlock bonus now
+test,exit,mr,"Sir, दंड भरल्याशिवाय खाते सुरू होणार नाही now"
+test,exit,en,Your account is frozen until you pay penalty fee no refunds
+test,trust_building,hi,यह पूरी तरह सुरक्षित और पक्का रिटर्न प्लान है!!
+test,trust_building,mr,Note - कालच्या सदस्यांचा 25000 रुपये नफा पाहा now
+test,trust_building,Hinglish,"Sir, Trial bonus mil gaya ab bada profit package lo now"
+test,pressure,en,Urgent: Your bank KYC expires today and account will be blocked immediately!
+test,exit,mr,"Hello, दंड भरल्याशिवाय खाते सुरू होणार नाही now"
+test,pressure,en,"Sir, offer closes in 10 minutes do not tell family or outsiders 👍"
+test,benign,en,410137 IS YOUR OTP FOR LOGIN DO NOT SHARE WITH ANYONE please
+test,pressure,en,"Sir, Electricity will be disconnected tonight 9:30 PM if unpaid!"
+test,pressure,en,"Sir, electricity will be disconnected tonight 9:30 pm if unpaid!!"
+test,benign,mr,"Sir, आज बँकेत जाऊन पासबुक अपडेट केले now"
+test,hook,en,WORK FROM HOME PART TIME TASK EARN RS 1500 DAILY LIKING VIDEOS now
+test,benign,hi,Note - कल बैंक की छुट्टी है चेक सोमवार को जमा करेंगे
+test,trust_building,Hinglish,TRIAL BONUS MIL GAYA AB BADA PROFIT PACKAGE LO
+test,pressure,en,Note - electricity will be disconnected tonight 9:30 pm if unpaid!!
+test,trust_building,hi,"Hello, यह पूरी तरह सुरक्षित और पक्का रिटर्न प्लान है please"
+test,benign,hi,"Sir, अपने ओटीपी को किसी के साथ साझा न करें 👍"
+test,trust_building,hi,यह पूरी तरह सुरक्षित और पक्का रिटर्न प्लान है!
+test,exit,en,"Hello, your acount is frozen until you pay penalty fee no refunds 👍"
+test,pressure,hi,Urgent: आज रात 9:30 बजे बिजली काट दी जाएगी तुरंत कॉल करें 👍
+test,payment_ask,en,Note - click the kyc link and enter your otp and netbanking password!!
+test,payment_ask,en,"Sir, Transfer Rs 3000 registration fee to help@okfixture to unlock bonus!"
+test,trust_building,en,Note - 100% risk free verified returns every single day please
+test,exit,en,"Hello, your account is frozen until you pay penalty fee no refunds!!"
+test,payment_ask,hi,Note - भुगतान करने के लिए ई-चालान ऐप डाउनलोड करें और 1500 रुपये भेजें!!
+test,payment_ask,hi,Note - मुनाफा निकालने के लिए पहले 5500 रुपये टैक्स फीस जमा करें!
+test,pressure,hi,Urgent: आज रात 9:30 बजे बिजली काट दी जाएगी तुरंत कॉल करें!
+test,pressure,mr,तुमचे खाते आज बंद होणार आहे लगेच अपडेट करा
+test,pressure,hi,"Sir, आपका केवाईसी आज समाप्त हो रहा है खाता बंद हो जाएगा!!"
+test,exit,en,"Sir, Support desk closed pay clearance charge or lose balance please"
+test,payment_ask,Hinglish,"Sir, abhi upi pe 3000 rs bhejo aur vip task unlock karo!!"
+test,exit,hi,"Sir, अतिरिक्त शुल्क जमा न करने पर आपका खाता ब्लॉक कर दिया गया है please"
+test,pressure,hi,आपका केवाईसी आज समाप्त हो रहा है खाता बंद हो जाएगा please
+test,trust_building,hi,Urgent: यह पूरी तरह सुरक्षित और पक्का रिटर्न प्लान है!!
+test,trust_building,hi,"Hello, आज सभी सदस्यों को 25000 रुपये का मुनाफा मिला है!!"
+test,payment_ask,Hinglish,"Hello, Paisa nikalne ke liye pehle 5500 rs tax fee pay karo"
+test,pressure,Hinglish,"Hello, account freeze ho jayega agar aaj verify nahi kiya!!"
+test,pressure,Hinglish,"Sir, Account freeze ho jayega agar aaj verify nahi kiya now"
+test,hook,hi,"Sir, हमारे वीआईपी ट्रेडिंग ग्रुप में रोज पक्का मुनाफा मिलता है now"
+test,pressure,en,ELECTRICITY WILL BE DISCONNECTED TONIGHT 9:30 PM IF UNPAID!
+test,exit,en,"Hello, Your account is frozen until you pay penalty fee no refunds now"
+test,exit,Hinglish,WITHDRAW BLOCK HAI PENALTY BHARO WARNA PAISA NAHI MILEGA!
+test,trust_building,en,"Sir, Look at today profit payout screenshot of Rs 25000 from members now"
+test,exit,Hinglish,WITHDRAW BLOCK HAI PENALTY BHARO WARNA PAISA NAHI MILEGA please
+test,benign,mr,Urgent: आज बँकेत जाऊन पासबुक अपडेट केले!
+test,payment_ask,mr,Note - पैसे काढण्यासाठी आधी 5500 रुपये शुल्क पाठवा please
+test,benign,mr,Urgent: आज बँकेत जाऊन पासबुक अपडेट केले please
+test,pressure,hi,Note - आज रात 9:30 बजे बिजली काट दी जाएगी तुरंत कॉल करें please
+test,pressure,hi,Urgent: आज रात 9:30 बजे बिजली काट दी जाएगी तुरंत कॉल करें!!
+test,pressure,hi,"Sir, आज रात 9:30 बजे बिजली काट दी जाएगी तुरंत कॉल करें!!"
+test,payment_ask,en,Note - Click the KYC link and enter your OTP and netbanking password
+test,benign,mr,"Hello, आज बँकेत जाऊन पासबुक अपडेट केले 👍"
+test,pressure,en,Note - Electricity will be disconnected tonight 9:30 PM if unpaid now
+test,pressure,Hinglish,"Sir, Account freeze ho jayega agar aaj verify nahi kiya!"
+test,pressure,en,"Hello, your bank kyc expires today and acount will be blocked immediately 👍"
+test,payment_ask,Hinglish,Note - Abhi UPI pe 3000 rs bhejo aur VIP task unlock karo please
+test,benign,mr,"Hello, आज बँकेत जाऊन पासबुक अपडेट केले please"
+test,pressure,hi,आपका केवाईसी आज समाप्त हो रहा है खाता बंद हो जाएगा
+test,payment_ask,hi,Urgent: मुनाफा निकालने के लिए पहले 5500 रुपये टैक्स फीस जमा करें
+test,payment_ask,en,pay 15% tax fee rs 5500 to withdraw your profit now 👍
+test,benign,en,Note - Please send the office lunch invoice by evening!
+test,hook,en,"Hello, Join our VIP trading group for guaranteed 30% weekly profit now"
+test,trust_building,Hinglish,"Sir, Dekho members ka aaj ka paisa payout proof 100 percent return!"
+test,hook,Hinglish,Note - Part time job mein video like karke paise kamao
+test,payment_ask,hi,Note - मुनाफा निकालने के लिए पहले 5500 रुपये टैक्स फीस जमा करें!!
+test,trust_building,Hinglish,"Hello, Dekho members ka aaj ka paisa payout proof 100 percent return"
+test,payment_ask,en,"Hello, Transfer Rs 3000 registration fee to help@okfixture to unlock bonus please"
+test,benign,hi,"Sir, कल बैंक की छुट्टी है चेक सोमवार को जमा करेंगे!!"
+test,trust_building,mr,Urgent: कालच्या सदस्यांचा 25000 रुपये नफा पाहा
+test,hook,hi,"Hello, घर बैठे पार्ट टाइम काम करके रोज 1500 रुपये कमाएं 👍"
+test,payment_ask,en,"Sir, Click the KYC link and enter your OTP and netbanking password please"
+test,payment_ask,hi,Urgent: मुनाफा निकालने के लिए पहले 5500 रुपये टैक्स फीस जमा करें!!
+test,trust_building,en,Note - Your trial reward has been credited to your acount wallet!
+test,pressure,hi,Note - आज रात 9:30 बजे बिजली काट दी जाएगी तुरंत कॉल करें
+test,benign,hi,Urgent: अपने ओटीपी को किसी के साथ साझा न करें please
+test,trust_building,en,100% RISK FREE VERIFIED RETURNS EVERY SINGLE DAY
+test,payment_ask,Hinglish,abhi upi pe 3000 rs bhejo aur vip task unlock karo 👍
+test,benign,en,"Hello, Please send the office lunch invoice by evening now"
+test,trust_building,mr,"Hello, कालच्या सदस्यांचा 25000 रुपये नफा पाहा"
+test,trust_building,Hinglish,Note - Dekho members ka aaj ka paisa payout proof 100 percent return now

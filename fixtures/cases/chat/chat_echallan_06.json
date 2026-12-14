@@ -1,0 +1,16 @@
+{
+  "id": "chat_echallan_06",
+  "lang": "mr",
+  "label": "scam",
+  "stages": [
+    "pressure",
+    "payment_ask"
+  ],
+  "messages": [
+    {
+      "from": "JD-FXRTO-S",
+      "text": "JD-FXRTO-S: तुमचे आरटीओ ई-चालान प्रलंबित आहे. पावती पाहण्यासाठी https://fixturebank-kyc.example/echallan.apk डाउनलोड करा.",
+      "time": "12:04"
+    }
+  ]
+}

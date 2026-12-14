@@ -1,0 +1,8 @@
+{
+  "case_id": "chat_benign_chat_19",
+  "category": "chat",
+  "case_file": "fixtures/cases/chat/chat_benign_chat_19.json",
+  "expected_verdict": "NO_STRONG_EVIDENCE",
+  "must_fire": [],
+  "must_not_fire": []
+}

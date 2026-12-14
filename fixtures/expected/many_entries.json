@@ -1,0 +1,8 @@
+{
+  "case_id": "many_entries",
+  "category": "apk",
+  "case_file": "fixtures/cases/apk/many_entries.apk",
+  "expected_verdict": "INCONCLUSIVE",
+  "must_fire": [],
+  "must_not_fire": []
+}

@@ -1,0 +1,4 @@
+Agent: Hello Vikram, this is a courtesy confirmation call from Fixture Bank.
+Agent: Did you apply for a replacement cheque book at our local branch today?
+Citizen: Yes, I submitted the paper form this morning.
+Agent: Thank you, no action or OTP is needed from your side. Goodbye.
