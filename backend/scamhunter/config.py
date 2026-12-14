@@ -16,7 +16,7 @@ class Settings(BaseSettings):
     )
 
     app_env: str = "development"
-    app_version: str = "0.1.0"
+    app_version: str = "0.2.0"
     test_mode: bool = False
     demo_mode: bool = False
     offline_mode: bool = False

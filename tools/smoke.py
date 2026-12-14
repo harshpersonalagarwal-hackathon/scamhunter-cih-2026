@@ -119,8 +119,11 @@ def run_smoke_checks(
         results.append(
             (
                 "DEP-02 health & version",
-                ver_ok and health.get("db") == "ok",
-                f"status={health.get('status')} version={health.get('version')}",
+                ver_ok and health.get("db") == "ok" and health.get("ocr") == "ok",
+                (
+                    f"status={health.get('status')} "
+                    f"version={health.get('version')} ocr={health.get('ocr')}"
+                ),
             )
         )
 
@@ -142,10 +145,16 @@ def run_smoke_checks(
         except httpx.HTTPError as exc:
             results.append(("DEP-07 CORS enforcement", False, str(exc)))
 
-        # DEP-03: Run the 3 text demo scenarios on the live API.
+        # DEP-03: Run all Release 1 and Release 2 demo scenarios on the live API.
         demo_passed = True
         demo_details: list[str] = []
-        for name in ("digital_arrest", "fake_kyc_link", "echallan_apk"):
+        for name in (
+            "digital_arrest",
+            "fake_kyc_link",
+            "echallan_apk",
+            "investment_chat",
+            "refund_upi_qr",
+        ):
             try:
                 post = client.post(f"{api}/api/demo/scenarios/{name}")
                 if post.status_code != 202:

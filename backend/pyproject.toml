@@ -1,6 +1,6 @@
 [project]
 name = "scamhunter"
-version = "0.1.0"
+version = "0.2.0"
 description = "ScamHunter golden-hour scam investigator backend"
 requires-python = ">=3.12"
 dependencies = [
