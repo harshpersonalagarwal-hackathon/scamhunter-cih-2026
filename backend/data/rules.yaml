@@ -157,49 +157,55 @@ rules:
 
   - id: "phrase.apk_lure"
     when: "'phrase.apk_lure' in evidence_hints"
-    weight: 45
+    weight: 55
     hard: false
     reason_key: "phrase_apk_lure"
 
   - id: "phrase.electricity_threat"
     when: "'phrase.electricity_threat' in evidence_hints"
-    weight: 45
+    weight: 60
     hard: false
     reason_key: "phrase_electricity_threat"
 
   - id: "phrase.customs_parcel"
     when: "'phrase.customs_parcel' in evidence_hints"
-    weight: 45
+    weight: 60
     hard: false
     reason_key: "phrase_customs_parcel"
 
   - id: "phrase.investment_group"
     when: "'phrase.investment_group' in evidence_hints"
-    weight: 50
+    weight: 60
     hard: false
     reason_key: "phrase_investment_group"
 
   - id: "phrase.task_scam"
     when: "'phrase.task_scam' in evidence_hints"
-    weight: 50
+    weight: 60
     hard: false
     reason_key: "phrase_task_scam"
 
+  - id: "phrase.prize_lottery"
+    when: "'phrase.prize_lottery' in evidence_hints"
+    weight: 60
+    hard: false
+    reason_key: "phrase_prize_lottery"
+
   - id: "phrase.kyc_expiry"
     when: "'phrase.kyc_expiry' in evidence_hints"
-    weight: 35
+    weight: 50
     hard: false
     reason_key: "phrase_kyc_expiry"
 
   - id: "phrase.urgency_secrecy"
     when: "'phrase.urgency_secrecy' in evidence_hints"
-    weight: 20
+    weight: 25
     hard: false
     reason_key: "phrase_urgency_secrecy"
 
   - id: "phrase.payment_ask"
     when: "'phrase.payment_ask' in evidence_hints"
-    weight: 25
+    weight: 30
     hard: false
     reason_key: "phrase_payment_ask"
 

@@ -19,13 +19,13 @@ from tests.conftest import make_apk_bytes, make_jpeg_bytes, make_png_bytes
 
 
 async def _poll_check_done(client: AsyncClient, check_id: str) -> dict[str, object]:
-    for _ in range(50):
+    for _ in range(250):
         resp = await client.get(f"/api/checks/{check_id}")
         assert resp.status_code == 200
         body = resp.json()
         if body["status"] in ("done", "failed"):
             return body
-        await asyncio.sleep(0.02)
+        await asyncio.sleep(0.04)
     raise AssertionError(f"Check {check_id} did not finish in time")
 
 

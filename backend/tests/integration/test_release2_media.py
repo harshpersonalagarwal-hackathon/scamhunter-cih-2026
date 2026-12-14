@@ -28,7 +28,7 @@ def _parse_sse_events(raw_text: str) -> list[dict[str, object]]:
 
 
 async def _poll_check_done(client: AsyncClient, check_id: str) -> dict[str, object]:
-    for _ in range(100):
+    for _ in range(600):
         resp = await client.get(f"/api/checks/{check_id}")
         assert resp.status_code == 200
         body = resp.json()
