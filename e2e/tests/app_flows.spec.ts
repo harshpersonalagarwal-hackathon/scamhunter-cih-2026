@@ -184,12 +184,18 @@ test.describe("ScamHunter End-to-End Flows & Accessibility", () => {
     for (const vp of viewports) {
       await page.setViewportSize({ width: vp.width, height: vp.height });
       for (const theme of ["light", "dark"] as const) {
+        await page.evaluate((t) => {
+          window.localStorage.setItem("scamhunter_theme", t);
+          document.documentElement.classList.toggle("dark", t === "dark");
+        }, theme);
+        await page.waitForTimeout(200);
         for (const route of routes) {
           await page.goto(route);
           await page.evaluate((t) => {
             window.localStorage.setItem("scamhunter_theme", t);
             document.documentElement.classList.toggle("dark", t === "dark");
           }, theme);
+          await page.waitForTimeout(200);
           if (route.startsWith("/check/")) {
             await wait_for_verdict(page);
           }

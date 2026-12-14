@@ -55,7 +55,7 @@ export default defineConfig({
   webServer: [
     {
       command:
-        "cd ../backend && DATABASE_URL=sqlite+aiosqlite:///./var/e2e.db QUEUE=inline DEMO_MODE=1 TEST_MODE=1 OFFLINE_MODE=1 FRONTEND_ORIGIN=http://127.0.0.1:5174 uv run --no-sync uvicorn scamhunter.main:app --host 127.0.0.1 --port 8100",
+        "cd ../backend && mkdir -p var/uploads var/packs && DATABASE_URL=sqlite+aiosqlite:///./var/e2e.db QUEUE=inline DEMO_MODE=1 TEST_MODE=1 OFFLINE_MODE=1 FRONTEND_ORIGIN=http://127.0.0.1:5174 uv run --no-sync uvicorn scamhunter.main:app --host 127.0.0.1 --port 8100",
       url: "http://127.0.0.1:8100/api/health",
       env: LOOPBACK_ENV,
       reuseExistingServer: false,
