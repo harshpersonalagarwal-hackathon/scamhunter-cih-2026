@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Fixture Bank KYC Update</title>
+    <style>
+      body { font-family: sans-serif; margin: 0; background: #f8fafc; color: #0f172a; }
+      .banner { background: #b91c1c; color: #fff; padding: 8px 16px; font-weight: 700; text-align: center; }
+      main { max-width: 480px; margin: 32px auto; background: #fff; padding: 24px; border: 1px solid #e2e8f0; border-radius: 8px; }
+      label { display: block; margin-top: 12px; font-weight: 600; }
+      input { width: 100%; padding: 8px; margin-top: 4px; box-sizing: border-box; }
+      button { margin-top: 16px; padding: 10px 16px; background: #14532d; color: #fff; border: 0; border-radius: 6px; }
+    </style>
+  </head>
+  <body>
+    <div class="banner">TEST FIXTURE - SYNTHETIC PHISHING TRAINING PAGE</div>
+    <main>
+      <h1>Fixture Bank KYC Verification</h1>
+      <p>Update your Fixture Bank KYC immediately to prevent account suspension.</p>
+      <form method="post" action="/kyc-update">
+        <label for="account">Customer ID</label>
+        <input id="account" name="account" type="text" />
+        <label for="password">NetBanking Password</label>
+        <input id="password" name="password" type="password" />
+        <label for="otp">One-Time Password (OTP)</label>
+        <input id="otp" name="otp" type="text" inputmode="numeric" />
+        <button type="submit">Verify KYC</button>
+      </form>
+    </main>
+  </body>
+</html>
