@@ -1,6 +1,9 @@
 import re
 import unicodedata
 from dataclasses import dataclass
+from pathlib import Path
+
+import yaml
 
 ZERO_WIDTH_CHARS = ("\u200b", "\u200c", "\u200d", "\ufeff", "\u2060", "\u00ad")
 _ZERO_WIDTH_TRANS = str.maketrans("", "", "".join(ZERO_WIDTH_CHARS))
@@ -157,3 +160,236 @@ def extract_urls(text: str) -> ExtractedUrls:
         spaced_count=spaced_count,
         split_count=split_count,
     )
+
+
+_DEFAULT_SIGNALS_PATH = Path(__file__).resolve().parents[2] / "data" / "signals.yaml"
+
+_TEXT_CONFUSABLE_MAP: dict[str, str] = {
+    "а": "a",
+    "А": "A",
+    "е": "e",
+    "Е": "E",
+    "ё": "e",
+    "Ё": "E",
+    "о": "o",
+    "О": "O",
+    "р": "p",
+    "Р": "P",
+    "с": "c",
+    "С": "C",
+    "у": "y",
+    "У": "Y",
+    "х": "x",
+    "Х": "X",
+    "і": "i",
+    "І": "I",
+    "ї": "i",
+    "Ї": "I",
+    "ј": "j",
+    "Ј": "J",
+    "ѕ": "s",
+    "Ѕ": "S",
+    "к": "k",
+    "К": "K",
+    "м": "m",
+    "М": "M",
+    "н": "h",
+    "Н": "H",
+    "т": "t",
+    "Т": "T",
+    "в": "b",
+    "В": "B",
+    "α": "a",
+    "ε": "e",
+    "ι": "i",
+    "ο": "o",
+    "ρ": "p",
+    "τ": "t",
+    "υ": "u",
+    "χ": "x",
+    "ν": "v",
+    "κ": "k",
+    "\u00a0": " ",
+}
+
+_DOTTED_OBFUSCATION_RE = re.compile(r"(?<![a-z0-9])[a-z0@](?:\s*[.\-_]\s*[a-z01@]){2,}(?![a-z0-9])")
+_SPACED_OBFUSCATION_RE = re.compile(r"(?<![a-z0-9])(?:[a-z0@]\s+){2,}[a-z01@](?![a-z0-9])")
+_LEET_AT_TOKEN_RE = re.compile(r"(?<![a-z0-9.])([a-z]{1,3}@[a-z0-9@]*)(?![a-z0-9@]*\.[a-z]{2,})")
+_KNOWN_UPI_DOMAINS = frozenset(
+    {
+        "okaxis",
+        "okicici",
+        "oksbi",
+        "okhdfcbank",
+        "paytm",
+        "ybl",
+        "ibl",
+        "axl",
+        "upi",
+        "icici",
+        "sbi",
+        "hdfcbank",
+        "axisbank",
+        "barodampay",
+        "fbl",
+        "apl",
+        "rapl",
+        "pingpay",
+        "idfcbank",
+    }
+)
+_LEET_DIGIT_MAP = str.maketrans({"0": "o", "1": "i", "3": "e", "4": "a", "5": "s", "7": "t"})
+_REPEATED_CHAR_RE = re.compile(r"([a-z\u0900-\u097f])\1{2,}")
+_MATCH_TOKEN_RE = re.compile(r"[a-z0-9]+|[\u0900-\u097f]+")
+_SPELLING_CACHE: dict[Path, tuple[int, dict[str, str]]] = {}
+
+
+@dataclass(frozen=True)
+class NormalizedToken:
+    text: str
+    raw: str
+    index: int
+    start: int
+    end: int
+
+
+@dataclass(frozen=True)
+class NormalizedText:
+    normalized: str
+    tokens: tuple[NormalizedToken, ...]
+
+
+def load_spelling_map(path: Path | None = None) -> dict[str, str]:
+    """Load canonical Hinglish/Marathi spelling substitutions from YAML."""
+    resolved = (_DEFAULT_SIGNALS_PATH if path is None else path).resolve()
+    if not resolved.exists():
+        return {}
+    mtime = resolved.stat().st_mtime_ns
+    cached = _SPELLING_CACHE.get(resolved)
+    if cached is not None and cached[0] == mtime:
+        return cached[1]
+    raw = yaml.safe_load(resolved.read_text(encoding="utf-8")) or {}
+    mapping_raw = raw.get("spelling_map") or {}
+    out = {
+        str(k).strip().lower(): str(v).strip().lower()
+        for k, v in mapping_raw.items()
+        if str(k).strip() and str(v).strip()
+    }
+    _SPELLING_CACHE[resolved] = (mtime, out)
+    return out
+
+
+def _strip_latin_confusables_and_controls(text: str) -> str:
+    nfc = unicodedata.normalize("NFC", strip_zero_width(text))
+    parts: list[str] = []
+    for ch in nfc:
+        cat = unicodedata.category(ch)
+        if cat.startswith("C"):
+            if ch in ("\n", "\r", "\t"):
+                parts.append(" ")
+            continue
+        mapped = _TEXT_CONFUSABLE_MAP.get(ch, ch)
+        if "\u0900" <= mapped <= "\u097f":
+            parts.append(mapped)
+            continue
+        decomposed = unicodedata.normalize("NFKD", mapped)
+        for sub in decomposed:
+            if unicodedata.category(sub) != "Mn":
+                parts.append(sub)
+    return "".join(parts)
+
+
+def _undo_leetspeak(text: str) -> str:
+    def _replace_at(match: re.Match[str]) -> str:
+        tok = match.group(1)
+        left, _, right = tok.partition("@")
+        if len(left) >= 3 and right in _KNOWN_UPI_DOMAINS:
+            return tok
+        return tok.replace("@", "a")
+
+    out = _LEET_AT_TOKEN_RE.sub(_replace_at, text)
+
+    def _replace_mixed(match: re.Match[str]) -> str:
+        tok = match.group(0)
+        if not any(ch.isalpha() for ch in tok) or not any(ch.isdigit() for ch in tok):
+            return tok
+        if re.search(r"\d\d", tok):
+            return tok
+        if re.fullmatch(r"(?:1st|2nd|3rd|\d+th)", tok):
+            return tok
+        if re.fullmatch(r"[a-z]+\d+", tok):
+            return tok
+        return tok.translate(_LEET_DIGIT_MAP)
+
+    return re.sub(r"[a-z0-9]+", _replace_mixed, out)
+
+
+def _collapse_repeated_chars(token: str) -> str:
+    def _sub(match: re.Match[str]) -> str:
+        ch = match.group(1)
+        if ch in ("e", "o") and match.end() == len(token):
+            return ch * 2
+        return ch
+
+    return _REPEATED_CHAR_RE.sub(_sub, token)
+
+
+def normalize_for_matching(
+    text: str,
+    *,
+    spelling_map: dict[str, str] | None = None,
+) -> str:
+    """Return normalized lowercase text for deterministic window matching (never stored)."""
+    if not text:
+        return ""
+    s = _strip_latin_confusables_and_controls(text).lower()
+    s = re.sub(r"\ba/c\b", " account ", s)
+    s = _DOTTED_OBFUSCATION_RE.sub(
+        lambda m: (
+            re.sub(r"[^a-z01@]", "", m.group(0))
+            if sum(c.isalpha() for c in m.group(0)) >= 2
+            else m.group(0)
+        ),
+        s,
+    )
+    s = _SPACED_OBFUSCATION_RE.sub(
+        lambda m: (
+            re.sub(r"\s+", "", m.group(0))
+            if sum(c.isalpha() for c in m.group(0)) >= 2
+            else m.group(0)
+        ),
+        s,
+    )
+    s = _undo_leetspeak(s)
+    s = re.sub(r"\s+", " ", s).strip()
+    s = re.sub(r"[a-z\u0900-\u097f]+", lambda m: _collapse_repeated_chars(m.group(0)), s)
+    smap = load_spelling_map() if spelling_map is None else spelling_map
+    if smap:
+        s = re.sub(
+            r"[a-z0-9\u0900-\u097f]+",
+            lambda m: smap.get(m.group(0), m.group(0)),
+            s,
+        )
+    return s
+
+
+def tokenize_for_matching(
+    text: str,
+    *,
+    spelling_map: dict[str, str] | None = None,
+) -> NormalizedText:
+    """Normalize text and return positioned word tokens preserving Latin and Devanagari words."""
+    norm = normalize_for_matching(text, spelling_map=spelling_map)
+    tokens: list[NormalizedToken] = []
+    for idx, match in enumerate(_MATCH_TOKEN_RE.finditer(norm)):
+        tok_text = match.group(0)
+        tokens.append(
+            NormalizedToken(
+                text=tok_text,
+                raw=tok_text,
+                index=idx,
+                start=match.start(),
+                end=match.end(),
+            )
+        )
+    return NormalizedText(normalized=norm, tokens=tuple(tokens))

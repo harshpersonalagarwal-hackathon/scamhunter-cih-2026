@@ -1,0 +1,70 @@
+# Engine v2 shared Hinglish / Marathi spelling normalizations and signal families.
+# Signal families and negation patterns are added progressively below.
+
+spelling_map:
+  paisa: paise
+  paiso: paise
+  pese: paise
+  rupay: rs
+  rupaye: rs
+  rupees: rs
+  rupee: rs
+  inr: rs
+  turunt: turant
+  turanth: turant
+  turent: turant
+  khaata: khata
+  khatta: khata
+  khate: khata
+  bnd: band
+  bandh: band
+  jaega: jayega
+  jaayega: jayega
+  jayege: jayega
+  jaegi: jayegi
+  jaayegi: jayegi
+  bhejo: bhejo
+  bheje: bhejo
+  bhejdo: bhejo
+  bhej: bhejo
+  bhejiye: bhejo
+  kro: karo
+  krdo: karo
+  kijiye: karo
+  karein: karo
+  btaiye: batao
+  bataiye: batao
+  bataye: batao
+  bataen: batao
+  bta: batao
+  apka: aapka
+  apke: aapke
+  apko: aapko
+  apna: aapna
+  apni: aapni
+  bijlee: bijli
+  bijali: bijli
+  rat: raat
+  raatri: raat
+  watsapp: whatsapp
+  whatsap: whatsapp
+  whasapp: whatsapp
+  telegrm: telegram
+  acc: account
+  acct: account
+  ac: account
+  plz: please
+  pls: please
+  ur: your
+  u: you
+  msg: message
+  sms: message
+  hrs: hours
+  hr: hours
+  mins: minutes
+  min: minutes
+  rekyc: kyc
+  ekyc: kyc
+  netbanking: netbanking
+
+families: []
