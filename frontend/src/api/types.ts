@@ -102,4 +102,5 @@ export interface PackVerifyResponse {
   manifest_sha256: string | null;
   expected_pdf_sha256: string | null;
   pdf_sha256: string;
+  warnings?: string[];
 }

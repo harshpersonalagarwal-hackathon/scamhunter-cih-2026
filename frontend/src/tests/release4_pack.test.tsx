@@ -131,6 +131,10 @@ describe("Release 4 Pack, Verify, and History UI", () => {
             manifest_sha256: status === "unknown" ? null : "d".repeat(64),
             expected_pdf_sha256: status === "unknown" ? null : "e".repeat(64),
             pdf_sha256: "f".repeat(64),
+            warnings:
+              status === "modified"
+                ? ["PDF producer 'iLovePDF' differs from ReportLab builder."]
+                : [],
           }),
           { status: 200 },
         ),
@@ -156,6 +160,7 @@ describe("Release 4 Pack, Verify, and History UI", () => {
         "modified",
       );
     });
+    expect(screen.getByTestId("verify_warnings_list")).toHaveTextContent("iLovePDF");
 
     fireEvent.change(input, { target: { files: [sample_pdf] } });
     await waitFor(() => {

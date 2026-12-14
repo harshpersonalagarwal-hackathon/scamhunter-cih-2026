@@ -126,6 +126,9 @@ export const MR_TRANSLATIONS: Record<keyof typeof EN_TRANSLATIONS, string> = {
   verify_status_modified_title: "चेतावणी: पीडीएफमध्ये बदल आढळला",
   verify_status_modified_body:
     "या फाइलमध्ये केस {{case_id}} चा संदर्भ आहे, पण तिचे बाइट्स मूळ पीडीएफपेक्षा वेगळे आहेत.",
+  verify_status_modified_generic_body:
+    "ही पीडीएफ स्कॅमहंटर अहवाल असल्याचा दावा करते, पण तपासणीत बदल किंवा छेडछाडीची लक्षणे आढळली आहेत.",
+  verify_warnings_title: "छेडछाड व फसवणुकीचे संकेत आढळले",
   verify_status_unknown_title: "अपरिचित पीडीएफ फाइल",
   verify_status_unknown_body: "ही पीडीएफ या सर्व्हरवर तयार केलेल्या कोणत्याही संचाशी जुळत नाही.",
 

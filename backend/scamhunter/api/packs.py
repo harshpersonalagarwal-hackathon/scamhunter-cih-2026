@@ -27,14 +27,13 @@ from scamhunter.pack.pdf_builder import (
     build_complaint_text,
     build_pack_pdf,
 )
+from scamhunter.pack.verify_pdf import analyze_pdf_forensics, extract_pdf_inspect_data
 
 log = get_logger(__name__)
 router = APIRouter()
 
 _MAX_SCREENSHOTS = 10
 _MAX_VERIFY_PDF_BYTES = 20 * 1024 * 1024
-_CASE_ID_RE = re.compile(rb"SH-[0-9A-F]{8}")
-_SHA256_RE = re.compile(rb"\b[0-9a-f]{64}\b")
 
 
 async def _parse_pack_request(
@@ -228,27 +227,6 @@ async def download_pack(pack_id: UUID, request: Request) -> FileResponse:
     )
 
 
-def _extract_pdf_identifiers(content: bytes) -> tuple[list[str], list[str]]:
-    case_ids = {m.decode("ascii") for m in _CASE_ID_RE.findall(content)}
-    manifest_hashes = {m.decode("ascii").lower() for m in _SHA256_RE.findall(content)}
-
-    # Also attempt best-effort text extraction if PDF streams compress Case ID / manifest hash.
-    try:
-        import pypdf
-
-        reader = pypdf.PdfReader(io.BytesIO(content))
-        for page in reader.pages[:4]:
-            text_bytes = (page.extract_text() or "").encode("utf-8", errors="ignore")
-            case_ids.update(m.decode("ascii") for m in _CASE_ID_RE.findall(text_bytes))
-            manifest_hashes.update(
-                m.decode("ascii").lower() for m in _SHA256_RE.findall(text_bytes)
-            )
-    except Exception:
-        pass
-
-    return sorted(case_ids)[:8], sorted(manifest_hashes)[:8]
-
-
 @router.post("/packs/verify", response_model=PackVerifyResponse)
 async def verify_pack(
     request: Request,
@@ -274,16 +252,17 @@ async def verify_pack(
                     pdf_sha256=digest,
                 )
 
-            case_ids, hashes = _extract_pdf_identifiers(content)
+            inspected = extract_pdf_inspect_data(content)
             clauses = []
-            if case_ids:
-                clauses.append(PackRecord.case_id.in_(case_ids))
-            if hashes:
-                clauses.append(PackRecord.manifest_sha256.in_(hashes))
+            if inspected.case_ids:
+                clauses.append(PackRecord.case_id.in_(list(inspected.case_ids)))
+            if inspected.sha256_claims:
+                clauses.append(PackRecord.manifest_sha256.in_(list(inspected.sha256_claims)))
             if clauses:
                 mod_res = await session.execute(select(PackRecord).where(or_(*clauses)).limit(1))
                 mod_rec = mod_res.scalar_one_or_none()
                 if mod_rec is not None:
+                    forensics = analyze_pdf_forensics(inspected, digest=digest, server_known=True)
                     return PackVerifyResponse(
                         status="modified",
                         pack_id=mod_rec.id,
@@ -291,9 +270,28 @@ async def verify_pack(
                         manifest_sha256=mod_rec.manifest_sha256,
                         expected_pdf_sha256=mod_rec.pdf_sha256,
                         pdf_sha256=digest,
+                        warnings=forensics.warnings,
                     )
     except (SQLAlchemyError, OSError) as exc:
         log.error("db.unavailable", error=str(exc))
         raise db_unavailable_error() from exc
 
-    return PackVerifyResponse(status="unknown", pdf_sha256=digest)
+    forensics = analyze_pdf_forensics(inspected, digest=digest, server_known=False)
+    claimed_case_id = inspected.case_ids[0] if inspected.case_ids else None
+    claimed_sha = inspected.sha256_claims[0] if inspected.sha256_claims else None
+    if forensics.claims_scamhunter and (forensics.tampered or forensics.warnings):
+        return PackVerifyResponse(
+            status="modified",
+            case_id=claimed_case_id,
+            manifest_sha256=claimed_sha,
+            pdf_sha256=digest,
+            warnings=forensics.warnings,
+        )
+
+    return PackVerifyResponse(
+        status="unknown",
+        case_id=claimed_case_id,
+        manifest_sha256=claimed_sha,
+        pdf_sha256=digest,
+        warnings=forensics.warnings,
+    )

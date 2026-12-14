@@ -128,6 +128,9 @@ export const EN_TRANSLATIONS = {
   verify_status_modified_title: "Warning: PDF was modified",
   verify_status_modified_body:
     "This file references Case {{case_id}}, but its bytes differ from the original generated PDF.",
+  verify_status_modified_generic_body:
+    "This PDF claims to be a ScamHunter report, but integrity and metadata checks found signs of editing or tampering.",
+  verify_warnings_title: "Tampering & scam indicators detected",
   verify_status_unknown_title: "Unrecognized PDF file",
   verify_status_unknown_body: "This PDF does not match any complaint pack created on this server.",
 
