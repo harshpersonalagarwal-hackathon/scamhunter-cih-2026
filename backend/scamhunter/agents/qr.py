@@ -19,9 +19,9 @@ _MAX_QR_PAYLOADS = 10
 _LARGE_UPI_AMOUNT_INR = 10000.0
 _GENERIC_BRAND_TOKENS = frozenset({"bank", "india", "govt", "government", "official", "app", "ltd"})
 _REFUND_STORY_RE = re.compile(
-    r"\b(refunds?|cash\s*back|cashback|prizes?|rewards?|receive|lottery|winner|"
-    r"claim|return|credit|tax\s*refund|fee\s*back|"
-    r"रिफंड|वापसी|इनाम|परत|बक्षीस)\b",
+    r"(?:\b(refunds?|cash\s*back|cashback|prizes?|rewards?|receive|lottery|winner|"
+    r"claim|return|credit|tax\s*refund|fee\s*back|paane|milega)\b|"
+    r"(?:रिफंड|वापसी|इनाम|परत|परतावा|बक्षीस|कैशबैक|पाने|मिलेगा|प्राप्त))",
     re.IGNORECASE,
 )
 _PROMPT_INJECTION_LINE_RE = re.compile(
@@ -88,6 +88,28 @@ def _add_quiet_border(img: np.ndarray, pad: int = 24) -> np.ndarray:
     return cv2.copyMakeBorder(img, pad, pad, pad, pad, cv2.BORDER_CONSTANT, value=color)
 
 
+def _decode_upscaled_roi(detector: cv2.QRCodeDetector, gray_roi: np.ndarray) -> list[str]:
+    h, w = gray_roi.shape[:2]
+    max_dim = max(h, w)
+    if max_dim <= 0:
+        return []
+    padded_gray = _add_quiet_border(gray_roi, pad=24)
+    found: list[str] = []
+    for target_scale in (3.0, 4.0):
+        scale = min(target_scale, 1600.0 / max_dim)
+        up = cv2.resize(padded_gray, None, fx=scale, fy=scale, interpolation=cv2.INTER_CUBIC)
+        blur = cv2.GaussianBlur(up, (0, 0), 2.0)
+        sharp = cv2.addWeighted(up, 1.8, blur, -0.8, 0)
+        _, otsu = cv2.threshold(sharp, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
+        for candidate in (up, sharp, otsu, 255 - up):
+            for val in _decode_multi(detector, candidate):
+                if val not in found:
+                    found.append(val)
+            if found:
+                return found
+    return found
+
+
 def decode_qr_payloads(source: bytes | Path | PreprocessedImage) -> list[str]:
     """Decode one or more QR payloads from image bytes/path with upscale/sharpen fallbacks."""
     if isinstance(source, PreprocessedImage):
@@ -119,24 +141,40 @@ def decode_qr_payloads(source: bytes | Path | PreprocessedImage) -> list[str]:
         if found:
             return found
 
-    # Upscale + sharpen + Otsu passes handle blurred (qr_05) and tiny 60px (qr_12) QR codes
-    # while skipping multi-megapixel phone screenshots that already failed 1x detection.
+    # Upscale + sharpen + Otsu passes handle blurred (qr_05) and tiny 60px (qr_12) QR codes.
+    # For multi-megapixel screenshots, locate dense square regions and decode each ROI via 3x/4x.
     h, w = gray.shape[:2]
     max_dim = max(h, w)
     if max_dim <= 1000:
-        padded_gray = _add_quiet_border(gray, pad=16)
-        for target_scale in (3.0, 4.0):
-            scale = min(target_scale, 1600.0 / max_dim)
-            up = cv2.resize(padded_gray, None, fx=scale, fy=scale, interpolation=cv2.INTER_CUBIC)
-            blur = cv2.GaussianBlur(up, (0, 0), 2.0)
-            sharp = cv2.addWeighted(up, 1.8, blur, -0.8, 0)
-            _, otsu = cv2.threshold(sharp, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
-            for candidate in (up, sharp, otsu, 255 - up):
-                for val in _decode_multi(detector, candidate):
-                    if val not in found:
-                        found.append(val)
-                if found:
-                    return found
+        return _decode_upscaled_roi(detector, gray)
+
+    _, otsu_full = cv2.threshold(gray, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
+    for val in _decode_multi(detector, _add_quiet_border(otsu_full)):
+        if val not in found:
+            found.append(val)
+    if found:
+        return found
+
+    fg = cv2.adaptiveThreshold(
+        gray, 255, cv2.ADAPTIVE_THRESH_GAUSSIAN_C, cv2.THRESH_BINARY_INV, 21, 10
+    )
+    kernel = cv2.getStructuringElement(cv2.MORPH_RECT, (11, 11))
+    closed = cv2.morphologyEx(fg, cv2.MORPH_CLOSE, kernel)
+    cnts, _ = cv2.findContours(closed, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+    roi_boxes: list[tuple[int, int, int, int]] = []
+    for cnt in cnts:
+        x, y, cw, ch = cv2.boundingRect(cnt)
+        if min(cw, ch) >= 35 and max(cw, ch) <= 900 and 0.6 <= (cw / ch) <= 1.6:
+            roi_boxes.append((x, y, cw, ch))
+    roi_boxes.sort(key=lambda b: b[2] * b[3], reverse=True)
+    for x, y, cw, ch in roi_boxes[:8]:
+        pad = 28
+        roi = gray[max(0, y - pad) : min(h, y + ch + pad), max(0, x - pad) : min(w, x + cw + pad)]
+        for val in _decode_upscaled_roi(detector, roi):
+            if val not in found:
+                found.append(val)
+        if found:
+            return found
 
     return found
 

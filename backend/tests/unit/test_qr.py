@@ -112,3 +112,30 @@ def test_qr_prompt_injection_ignored__sec_05() -> None:
         expect_qr=True,
     )
     assert evaluate_rules(clean.evidence).verdict == evaluate_rules(injected.evidence).verdict
+
+
+def test_qr_hindi_refund_story_and_tiny_embedded_qr_in_chat_screenshot() -> None:
+    import io
+
+    from PIL import Image, ImageDraw
+
+    hi_scan = analyze_qr_payloads(
+        ["upi://pay?pa=help@fixtureupi&pn=Agent&am=1500&tn=UPI"],
+        context_text="रिफंड पाने के लिए यह क्यूआर स्कैन करें।",
+        expect_qr=True,
+    )
+    hints = {e.rule_hint for e in hi_scan.evidence}
+    assert "ask.receive_trap" in hints
+    assert "qr.upi_pay_refund_story" in hints
+    assert evaluate_rules(hi_scan.evidence, checked=["qr_decode"]).verdict == Verdict.SUSPICIOUS
+
+    # Embed tiny 48px QR (at native 1x resolution inside 200x200 tile) in a 1080x2100 chat canvas.
+    tiny_qr = Image.open(QR_DIR / "qr_12_tiny_60px.png").convert("RGB")
+    canvas = Image.new("RGB", (1080, 2100), (240, 242, 245))
+    draw = ImageDraw.Draw(canvas)
+    draw.rectangle((40, 1600, 320, 1880), fill=(255, 255, 255))
+    canvas.paste(tiny_qr, (100, 1660))
+    buf = io.BytesIO()
+    canvas.save(buf, format="PNG")
+    decoded = decode_qr_payloads(buf.getvalue())
+    assert decoded and "freshmart@fixtureupi" in decoded[0]
