@@ -25,3 +25,8 @@ repos:
         language: system
         files: ^frontend/
         types_or: [javascript, jsx, ts, tsx]
+      - id: strip-notebook-outputs
+        name: strip notebook outputs
+        entry: python3 tools/strip_notebooks.py
+        language: system
+        files: ^notebooks/.*\.ipynb$

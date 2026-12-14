@@ -1,5 +1,3 @@
-import os
-import subprocess
 import sys
 from pathlib import Path
 
@@ -23,9 +21,8 @@ def main() -> None:
     images = render_all_screenshots()
     qrs = generate_qrs()
 
-    apk_script = Path(__file__).resolve().parent / "make_apks.sh"
-    env = os.environ.copy()
-    subprocess.run(["bash", str(apk_script)], check=True, env=env)
+    # Manifest-only APKs are built in Colab (notebooks/01_build_fixture_apks.ipynb)
+    # and committed to fixtures/cases/apk/; only broken edge-case APKs regenerate locally.
     broken = generate_broken_apks()
     expected = generate_expected()
 
