@@ -16,9 +16,11 @@ class Settings(BaseSettings):
     )
 
     app_env: str = "development"
+    app_version: str = "0.1.0"
     test_mode: bool = False
     demo_mode: bool = False
     offline_mode: bool = False
+    queue: str = "auto"
     log_level: str = "INFO"
 
     database_url: str = "postgresql+psycopg://localhost/scamhunter"
@@ -31,6 +33,7 @@ class Settings(BaseSettings):
 
     chat_model: str = "tfidf"
     frontend_origin: str = "http://localhost:5173"
+    cors_origins: str = ""
     fixture_site_url: str = "http://127.0.0.1:8787"
 
     upload_dir: str = "var/uploads"
@@ -62,7 +65,8 @@ class Settings(BaseSettings):
 
     @property
     def allowed_origins(self) -> list[str]:
-        origins = [origin.strip() for origin in self.frontend_origin.split(",") if origin.strip()]
+        raw = ",".join(part for part in (self.frontend_origin, self.cors_origins) if part)
+        origins = list(dict.fromkeys(o.strip() for o in raw.split(",") if o.strip()))
         return origins or ["http://localhost:5173"]
 
 

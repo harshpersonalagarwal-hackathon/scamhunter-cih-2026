@@ -1,18 +1,30 @@
 import asyncio
-from collections.abc import AsyncIterator, Callable
+from collections.abc import AsyncIterator, Awaitable, Callable
 from contextlib import asynccontextmanager
+from pathlib import Path
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 from redis.asyncio import Redis
+from slowapi.errors import RateLimitExceeded
 from sqlalchemy.ext.asyncio import AsyncEngine
 
+from scamhunter.api.checks import limiter
 from scamhunter.api.routes import default_ocr_probe, default_ollama_probe, router
 from scamhunter.config import Settings, get_settings
 from scamhunter.db import build_engine, build_session_factory, ping_db
+from scamhunter.engine.fuse import load_rules
 from scamhunter.events import EventNotifier
 from scamhunter.logging import configure_logging
 from scamhunter.worker import create_arq_pool
+
+
+def _rate_limit_handler(_request: Request, _exc: Exception) -> Response:
+    return JSONResponse(
+        status_code=429,
+        content={"detail": "Rate limit exceeded. Please wait a minute before checking again."},
+    )
 
 
 def create_app(
@@ -22,6 +34,7 @@ def create_app(
     redis_client: Redis | None = None,
     manage_redis: bool = True,
     inline_worker: bool = False,
+    rules_path: Path | None = None,
     db_probe: Callable[[AsyncEngine], object] | None = None,
     ollama_probe: Callable[[str], object] | None = None,
     ocr_probe: Callable[[], str] | None = None,
@@ -31,6 +44,7 @@ def create_app(
 
     @asynccontextmanager
     async def lifespan(application: FastAPI) -> AsyncIterator[None]:
+        load_rules(path=rules_path)
         active_engine = engine or build_engine(cfg.database_url)
         application.state.engine = active_engine
         application.state.session_factory = build_session_factory(active_engine)
@@ -60,7 +74,31 @@ def create_app(
             if engine is None:
                 await active_engine.dispose()
 
-    application = FastAPI(title="ScamHunter API", version="0.1.0", lifespan=lifespan)
+    application = FastAPI(title="ScamHunter API", version=cfg.app_version, lifespan=lifespan)
+    storage = getattr(limiter, "_storage", None)
+    if storage is not None and hasattr(storage, "storage"):
+        storage.storage.clear()
+        expirations = getattr(storage, "expirations", None)
+        if isinstance(expirations, dict):
+            expirations.clear()
+    application.state.limiter = limiter
+    application.add_exception_handler(RateLimitExceeded, _rate_limit_handler)
+
+    @application.middleware("http")
+    async def security_headers_middleware(
+        request: Request,
+        call_next: Callable[[Request], Awaitable[Response]],
+    ) -> Response:
+        response = await call_next(request)
+        response.headers.setdefault(
+            "Content-Security-Policy",
+            "default-src 'none'; frame-ancestors 'none'",
+        )
+        response.headers.setdefault("X-Content-Type-Options", "nosniff")
+        response.headers.setdefault("Referrer-Policy", "no-referrer")
+        response.headers.setdefault("X-Frame-Options", "DENY")
+        return response
+
     application.add_middleware(
         CORSMiddleware,
         allow_origins=cfg.allowed_origins,

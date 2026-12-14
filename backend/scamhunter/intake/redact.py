@@ -86,14 +86,24 @@ class _TokenAssigner:
         return tok
 
 
-def _redact_segment(segment: str, assigner: _TokenAssigner, spans: list[RedactSpan]) -> str:
-    def _sub_email(match: re.Match[str]) -> str:
-        raw = match.group(0)
-        tok = assigner.token("email", raw.lower())
-        spans.append(RedactSpan("email", tok, match.start(), match.end()))
-        return tok
+def _sub_email_if_not_url(
+    segment: str,
+    match: re.Match[str],
+    assigner: _TokenAssigner,
+    spans: list[RedactSpan],
+) -> str:
+    # Preserve HTTP/HTTPS authority userinfo like `http://user@example.test` for URL checks.
+    prefix_tok = segment[: match.start()].rsplit(None, 1)[-1] if match.start() > 0 else ""
+    if "://" in prefix_tok:
+        return match.group(0)
+    raw = match.group(0)
+    tok = assigner.token("email", raw.lower())
+    spans.append(RedactSpan("email", tok, match.start(), match.end()))
+    return tok
 
-    out = _EMAIL_RE.sub(_sub_email, segment)
+
+def _redact_segment(segment: str, assigner: _TokenAssigner, spans: list[RedactSpan]) -> str:
+    out = _EMAIL_RE.sub(lambda m: _sub_email_if_not_url(segment, m, assigner, spans), segment)
 
     def _sub_upi(match: re.Match[str]) -> str:
         raw = match.group(1)

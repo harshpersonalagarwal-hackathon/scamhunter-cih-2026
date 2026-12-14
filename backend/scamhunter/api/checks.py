@@ -1,14 +1,16 @@
 import hashlib
-import re
 import shutil
 from datetime import UTC, datetime, timedelta
 from typing import Annotated
 from uuid import UUID
 
 import httpx
+import psutil
 from fastapi import APIRouter, File, Form, Header, HTTPException, Query, Request, UploadFile
 from fastapi.responses import JSONResponse
 from redis.exceptions import RedisError
+from slowapi import Limiter
+from slowapi.util import get_remote_address
 from sqlalchemy import select
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import selectinload
@@ -25,6 +27,7 @@ from scamhunter.api.schemas import (
 )
 from scamhunter.events import stream_check_events
 from scamhunter.intake.redact import redact_text
+from scamhunter.intake.text_norm import decode_text_bytes, normalize_whitespace
 from scamhunter.intake.upload import UploadError, validate_and_store_upload
 from scamhunter.logging import get_logger
 from scamhunter.models import CheckRecord
@@ -32,6 +35,7 @@ from scamhunter.worker import enqueue_or_run_inline
 
 log = get_logger(__name__)
 router = APIRouter()
+limiter = Limiter(key_func=get_remote_address, headers_enabled=False)
 
 
 async def default_ollama_probe(base_url: str) -> bool:
@@ -47,9 +51,14 @@ def default_ocr_probe() -> str:
     return "tesseract" if shutil.which("tesseract") is not None else "unavailable"
 
 
-def normalize_content_hash(text: str | None, upload_sha256: str | None) -> str:
-    norm_text = re.sub(r"\s+", " ", text or "").strip()
-    raw = f"{norm_text}:{upload_sha256 or ''}"
+def normalize_content_hash(
+    text: str | None,
+    upload_sha256: str | None,
+    lang: str = "en",
+) -> str:
+    norm_text = normalize_whitespace(text or "")
+    safe_lang = lang if lang in ("en", "hi", "mr") else "en"
+    raw = f"{safe_lang}:{norm_text}:{upload_sha256 or ''}"
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()
 
 
@@ -80,17 +89,19 @@ async def health(request: Request) -> JSONResponse:
     ollama_ok = await state.ollama_probe(state.settings.ollama_base_url)
     ocr_engine = state.ocr_probe()
 
+    inline_mode = state.settings.queue.lower() == "inline"
     db_status = "ok" if db_ok else "down"
     redis_status = "ok" if redis_ok else "down"
-    queue_status = "ok" if redis_ok else "degraded"
+    queue_status = "inline" if inline_mode else ("ok" if redis_ok else "degraded")
     ollama_status = "ok" if ollama_ok else "down"
     explainer_status = "ollama" if ollama_ok else "template"
     ocr_status = "ok" if ocr_engine != "unavailable" else "unavailable"
+    rss_mb = round(psutil.Process().memory_info().rss / (1024 * 1024), 1)
 
     if not db_ok:
         overall = "down"
         status_code = 503
-    elif not redis_ok or not ollama_ok or ocr_status != "ok":
+    elif (not inline_mode and not redis_ok) or not ollama_ok or ocr_status != "ok":
         overall = "degraded"
         status_code = 200
     else:
@@ -99,6 +110,8 @@ async def health(request: Request) -> JSONResponse:
 
     body = HealthResponse(
         status=overall,
+        version=state.settings.app_version,
+        rss_mb=rss_mb,
         db=db_status,
         redis=redis_status,
         queue=queue_status,
@@ -110,15 +123,19 @@ async def health(request: Request) -> JSONResponse:
 
 
 @router.post("/checks", status_code=202, response_model=CheckCreateResponse)
+@limiter.limit("30/minute")
 async def create_check(
     request: Request,
     text: Annotated[str | None, Form()] = None,
     file: Annotated[UploadFile | None, File()] = None,
+    lang: Annotated[str, Form()] = "en",
 ) -> CheckCreateResponse:
     settings = request.app.state.settings
-    trimmed_text = text.strip() if text is not None else ""
+    decoded_text = decode_text_bytes(text) if text is not None else None
+    ui_lang = lang if lang in ("en", "hi", "mr") else "en"
+    trimmed_text = decoded_text.strip() if decoded_text is not None else ""
 
-    if text is not None and len(text) > settings.max_text_chars:
+    if decoded_text is not None and len(decoded_text) > settings.max_text_chars:
         raise HTTPException(
             status_code=413,
             detail=f"Text exceeds {settings.max_text_chars} character limit",
@@ -145,7 +162,11 @@ async def create_check(
     if trimmed_text:
         masked_text, _ = redact_text(trimmed_text)
 
-    content_hash = normalize_content_hash(trimmed_text, stored.sha256 if stored else None)
+    content_hash = normalize_content_hash(
+        trimmed_text,
+        stored.sha256 if stored else None,
+        lang=ui_lang,
+    )
     cutoff = datetime.now(UTC) - timedelta(seconds=settings.dedupe_window_seconds)
 
     try:
@@ -191,6 +212,7 @@ async def create_check(
         notifier=request.app.state.notifier,
         pending_tasks=request.app.state.pending_tasks,
         run_inline=request.app.state.inline_worker,
+        ui_lang=ui_lang,
     )
     log.info("check.created", check_id=str(check_id), input_kind=input_kind)
     return CheckCreateResponse(check_id=check_id, status=CheckStatus.QUEUED, cached=False)

@@ -20,6 +20,8 @@ class CheckStatus(StrEnum):
 
 class HealthResponse(BaseModel):
     status: str
+    version: str = "0.1.0"
+    rss_mb: float = 0.0
     db: str
     redis: str
     queue: str

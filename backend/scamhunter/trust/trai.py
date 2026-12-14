@@ -12,7 +12,7 @@ _TRAI_UPPER_NO_SUFFIX_RE = re.compile(
 )
 _MALFORMED_TRAI_RE = re.compile(r"(?:^|\s)([A-Z]{2})-(?:\s|$|:)")
 _MOBILE_SENDER_RE = re.compile(
-    r"(?:^\s*|\b(?:from|sender)\s*:?\s+)(?:\+91[\s-]?)?([6-9]\d{9})(?:\s*:|\s*-|\s+|$)",
+    r"(?:^\s*|\b(?:from|sender)\s*:?\s+)(?:\+91[\s-]?)?([6-9]\d{9}|\[PHONE_\d+\])(?:\s*:|\s*-|\s+|$)",
     re.MULTILINE | re.IGNORECASE,
 )
 

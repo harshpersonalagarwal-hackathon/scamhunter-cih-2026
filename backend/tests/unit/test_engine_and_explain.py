@@ -161,6 +161,27 @@ def test_expression_evaluator_rejects_calls_and_attributes__eng_13() -> None:
     )
 
 
+def test_expression_evaluator_supports_boolean_and_comparisons() -> None:
+    ctx = {
+        "evidence_hints": frozenset({"url.shortener"}),
+        "positive_count": 0,
+        "negative_count": 1,
+        "signal_count": 2,
+        "incomplete": False,
+        "has_enough_text": True,
+    }
+    expr = (
+        "not incomplete and negative_count > 0 and negative_count < 3 "
+        "and signal_count <= 2 and positive_count != 1 "
+        "and 'url.typosquat' not in evidence_hints "
+        "and ('url.shortener' in ['url.shortener', 'url.risky_tld'] "
+        "or signal_count in (2, 3) or 'x' in {'x'}) "
+        "and (+signal_count == 2 and -positive_count == 0)"
+    )
+    compiled = validate_expression(expr)
+    assert eval_rule_expression(compiled, ctx, strict_fields=True) is True
+
+
 def test_threshold_change_changes_verdict__eng_14() -> None:
     evidence = [_ev("url.shortener", 25), _ev("url.risky_tld", 25)]
     res_default = evaluate_rules(evidence, suspicious_threshold=60)

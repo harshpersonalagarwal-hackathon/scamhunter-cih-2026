@@ -18,7 +18,11 @@ from scamhunter.pipeline import run_check_pipeline
 log = get_logger(__name__)
 
 
-async def run_check_job(ctx: dict[str, object], check_id_str: str) -> None:
+async def run_check_job(
+    ctx: dict[str, object],
+    check_id_str: str,
+    ui_lang: str = "en",
+) -> None:
     settings = ctx["settings"]
     session_factory = ctx["session_factory"]
     if not isinstance(settings, Settings):
@@ -32,6 +36,7 @@ async def run_check_job(ctx: dict[str, object], check_id_str: str) -> None:
         settings=settings,
         notifier=None,
         redis_client=redis_client,
+        ui_lang=ui_lang,
     )
 
 
@@ -87,15 +92,17 @@ async def enqueue_or_run_inline(
     notifier: EventNotifier,
     pending_tasks: set[asyncio.Task[None]],
     run_inline: bool = False,
+    ui_lang: str = "en",
 ) -> str:
-    if isinstance(arq_pool, ArqRedis) and not run_inline:
+    force_inline = run_inline or settings.queue.lower() == "inline"
+    if isinstance(arq_pool, ArqRedis) and not force_inline:
         try:
-            await arq_pool.enqueue_job("run_check_job", str(check_id))
+            await arq_pool.enqueue_job("run_check_job", str(check_id), ui_lang)
             return "ok"
         except (RedisError, OSError):
             log.warning("queue.degraded", check_id=str(check_id))
 
-    if arq_pool is None:
+    if arq_pool is None and not force_inline:
         log.warning("queue.degraded", check_id=str(check_id))
 
     task = asyncio.create_task(
@@ -105,8 +112,9 @@ async def enqueue_or_run_inline(
             settings=settings,
             notifier=notifier,
             redis_client=arq_pool,
+            ui_lang=ui_lang,
         )
     )
     pending_tasks.add(task)
     task.add_done_callback(pending_tasks.discard)
-    return "ok" if arq_pool is not None else "degraded"
+    return "inline" if force_inline else ("ok" if arq_pool is not None else "degraded")

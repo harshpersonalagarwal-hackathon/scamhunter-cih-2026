@@ -1,8 +1,14 @@
-from fastapi import APIRouter, HTTPException, Request
+import json
+from pathlib import Path
+from typing import Annotated
+
+import yaml
+from fastapi import APIRouter, HTTPException, Query, Request
 from sqlalchemy.exc import SQLAlchemyError
 
 from scamhunter.api.checks import db_unavailable_error, normalize_content_hash
 from scamhunter.api.schemas import CheckCreateResponse, CheckStatus, DemoScenarioOut
+from scamhunter.intake.redact import redact_text
 from scamhunter.logging import get_logger
 from scamhunter.models import CheckRecord
 from scamhunter.worker import enqueue_or_run_inline
@@ -10,59 +16,78 @@ from scamhunter.worker import enqueue_or_run_inline
 log = get_logger(__name__)
 router = APIRouter()
 
-DEMO_SCENARIOS: list[DemoScenarioOut] = [
-    DemoScenarioOut(
-        name="echallan_apk",
-        title="RTO e-Challan APK",
-        description="SMS claiming traffic fine with an APK download link.",
-        input_kind="apk",
-    ),
-    DemoScenarioOut(
-        name="investment_chat",
-        title="Investment WhatsApp group",
-        description="Hinglish chat screenshot promising guaranteed trading returns.",
-        input_kind="image",
-    ),
-    DemoScenarioOut(
-        name="digital_arrest",
-        title="Digital arrest call script",
-        description="Hindi call transcript threatening immediate video verification.",
-        input_kind="text",
-    ),
-    DemoScenarioOut(
-        name="fake_kyc_link",
-        title="Fake KYC link",
-        description="Lookalike bank domain redirecting to an OTP and password page.",
-        input_kind="text",
-    ),
-    DemoScenarioOut(
-        name="refund_upi_qr",
-        title="Refund UPI QR",
-        description="QR code claiming refund with a UPI pay intent attached.",
-        input_kind="image",
-    ),
-]
+BACKEND_ROOT = Path(__file__).resolve().parents[2]
+REPO_ROOT = BACKEND_ROOT.parent
+DEMO_YAML_PATH = BACKEND_ROOT / "data" / "demo.yaml"
+
+
+def _load_demo_configs() -> list[dict[str, object]]:
+    if not DEMO_YAML_PATH.exists():
+        return []
+    raw = yaml.safe_load(DEMO_YAML_PATH.read_text(encoding="utf-8")) or {}
+    scenarios = raw.get("scenarios", [])
+    return [item for item in scenarios if isinstance(item, dict)]
+
+
+def _read_demo_text(cfg: dict[str, object]) -> str:
+    direct = cfg.get("text")
+    if isinstance(direct, str) and direct.strip():
+        return direct.strip()
+    text_file = cfg.get("text_file")
+    if isinstance(text_file, str) and text_file.strip():
+        target = (REPO_ROOT / text_file.strip()).resolve()
+        if target.exists():
+            if target.suffix.lower() == ".json":
+                payload = json.loads(target.read_text(encoding="utf-8"))
+                lines = [
+                    str(msg.get("text", "")).strip()
+                    for msg in payload.get("messages", [])
+                    if isinstance(msg, dict)
+                ]
+                return "\n".join(line for line in lines if line)
+            return target.read_text(encoding="utf-8").strip()
+    title = str(cfg.get("title", "Demo scenario"))
+    desc = str(cfg.get("description", ""))
+    return f"{title}: {desc}".strip()
 
 
 @router.get("/demo/scenarios", response_model=list[DemoScenarioOut])
 async def list_demo_scenarios() -> list[DemoScenarioOut]:
-    return DEMO_SCENARIOS
+    configs = _load_demo_configs()
+    return [
+        DemoScenarioOut(
+            name=str(item["name"]),
+            title=str(item["title"]),
+            description=str(item.get("description", "")),
+            input_kind=str(item.get("input_kind", "text")),
+        )
+        for item in configs
+    ]
 
 
 @router.post("/demo/scenarios/{name}", status_code=202, response_model=CheckCreateResponse)
-async def run_demo_scenario(name: str, request: Request) -> CheckCreateResponse:
-    scenario = next((item for item in DEMO_SCENARIOS if item.name == name), None)
-    if scenario is None:
+async def run_demo_scenario(
+    name: str,
+    request: Request,
+    lang: Annotated[str, Query()] = "en",
+) -> CheckCreateResponse:
+    configs = _load_demo_configs()
+    cfg = next((item for item in configs if item.get("name") == name), None)
+    if cfg is None:
         raise HTTPException(status_code=404, detail="Demo scenario not found")
 
-    sample_text = f"Demo scenario: {scenario.title}"
-    content_hash = normalize_content_hash(sample_text, name)
+    ui_lang = lang if lang in ("en", "hi", "mr") else "en"
+    raw_text = _read_demo_text(cfg)
+    masked_text, _ = redact_text(raw_text)
+    input_kind = str(cfg.get("input_kind", "text"))
+    content_hash = normalize_content_hash(raw_text, name, lang=ui_lang)
+
     try:
         async with request.app.state.session_factory() as session:
             record = CheckRecord(
                 content_hash=content_hash,
-                input_kind=scenario.input_kind,
-                masked_text=sample_text,
+                input_kind=input_kind,
+                masked_text=masked_text,
                 status=CheckStatus.QUEUED.value,
             )
             session.add(record)
@@ -80,5 +105,6 @@ async def run_demo_scenario(name: str, request: Request) -> CheckCreateResponse:
         notifier=request.app.state.notifier,
         pending_tasks=request.app.state.pending_tasks,
         run_inline=request.app.state.inline_worker,
+        ui_lang=ui_lang,
     )
     return CheckCreateResponse(check_id=check_id, status=CheckStatus.QUEUED, cached=False)

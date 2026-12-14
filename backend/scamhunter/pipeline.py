@@ -2,14 +2,20 @@ from datetime import UTC, datetime
 from uuid import UUID
 
 from redis.asyncio import Redis
-from sqlalchemy import select
+from sqlalchemy import delete, select
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from scamhunter.api.schemas import CheckStatus, Verdict
 from scamhunter.config import Settings
+from scamhunter.engine.fuse import evaluate_rules
 from scamhunter.events import EventNotifier, append_check_event
+from scamhunter.explain.template import render_template_explanation
+from scamhunter.intake.lang import detect_language
+from scamhunter.intake.text_norm import extract_urls, is_enough_text
 from scamhunter.logging import get_logger
 from scamhunter.models import CheckRecord, EvidenceItemRecord
+from scamhunter.trust.evidence import TrustEvidence
+from scamhunter.trust.runner import run_trust_checks
 
 log = get_logger(__name__)
 
@@ -20,8 +26,9 @@ async def run_check_pipeline(
     settings: Settings,
     notifier: EventNotifier | None = None,
     redis_client: Redis | None = None,
+    ui_lang: str = "en",
 ) -> None:
-    """Execute the check pipeline and persist masked results and progress events."""
+    """Execute intake, trust checks, rules engine, and explanation on masked check input."""
     async with session_factory() as session:
         result = await session.execute(select(CheckRecord).where(CheckRecord.id == check_id))
         check = result.scalar_one_or_none()
@@ -42,6 +49,30 @@ async def run_check_pipeline(
         )
 
         checked: list[str] = ["intake"]
+        evidences: list[TrustEvidence] = []
+        masked_text = check.masked_text or ""
+        short_text_input = False
+
+        if masked_text:
+            extracted = extract_urls(masked_text)
+            enough = is_enough_text(masked_text, has_urls=bool(extracted.urls))
+            lang_res = detect_language(masked_text, ui_lang=ui_lang)
+            check.detected_lang = lang_res.detected_lang
+            if not enough:
+                short_text_input = True
+                evidences.append(
+                    TrustEvidence(
+                        rule_hint="analysis_incomplete",
+                        kind="analysis_incomplete",
+                        title="Not enough text to analyze",
+                        detail="Input has too few readable words or links to score reliably.",
+                        weight_hint=0,
+                        source="intake",
+                        confidence=1.0,
+                    )
+                )
+        else:
+            check.detected_lang = ui_lang if ui_lang in ("en", "hi", "mr") else "en"
 
         if check.input_kind in ("image", "mixed"):
             await append_check_event(
@@ -73,7 +104,12 @@ async def run_check_pipeline(
             notifier=notifier,
             redis_client=redis_client,
         )
-        checked.append("trust")
+        if masked_text:
+            trust_res = run_trust_checks(masked_text)
+            checked.extend(trust_res.checked)
+            evidences.extend(trust_res.evidence)
+        else:
+            checked.append("trust")
         await append_check_event(
             session,
             check,
@@ -105,6 +141,19 @@ async def run_check_pipeline(
                 redis_client=redis_client,
             )
 
+        if check.input_kind == "unknown":
+            evidences.append(
+                TrustEvidence(
+                    rule_hint="analysis_incomplete",
+                    kind="analysis_incomplete",
+                    title="Unsupported file format",
+                    detail="Uploaded bytes did not match supported text, image, or APK formats.",
+                    weight_hint=0,
+                    source="intake",
+                    confidence=1.0,
+                )
+            )
+
         await append_check_event(
             session,
             check,
@@ -114,7 +163,12 @@ async def run_check_pipeline(
             notifier=notifier,
             redis_client=redis_client,
         )
-        checked.append("rules")
+        engine_res = evaluate_rules(
+            evidences,
+            checked=checked,
+            has_enough_text=not short_text_input and check.input_kind != "unknown",
+            suspicious_threshold=settings.rule_threshold_suspicious,
+        )
         await append_check_event(
             session,
             check,
@@ -135,46 +189,53 @@ async def run_check_pipeline(
             redis_client=redis_client,
         )
 
-        if check.input_kind == "unknown":
-            verdict = Verdict.INCONCLUSIVE
+        exp = render_template_explanation(
+            engine_res.verdict,
+            engine_res.fired_rules,
+            lang=ui_lang,
+            short_input=short_text_input,
+        )
+        summary = exp.summary
+        reasons = list(exp.reasons)
+        next_steps = list(exp.next_steps)
+
+        if check.input_kind == "unknown" and engine_res.verdict == Verdict.INCONCLUSIVE:
             summary = "File type could not be verified automatically."
             reasons = ["The uploaded file did not match an image, text, or APK format."]
-            next_steps = [
-                "Take a screenshot of the message and upload it instead.",
-                "Do not share OTPs or send money until verified.",
-            ]
-        else:
-            verdict = Verdict.NO_STRONG_EVIDENCE
-            summary = "No strong scam indicators were triggered in baseline intake."
-            reasons = ["Baseline intake completed without high-risk flags."]
-            next_steps = [
-                "Stay cautious before sending money or sharing OTPs.",
-                "If money already left, call 1930 or visit cybercrime.gov.in.",
-            ]
 
-        check.verdict = verdict.value
-        check.score = 0
+        check.verdict = engine_res.verdict.value
+        check.score = engine_res.score
         check.summary = summary
         check.reasons = reasons
         check.next_steps = next_steps
-        check.checked = checked
-        check.fired_rules = []
-        check.explainer_mode = "template"
-        check.detected_lang = check.detected_lang or "en"
+        check.checked = engine_res.checked
+        check.fired_rules = [
+            {
+                "id": rule.id,
+                "weight": rule.weight,
+                "hard": rule.hard,
+                "reason_key": rule.reason_key,
+            }
+            for rule in engine_res.fired_rules
+        ]
+        check.explainer_mode = exp.explainer_mode
         check.status = CheckStatus.DONE.value
         check.completed_at = datetime.now(UTC)
 
-        if check.input_kind == "unknown":
+        await session.execute(
+            delete(EvidenceItemRecord).where(EvidenceItemRecord.check_id == check.id)
+        )
+        for item in engine_res.evidence:
             session.add(
                 EvidenceItemRecord(
                     check_id=check.id,
-                    rule_hint=None,
-                    kind="analysis_incomplete",
-                    title="Unsupported file format",
-                    detail="Uploaded bytes did not match supported text, image, or APK formats.",
-                    weight_hint=0,
-                    source="intake",
-                    confidence=1.0,
+                    rule_hint=item.rule_hint,
+                    kind=item.kind,
+                    title=item.title,
+                    detail=item.detail,
+                    weight_hint=item.weight_hint,
+                    source=item.source,
+                    confidence=item.confidence,
                 )
             )
 
@@ -198,4 +259,10 @@ async def run_check_pipeline(
             notifier=notifier,
             redis_client=redis_client,
         )
-        log.info("check.done", check_id=str(check_id), verdict=verdict.value, env=settings.app_env)
+        log.info(
+            "check.done",
+            check_id=str(check_id),
+            verdict=check.verdict,
+            score=check.score,
+            env=settings.app_env,
+        )
