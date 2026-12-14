@@ -13,7 +13,7 @@ from sqlalchemy.ext.asyncio import AsyncEngine
 from scamhunter.api.checks import limiter
 from scamhunter.api.routes import default_ocr_probe, default_ollama_probe, router
 from scamhunter.config import Settings, get_settings
-from scamhunter.db import build_engine, build_session_factory, ping_db
+from scamhunter.db import Base, build_engine, build_session_factory, normalize_database_url, ping_db
 from scamhunter.engine.fuse import load_rules
 from scamhunter.events import EventNotifier
 from scamhunter.intake.ocr import check_tesseract_langs
@@ -52,12 +52,19 @@ def create_app(
         if missing_ocr_langs:
             log.warning("ocr.missing_languages", missing=missing_ocr_langs)
         active_engine = engine or build_engine(cfg.database_url)
+        if engine is None and normalize_database_url(cfg.database_url).startswith("sqlite"):
+            import scamhunter.models  # noqa: F401
+
+            async with active_engine.begin() as conn:
+                await conn.run_sync(Base.metadata.create_all)
         application.state.engine = active_engine
         application.state.session_factory = build_session_factory(active_engine)
         application.state.settings = cfg
         application.state.notifier = EventNotifier()
         application.state.pending_tasks = set()
-        application.state.inline_worker = inline_worker
+        application.state.inline_worker = (
+            inline_worker or cfg.queue.lower() == "inline" or cfg.offline_mode
+        )
         application.state.db_probe = db_probe or ping_db
         application.state.ollama_probe = ollama_probe or default_ollama_probe
         application.state.ocr_probe = ocr_probe or default_ocr_probe

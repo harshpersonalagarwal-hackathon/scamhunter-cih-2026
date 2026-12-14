@@ -31,16 +31,17 @@ export const EN_TRANSLATIONS = {
   drop_zone_empty_file_error: "Selected file is empty",
 
   try_sample_label: "Try a sample",
-  demo_digital_arrest: "Digital arrest script",
-  demo_fake_kyc_link: "Fake KYC link",
-  demo_echallan_apk: "e-Challan SMS alert",
-  demo_investment_chat: "Investment chat shot",
+  demo_digital_arrest: "Digital arrest call script (Hindi)",
+  demo_fake_kyc_link: "KYC block SMS",
+  demo_echallan_apk: "RTO e-Challan APK",
+  demo_investment_chat: "Investment WhatsApp screenshot",
   demo_refund_upi_qr: "Refund UPI QR",
   demo_digital_arrest_desc: "Hindi CBI warrant intimidation script",
-  demo_fake_kyc_desc: "Urgent bank KYC notice with lookalike link",
-  demo_echallan_desc: "RTO e-Challan SMS using wrong -P header",
+  demo_fake_kyc_desc: "Urgent bank KYC/PAN block notice with lookalike link",
+  demo_echallan_desc: "RTO e-Challan SMS paired with dangerous APK permissions",
   demo_investment_chat_desc: "Hinglish trading screenshot promising daily returns",
   demo_refund_upi_qr_desc: "UPI payment QR disguised as cashback refund",
+  share_target_processing: "Preparing shared message or screenshot for inspection...",
 
   waking_title: "Waking up server",
   waking_body:

@@ -1,8 +1,8 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 
-import { ApiError, create_check, start_demo_scenario } from "../api/client";
+import { ApiError, create_check, fetch_health, start_demo_scenario } from "../api/client";
 import type { UiLanguage } from "../api/types";
 import { DemoChips } from "../components/demo_chips";
 import { DropZone } from "../components/drop_zone";
@@ -17,7 +17,32 @@ export function HomePage() {
   const [selected_file, set_selected_file] = useState<File | null>(null);
   const [submitting, set_submitting] = useState(false);
   const [is_waking, set_is_waking] = useState(false);
+  const [health_waking, set_health_waking] = useState(false);
   const [api_error, set_api_error] = useState<ApiError | null>(null);
+
+  useEffect(() => {
+    if (import.meta.env.MODE === "test") {
+      return undefined;
+    }
+    let active = true;
+    const timer = setTimeout(() => {
+      if (active) {
+        set_health_waking(true);
+      }
+    }, 1200);
+    void fetch_health()
+      .catch(() => undefined)
+      .finally(() => {
+        clearTimeout(timer);
+        if (active) {
+          set_health_waking(false);
+        }
+      });
+    return () => {
+      active = false;
+      clearTimeout(timer);
+    };
+  }, []);
 
   const ui_lang = ((i18n.language || "en").slice(0, 2) as UiLanguage) || "en";
   const upload_server_error =
@@ -66,7 +91,7 @@ export function HomePage() {
         <p className="text-base text-muted">{t("home_subtitle")}</p>
       </section>
 
-      <WakeBanner visible={is_waking} />
+      <WakeBanner visible={is_waking || health_waking} />
 
       {api_error && (
         <ErrorState

@@ -1,5 +1,5 @@
-import { fireEvent, render, screen } from "@testing-library/react";
-import { MemoryRouter } from "react-router-dom";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { AppRoutes } from "../app";
@@ -14,6 +14,7 @@ import { EN_TRANSLATIONS } from "../i18n/en";
 import { HI_TRANSLATIONS } from "../i18n/hi";
 import { MR_TRANSLATIONS } from "../i18n/mr";
 import { i18n } from "../i18n";
+import { ShareTargetPage } from "../pages/share_target_page";
 import { format_inr } from "../utils/format_inr";
 import { get_initial_theme } from "../utils/theme";
 
@@ -45,9 +46,9 @@ describe("Release 1 UI checks", () => {
     const on_select = vi.fn();
     render(wrap_router(<DemoChips disabled={false} on_select={on_select} />));
 
-    fireEvent.click(screen.getByRole("button", { name: /digital arrest script/i }));
-    fireEvent.click(screen.getByRole("button", { name: /fake kyc link/i }));
-    fireEvent.click(screen.getByRole("button", { name: /e-challan sms alert/i }));
+    fireEvent.click(screen.getByRole("button", { name: /digital arrest call/i }));
+    fireEvent.click(screen.getByRole("button", { name: /kyc block sms/i }));
+    fireEvent.click(screen.getByRole("button", { name: /rto e-challan apk/i }));
 
     expect(on_select).toHaveBeenNthCalledWith(1, "digital_arrest");
     expect(on_select).toHaveBeenNthCalledWith(2, "fake_kyc_link");
@@ -271,5 +272,32 @@ describe("Release 1 UI checks", () => {
       expect(screen.getByRole("alert")).toHaveTextContent(item.text);
       unmount();
     }
+  });
+
+  it("ui_23 share target route submits shared text into a check", async () => {
+    const fetch_mock = vi.spyOn(globalThis, "fetch").mockResolvedValueOnce(
+      new Response(
+        JSON.stringify({
+          check_id: "44444444-4444-4444-8444-444444444444",
+          status: "queued",
+          cached: false,
+        }),
+        { status: 202 },
+      ),
+    );
+
+    render(
+      <MemoryRouter initialEntries={["/share-target?text=Urgent+KYC+blocked"]}>
+        <Routes>
+          <Route path="/share-target" element={<ShareTargetPage />} />
+          <Route path="/check/:check_id" element={<p data-testid="navigated_check">Done</p>} />
+        </Routes>
+      </MemoryRouter>,
+    );
+
+    await waitFor(() => {
+      expect(screen.getByTestId("navigated_check")).toBeInTheDocument();
+    });
+    expect(fetch_mock).toHaveBeenCalled();
   });
 });

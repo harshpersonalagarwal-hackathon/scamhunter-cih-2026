@@ -19,7 +19,12 @@ dev_frontend:
 	cd frontend && pnpm dev
 
 demo:
-	DEMO_MODE=1 TEST_MODE=1 $(MAKE) dev
+	@mkdir -p backend/var/uploads backend/var/packs
+	@echo "Starting offline ScamHunter demo (SQLite + inline worker, works with Wi-Fi off)..."
+	@trap 'kill 0' EXIT; \
+		(cd backend && DATABASE_URL="sqlite+aiosqlite:///./var/demo.db" QUEUE="inline" DEMO_MODE=1 TEST_MODE=1 OFFLINE_MODE=1 uv run uvicorn scamhunter.main:app --host 127.0.0.1 --port 8000) & \
+		(cd frontend && VITE_API_BASE="" pnpm dev --host 127.0.0.1 --port 5173) & \
+		wait
 
 fmt:
 	cd backend && uv run ruff format . ../tools && uv run ruff check --fix . ../tools

@@ -80,7 +80,7 @@ describe("Release 2 DropZone and media uploads", () => {
     const on_select = vi.fn();
     render(wrap_router(<DemoChips disabled={false} on_select={on_select} />));
 
-    fireEvent.click(screen.getByRole("button", { name: /investment chat shot/i }));
+    fireEvent.click(screen.getByRole("button", { name: /investment whatsapp screenshot/i }));
     fireEvent.click(screen.getByRole("button", { name: /refund upi qr/i }));
 
     expect(on_select).toHaveBeenNthCalledWith(1, "investment_chat");
