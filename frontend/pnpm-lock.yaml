@@ -7,6 +7,24 @@ settings:
 importers:
   .:
     dependencies:
+      "@fontsource/inter":
+        specifier: ^5.3.2
+        version: 5.3.2
+      "@fontsource/jetbrains-mono":
+        specifier: ^5.3.1
+        version: 5.3.1
+      "@fontsource/noto-sans-devanagari":
+        specifier: ^5.3.2
+        version: 5.3.2
+      "@fontsource/plus-jakarta-sans":
+        specifier: ^5.3.1
+        version: 5.3.1
+      framer-motion:
+        specifier: ^15.0.2
+        version: 15.0.2(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      i18next:
+        specifier: ^27.2.12
+        version: 27.2.12(typescript@5.6.3)
       lucide-react:
         specifier: ^0.468.0
         version: 0.468.0(react@18.3.1)
@@ -16,6 +34,12 @@ importers:
       react-dom:
         specifier: ^18.3.1
         version: 18.3.1(react@18.3.1)
+      react-i18next:
+        specifier: ^18.0.3
+        version: 18.0.3(@types/react@18.3.32)(i18next@27.2.12(typescript@5.6.3))(react@18.3.1)(typescript@5.6.3)
+      react-router-dom:
+        specifier: ^7.18.7
+        version: 7.18.7(@types/react@18.3.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
     devDependencies:
       "@eslint/js":
         specifier: ^9.16.0
@@ -592,6 +616,30 @@ packages:
         integrity: sha512-43/qtrDUokr7LJqoF2c3+RInu/t4zfrpYdoSDfYyhg52rwLV6TnOvdG4fXm7IkSB3wErkcmJS9iEhjVtOSEjjA==,
       }
     engines: { node: ^18.18.0 || ^20.9.0 || >=21.1.0 }
+
+  "@fontsource/inter@5.3.2":
+    resolution:
+      {
+        integrity: sha512-I+pXQo1WKffhFiryhbijhnUhoTYAy5WXaAXrRWe7VzMFEKUyQEnSrbNB3IogsYpw1rD0RUNm5SzrV5CCuBMQ7w==,
+      }
+
+  "@fontsource/jetbrains-mono@5.3.1":
+    resolution:
+      {
+        integrity: sha512-3OfoLKmS/+uhTMWUhJRlrzkw/1L0fFQ76nMa6KEa4XooF2vI1h8kFIf2G7LOt9GMiYnXWHBfFKwDjrpjqy/5bQ==,
+      }
+
+  "@fontsource/noto-sans-devanagari@5.3.2":
+    resolution:
+      {
+        integrity: sha512-+Xavw/t+nCMCdfY/SF0HSkObUjBK09I60fKTy4JMK8jEHKy1ihXJksO47qyiwN9ZH3JviQubvIKJCA3yfHiPHA==,
+      }
+
+  "@fontsource/plus-jakarta-sans@5.3.1":
+    resolution:
+      {
+        integrity: sha512-69CJHuzGRXTqjLASkPMomwWcv/DBC34jMnQulLyag+2hjfFtcCg8MwRcCgquIVRPx99AZq3rqvKBDOu8a/WCaQ==,
+      }
 
   "@humanfs/core@0.19.2":
     resolution:
@@ -1522,6 +1570,13 @@ packages:
         integrity: sha512-Kvp459HrV2FEJ1CAsi1Ku+MY3kasH19TFykTz2xWmMeq6bk2NU3XXvfJ+Q61m0xktWwt+1HSYf3JZsTms3aRJg==,
       }
 
+  cookie@1.1.1:
+    resolution:
+      {
+        integrity: sha512-ei8Aos7ja0weRpFzJnEA9UHJ/7XQmqglbRwnf2ATjcB9Wq874VKH9kfjjirM6UhU2/E5fFYadylyhFldcqSidQ==,
+      }
+    engines: { node: ">=18" }
+
   cross-spawn@7.1.2:
     resolution:
       {
@@ -1997,6 +2052,23 @@ packages:
         integrity: sha512-1X1NTtiJphryn/uLQz3whtY6jK3fTqoE3ohKs0tT+Ujr1W59oopxmoEh7Lu5p6vBaPbgoM0bzveAW4Qi5RyWDQ==,
       }
 
+  framer-motion@15.0.2:
+    resolution:
+      {
+        integrity: sha512-/yY8W6Fkgno4UreORp3I/DzVa2IBCjMWEZ4/c0QdYApKpsBaVY1eRRVbLMh1DviJsZvl/hCDCkrjMGXec2dgsw==,
+      }
+    peerDependencies:
+      react: ^18.0.0 || ^19.0.0
+      react-dom: ^18.0.0 || ^19.0.0
+      remix: ^3.1.0
+    peerDependenciesMeta:
+      react:
+        optional: true
+      react-dom:
+        optional: true
+      remix:
+        optional: true
+
   fsevents@2.3.3:
     resolution:
       {
@@ -2156,6 +2228,12 @@ packages:
       }
     engines: { node: ">=18" }
 
+  html-parse-stringify@4.0.1:
+    resolution:
+      {
+        integrity: sha512-0zHsZJrK7S3K2aucXWL6ycoYJ/iNtIcFHC/nYQgFklPtrv5LpJctIiSCroWZWeuoXvuyFdzp6KzjJQ+OT5MfFw==,
+      }
+
   http-proxy-agent@7.0.2:
     resolution:
       {
@@ -2169,6 +2247,18 @@ packages:
         integrity: sha512-vK9P5/iUfdl95AI+JVyUuIcVtd4ofvtrOr3HNtM2yxC9bnMbEdp3x01OhQNnjb8IJYi38VlTE3mBXwcfvywuSw==,
       }
     engines: { node: ">= 14" }
+
+  i18next@27.2.12:
+    resolution:
+      {
+        integrity: sha512-4jpNA4vesbGXIvhT4Y6DjdjhrqLFGIzFdFbg5KiOtkFk33dHRcllrfb5bJHLSK2ZSOFIhfqAYZtBZJ2MaEQrnw==,
+      }
+    engines: { node: ">=22" }
+    peerDependencies:
+      typescript: ^5 || ^6 || ^7
+    peerDependenciesMeta:
+      typescript:
+        optional: true
 
   iconv-lite@0.6.3:
     resolution:
@@ -2658,6 +2748,18 @@ packages:
         integrity: sha512-VgjWUsnnT6n+NUk6eZq77zeFdpW2LWDzP6zFGrCbHXiYNul5Dzqk2HHQ5uFH2DNW5Xbp8+jVzaeNt94ssEEl4w==,
       }
 
+  motion-dom@15.0.2:
+    resolution:
+      {
+        integrity: sha512-fFpgpfgrANJ7Xp+MY7USe//PCHPXMsWOq7udKFP0qhNLsv8+r/vTm3qTMQZL5NWKNtxBltDUNvIA2UZMFCql9g==,
+      }
+
+  motion-utils@15.0.0:
+    resolution:
+      {
+        integrity: sha512-n1UOgSR8ec3XouH9/QG9JCPYgnzzETEAYtbb1CzMHgm2n2hz+udAY30PzyecDOsSBd8Mh7ZdOq3VwyqQieAnFg==,
+      }
+
   ms@2.1.3:
     resolution:
       {
@@ -3036,6 +3138,23 @@ packages:
     peerDependencies:
       react: ^18.3.1
 
+  react-i18next@18.0.3:
+    resolution:
+      {
+        integrity: sha512-S84rtVuaKuiRtoCOspbGEaDlFjka+KvK/A5YCOr4LQ41XF3iJOrJ5rqQTD/jJHFVUf6X1i4ZMN5PGGgpz8NN6g==,
+      }
+    engines: { node: ">=22" }
+    peerDependencies:
+      "@types/react": "*"
+      i18next: ">= 27.0.1"
+      react: ">= 18.0.0"
+      typescript: ^5 || ^6 || ^7
+    peerDependenciesMeta:
+      "@types/react":
+        optional: true
+      typescript:
+        optional: true
+
   react-is@17.0.2:
     resolution:
       {
@@ -3048,6 +3167,32 @@ packages:
         integrity: sha512-z6F7K9bV85EfseRCp2bzrpyQ0Gkw1uLoCel9XBVWPg/TjRj94SkJzUTGfOa4bs7iJvBWtQG0Wq7wnI0syw3EBQ==,
       }
     engines: { node: ">=0.10.0" }
+
+  react-router-dom@7.18.7:
+    resolution:
+      {
+        integrity: sha512-EBWBKV1TjvScebAIvidowN0Bfh9Bg7p54IDBRVJkFXz0wBKTBblDNLxUvCewx/GdzTiC7VWV/MOjWqsLWEMygA==,
+      }
+    engines: { node: ">=20.0.0" }
+    peerDependencies:
+      react: ">=18"
+      react-dom: ">=18"
+
+  react-router@7.18.7:
+    resolution:
+      {
+        integrity: sha512-nXl672FFobymVY/Ywbo0DnlXV/+VXOB5pOslCeuVqoegwwL7sau2yASdyGoWHvPRxAoqUBrAiFZRdli4nT7Wow==,
+      }
+    engines: { node: ">=20.0.0" }
+    peerDependencies:
+      "@types/react": ">=18"
+      react: ">=18"
+      react-dom: ">=18"
+    peerDependenciesMeta:
+      "@types/react":
+        optional: true
+      react-dom:
+        optional: true
 
   react@18.3.1:
     resolution:
@@ -3192,6 +3337,12 @@ packages:
       }
     engines: { node: ">=10" }
     hasBin: true
+
+  set-cookie-parser@2.7.3:
+    resolution:
+      {
+        integrity: sha512-irZHtTqurLna57KQG/s+fzOwv/J6XSH4cs8M/vsrY3uCaQ3S6+QJguAH0WdN47SXlk82voMZ4naWMQf8fdEoIg==,
+      }
 
   set-function-length@1.2.2:
     resolution:
@@ -4036,6 +4187,14 @@ snapshots:
       "@eslint/core": 0.17.0
       levn: 0.4.1
 
+  "@fontsource/inter@5.3.2": {}
+
+  "@fontsource/jetbrains-mono@5.3.1": {}
+
+  "@fontsource/noto-sans-devanagari@5.3.2": {}
+
+  "@fontsource/plus-jakarta-sans@5.3.1": {}
+
   "@humanfs/core@0.19.2":
     dependencies:
       "@humanfs/types": 0.15.0
@@ -4591,6 +4750,8 @@ snapshots:
 
   convert-source-map@2.0.0: {}
 
+  cookie@1.1.1: {}
+
   cross-spawn@7.1.2:
     dependencies:
       path-key: 3.1.1
@@ -4967,6 +5128,14 @@ snapshots:
 
   fraction.js@5.3.4: {}
 
+  framer-motion@15.0.2(react-dom@18.3.1(react@18.3.1))(react@18.3.1):
+    dependencies:
+      motion-dom: 15.0.2
+      motion-utils: 15.0.0
+    optionalDependencies:
+      react: 18.3.1
+      react-dom: 18.3.1(react@18.3.1)
+
   fsevents@2.3.3:
     optional: true
 
@@ -5059,6 +5228,8 @@ snapshots:
     dependencies:
       whatwg-encoding: 3.1.1
 
+  html-parse-stringify@4.0.1: {}
+
   http-proxy-agent@7.0.2:
     dependencies:
       agent-base: 7.1.4
@@ -5072,6 +5243,10 @@ snapshots:
       debug: 4.4.3
     transitivePeerDependencies:
       - supports-color
+
+  i18next@27.2.12(typescript@5.6.3):
+    optionalDependencies:
+      typescript: 5.6.3
 
   iconv-lite@0.6.3:
     dependencies:
@@ -5346,6 +5521,12 @@ snapshots:
     dependencies:
       brace-expansion: 1.1.22
 
+  motion-dom@15.0.2:
+    dependencies:
+      motion-utils: 15.0.0
+
+  motion-utils@15.0.0: {}
+
   ms@2.1.3: {}
 
   mz@2.7.0:
@@ -5507,9 +5688,35 @@ snapshots:
       react: 18.3.1
       scheduler: 0.23.2
 
+  react-i18next@18.0.3(@types/react@18.3.32)(i18next@27.2.12(typescript@5.6.3))(react@18.3.1)(typescript@5.6.3):
+    dependencies:
+      html-parse-stringify: 4.0.1
+      i18next: 27.2.12(typescript@5.6.3)
+      react: 18.3.1
+    optionalDependencies:
+      "@types/react": 18.3.32
+      typescript: 5.6.3
+
   react-is@17.0.2: {}
 
   react-refresh@0.17.0: {}
+
+  react-router-dom@7.18.7(@types/react@18.3.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1):
+    dependencies:
+      react: 18.3.1
+      react-dom: 18.3.1(react@18.3.1)
+      react-router: 7.18.7(@types/react@18.3.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+    transitivePeerDependencies:
+      - "@types/react"
+
+  react-router@7.18.7(@types/react@18.3.32)(react-dom@18.3.1(react@18.3.1))(react@18.3.1):
+    dependencies:
+      cookie: 1.1.1
+      react: 18.3.1
+      set-cookie-parser: 2.7.3
+    optionalDependencies:
+      "@types/react": 18.3.32
+      react-dom: 18.3.1(react@18.3.1)
 
   react@18.3.1:
     dependencies:
@@ -5629,6 +5836,8 @@ snapshots:
   semver@6.3.2: {}
 
   semver@7.8.6: {}
+
+  set-cookie-parser@2.7.3: {}
 
   set-function-length@1.2.2:
     dependencies:
