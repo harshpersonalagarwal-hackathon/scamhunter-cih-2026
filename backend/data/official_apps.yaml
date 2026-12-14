@@ -1,0 +1,11 @@
+# Official app registry.
+# Add real entries only after verifying the Play Store package ID and running:
+#   apksigner verify --print-certs <verified.apk>
+# Do not invent real package IDs or signing certificate SHA-256 hashes.
+
+official_apps: []
+test_apps:
+- app_name: Fixture Bank
+  package_id: org.fixture.bankapp
+  cert_sha256: db9d76e743d36a33ed9a8305ec0073b9cb1186c5e871bc7692cd0bd660ae7f40
+  source: Synthetic fixture keystore A
