@@ -343,6 +343,7 @@ def normalize_for_matching(
     if not text:
         return ""
     s = _strip_latin_confusables_and_controls(text).lower()
+    s = re.sub(r"(?<=\d),(?=\d)", "", s)
     s = re.sub(r"\ba/c\b", " account ", s)
     s = re.sub(r"\b(don|won|can|shouldn|couldn|wouldn|didn)['’]t\b", r"\1t", s)
     s = _DOTTED_OBFUSCATION_RE.sub(

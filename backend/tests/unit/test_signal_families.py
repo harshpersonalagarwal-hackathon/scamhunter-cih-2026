@@ -164,13 +164,12 @@ def test_utility_threat_families_catch_hinglish_en_hi_mr(text: str) -> None:
         ),
         # 2. Society generator/light maintenance notice
         "Society notice: building light will remain off from 2pm to 4pm today for maintenance.",
-        # 3. Genuine Mahadiscom bill SMS
+        # 3. Genuine corporate power bill SMS
         (
-            "Your Mahadiscom electricity bill of Rs 1,240 for Dec is generated. "
-            "Pay by 28-12 at https://www.mahadiscom.in"
+            "Your MSEB bill of Rs 1,850 for Nov is ready. Pay before 15-01 at https://www.mahadiscom.in"
         ),
-        # 4. Genuine telecom recharge confirmation
-        "Dear customer, your Airtel recharge of Rs 299 is successful. Validity 28 days.",
+        # 4. Genuine broadband plan alert
+        "Dear subscriber, your JioFiber Rs 699 monthly plan has been renewed for 30 days.",
         # 5. Normal friend chat about power cut
         "Yaar aaj light chali gayi hai 10 minute se, inverter chal raha hai.",
         # 6. Genuine Marathi prepaid/meter reading confirmation
@@ -195,7 +194,7 @@ def test_utility_lookalike_maintenance_and_bills_do_not_trigger_threat_plus_call
         # 3. Hinglish galti se transfer, wapas bhejo
         (
             "Bhai galti se 4000 aapke account me transfer ho gaya hai, "
-            "please is UPI pe wapas bhejo loan@paytm."
+            "please is UPI pe wapas bhejo refund99@paytm."
         ),
         # 4. Hinglish mistake refund without @ handle ("is number pe")
         "Sir galatise aapke phone pe 3000 bhej diya, turant is number 9000000021 pe wapis bhejo.",
@@ -224,24 +223,24 @@ def test_ask_pay_and_money_back_catch_multilingual_tricks(text: str) -> None:
             "Salary of Rs 65,000 for Dec has been credited to your A/c XX4321. "
             "Available bal Rs 82,400."
         ),
-        # 2. Genuine UPI debit alert
+        # 2. Genuine bank debit alert
         (
-            "Rs 2,500 debited from A/c XX1234 on 14-12-26 to VPA swiggy@icici. "
-            "If not you, call helpline."
+            "Alert: Rs 1,450 debited from your savings account on 10-01 via VPA "
+            "metro@sbi. Call 1800112211 if unauthorized."
         ),
         # 3. Friend splitting dinner bill
         "Hey, dinner came to Rs 1200 total. Split Rs 600 on GPay whenever you get time!",
-        # 4. Society maintenance reminder
-        "Hi all, society maintenance of Rs 2,000 is due by 10th. Pay to the treasurer as usual.",
-        # 5. Official utility bill
-        "Your Mahadiscom bill of Rs 1,240 is due by 28-12. Pay at https://www.mahadiscom.in",
-        # 6. Normal LIC reminder
+        # 4. Apartment society maintenance reminder
         (
-            "Reminder: your LIC premium of Rs 4,210 is due on 20 Dec. "
-            "Pay via the LIC app or any branch."
+            "Residents: quarterly apartment water maintenance of Rs 3,000 is due by 15th "
+            "to society treasurer."
         ),
-        # 7. Hindi genuine package delivery
-        "आपका पैकेज आज डिलीवर हो गया है। धन्यवाद, इंडिया पोस्ट।",
+        # 5. Official utility bill
+        "Your Bescom bill of Rs 980 is generated. Pay on official app before 22nd.",
+        # 6. Normal insurance premium reminder
+        "Policy reminder: annual term premium of Rs 8,400 is due next week via official branch.",
+        # 7. Hindi genuine parcel delivery update
+        "आपका ऑनलाइन ऑर्डर आज शाम 4 बजे डिलीवर कर दिया गया है। धन्यवाद।",
         # 8. Hindi salary credit
         "आपके खाते में 45000 रुपये वेतन जमा हो गया है। धन्यवाद।",
     ],
@@ -250,3 +249,68 @@ def test_ask_pay_ignores_salary_debits_bill_splits_and_maintenance(text: str) ->
     hints = _hints(text)
     assert "ask.pay" not in hints, f"False alarm ask.pay on: {text}"
     assert "channel.anomaly" not in hints, f"False alarm channel.anomaly on: {text}"
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        # 1. English mom lost phone + new number + UPI
+        (
+            "Mummy my wallet and phone got stolen near metro, using friend's new number. "
+            "Please send 18000 urgently to helpdesk9@okaxis, don't tell dad yet."
+        ),
+        # 2. English friend stuck abroad without secrecy
+        (
+            "Hey bro I am stuck abroad at airport without my wallet. "
+            "Can you transfer 15000 to my friend's GPay right now?"
+        ),
+        # 3. English colleague emergency abroad + number
+        "Papa stuck in Dubai due to flight cancellation, phone broken, transfer 25000 on Paytm.",
+        # 4. Hinglish hospital + phone kharab + bhej + secrecy
+        (
+            "Didi main hospital me admit hoon, mera phone kharab ho gaya hai, "
+            "jaldi 12000 bhej do is naye number pe, ghar pe kisi ko mat batana."
+        ),
+        # 5. Hinglish stuck + naya number + bina secrecy
+        "Dost main accident me fasa hoon, ye naya number hai, turant 12000 paytm pe bhej.",
+        # 6. Hindi Devanagari stranded hospital + secrecy
+        (
+            "माँ मेरा फोन खराब हो गया है, यह नया नंबर है। "
+            "मैं अस्पताल में हूं, तुरंत 10000 रुपये भेज दो, परिवार को न बताएं।"
+        ),
+        # 7. Marathi Devanagari stuck abroad / new number
+        (
+            "आई माझा फोन हरवला, हा नवीन नंबर आहे. "
+            "मी विमानतळावर अडकलो आहे, तात्काळ 15000 रुपये यूपीआयवर पाठवा."
+        ),
+        # 8. Marathi friend hospital without secrecy
+        "मित्र हॉस्पिटलमध्ये दाखल आहे, तात्काळ 8000 रुपये पाठवा, मी उद्या परत देतो.",
+    ],
+)
+def test_claim_family_stranded_scams_catch_all_languages(text: str) -> None:
+    hints = _hints(text)
+    assert "claim.family" in hints, f"Missed claim.family on: {text}"
+    assert "ask.pay" in hints, f"Missed ask.pay on: {text}"
+    if any(w in text.lower() for w in ("mat batana", "न बताएं", "don't tell")):
+        assert "threat.secrecy" in hints, f"Missed threat.secrecy on: {text}"
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        # 1. Normal English family schedule chat
+        "Hey beta, tomorrow is second Saturday so the bank branch won't open until Monday.",
+        # 2. Normal Hindi family visit note
+        "पापा, कल बैंक की छुट्टी है इसलिए मैं सोमवार को चेक जमा कर आऊंगा।",
+        # 3. Family member reached airport safely
+        "Papa reached London airport safely, flight landed on time. Speak tomorrow.",
+        # 4. Visiting friend in hospital (no transfer ask)
+        "Bro, Rahul's uncle is admitted in city hospital, we are visiting at 5pm.",
+        # 5. Marathi normal family chat
+        "आई, मी संध्याकाळी ६ वाजता घरी येतोय, जेवायला काय केले आहे?",
+    ],
+)
+def test_claim_family_ignores_normal_family_chats(text: str) -> None:
+    hints = _hints(text)
+    assert "ask.pay" not in hints, f"False alarm ask.pay on: {text}"
+    assert not ({"claim.family", "ask.pay"} <= hints), f"False alarm pair on: {text}"

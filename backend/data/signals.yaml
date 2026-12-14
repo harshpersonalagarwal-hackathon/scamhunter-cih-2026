@@ -467,7 +467,9 @@ families:
           - "fine"
           - "penalty"
           - "शुल्क"
-          - "कर"
+          - "टैक्स"
+          - "आयकर"
+          - "जीएसटी"
           - "दंड"
         max_gap: 6
         ordered: false
@@ -526,7 +528,61 @@ families:
         not_near_gap: 8
     regexes:
       - "(?:mistake|accidentally|wrongly|galti(?:\\s+se)?|गलती(?:\\s+से)?|चुकून).{0,100}(?:return|send\\s+back|transfer\\s+back|wapas|वापस|परत)"
-      - "\\b(?:send|transfer|pay|bhejo|पाठवा|भेजें)\\b.{0,35}(?:rbi|safe|verification)\\s+(?:bank\\s+)?account\\b"
+      - "\\b(?:send|transfer|pay|bhejo|पाठवा|भेज\\w*)\\b.{0,35}(?:rbi|safe|verification)\\s+(?:bank\\s+)?account\\b"
+      - "\\b(?:send|transfer|bhejo|पाठवा|भेज\\w*)\\b.{0,22}\\b(?:rs\\s*)?[1-9]\\d{2,}\\b(?![^.!?\n]*(?:debited|credited|salary|dinner|lunch|split|bill|invoice|maintenance))"
+      - "\\b[1-9]\\d{2,}\\b.{0,38}(?:bhejo|पाठवा|भेज\\w*)"
+
+  - id: "claim.family"
+    kind: "claim"
+    title: "Claims a friend or family member is stranded, in hospital, or using a new number"
+    weight: 30
+    windows:
+      - a: ["lost", "broken", "kharab", "damaged", "stolen", "new", "changed", "naya", "naveen", "नया", "नवीन", "खो", "खराब", "हरवला"]
+        b: ["phone", "number", "mobile", "wallet", "passport", "फोन", "नंबर", "मोबाईल"]
+        max_gap: 3
+        ordered: false
+        same_sentence: true
+      - a: ["mom", "dad", "papa", "mummy", "beta", "bhai", "brother", "sister", "didi", "bro", "friend", "colleague", "sir", "माँ", "मम्मी", "पापा", "भाई", "बेटा", "दोस्त", "आई", "बाबा", "दादा", "मित्र"]
+        b: ["hospital", "admit", "admitted", "stuck", "stranded", "abroad", "airport", "accident", "emergency", "lost", "new number", "phone kharab", "wallet", "अस्पताल", "हॉस्पिटल", "अडकलो", "बाहरगावी", "नया नंबर", "नवीन नंबर", "फोन खराब", "हरवला"]
+        max_gap: 10
+        ordered: false
+        same_sentence: false
+      - a: ["hospital", "admitted", "stuck", "stranded", "abroad", "airport", "accident", "emergency", "अस्पताल", "हॉस्पिटल", "अडकलो"]
+        b: ["send", "transfer", "pay", "bhejo", "upi", "gpay", "phonepe", "paytm", "paise", "money", "rs", "रुपये", "पैसे", "पाठवा", "भेज", "भेजें"]
+        max_gap: 16
+        ordered: false
+        same_sentence: false
+    regexes:
+      - "\\b(?:lost\\s+my\\s+phone|phone\\s+(?:is\\s+)?(?:lost|broken|stolen|kharab)|this\\s+is\\s+my\\s+new\\s+number|stuck\\s+(?:at\\s+(?:the\\s+)?airport|abroad)|admitted\\s+in\\s+hospital)\\b"
+      - "(?:नया\\s+नंबर|फोन\\s+खराब|फोन\\s+हरवला|हॉस्पिटल\\S*|अस्पताल\\S*|विमानतळ\\S*|अडकलो|नवीन\\s+नंबर)"
+
+  - id: "threat.secrecy"
+    kind: "threat"
+    title: "Pressures secrecy or keeping an urgent call/transfer hidden from family"
+    weight: 25
+    keywords:
+      - "keep it secret"
+      - "keep secret"
+      - "video call on"
+      - "stay on video call"
+      - "will explain later"
+      - "वीडियो कॉल चालू"
+    windows:
+      - a: ["not", "dont", "mat", "न", "नका", "नको", "मत"]
+        b: ["tell", "share", "inform", "batao", "batana", "saanga", "बताएं", "बताओ", "सांगू"]
+        max_gap: 3
+        ordered: false
+        same_sentence: true
+      - a: ["kisi", "ghar", "family", "anyone", "pariwar", "परिवार", "घर", "घरी", "कुटुंबाला", "कोणालाही"]
+        b: ["mat batana", "mat batao", "न बताएं", "सांगू नका", "dont tell", "not tell"]
+        max_gap: 5
+        ordered: false
+        same_sentence: true
+    regexes:
+      - "\\b(?:ghar\\s+pe|kisi\\s+ko|family\\s+ko)\\b.{0,16}\\bmat\\s+bat(?:a|aa)n(?:a|e)\\b"
+      - "\\b(?:do\\s+not|dont|never)\\s+tell\\s+(?:anyone|family|your\\s+family)\\b"
+      - "(?:घरी|कुटुंबाला|कोणालाही).{0,18}(?:सांगू\\s+नका|नको)"
+      - "(?:परिवार|घर|किसी\\s+को).{0,18}(?:न\\s+बताएं|मत\\s+बता)"
 
   - id: "channel.anomaly"
     kind: "channel"
