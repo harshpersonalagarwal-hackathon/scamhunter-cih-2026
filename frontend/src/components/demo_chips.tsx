@@ -3,11 +3,31 @@ import { useTranslation } from "react-i18next";
 
 export interface DemoItem {
   name: string;
-  label_key: "demo_digital_arrest" | "demo_fake_kyc_link" | "demo_echallan_apk";
-  desc_key: "demo_digital_arrest_desc" | "demo_fake_kyc_desc" | "demo_echallan_desc";
+  label_key:
+    | "demo_digital_arrest"
+    | "demo_fake_kyc_link"
+    | "demo_echallan_apk"
+    | "demo_investment_chat"
+    | "demo_refund_upi_qr";
+  desc_key:
+    | "demo_digital_arrest_desc"
+    | "demo_fake_kyc_desc"
+    | "demo_echallan_desc"
+    | "demo_investment_chat_desc"
+    | "demo_refund_upi_qr_desc";
 }
 
-const RELEASE1_DEMOS: DemoItem[] = [
+const DEMO_ITEMS: DemoItem[] = [
+  {
+    name: "investment_chat",
+    label_key: "demo_investment_chat",
+    desc_key: "demo_investment_chat_desc",
+  },
+  {
+    name: "refund_upi_qr",
+    label_key: "demo_refund_upi_qr",
+    desc_key: "demo_refund_upi_qr_desc",
+  },
   {
     name: "digital_arrest",
     label_key: "demo_digital_arrest",
@@ -39,8 +59,8 @@ export function DemoChips({ disabled, on_select }: DemoChipsProps) {
         <Sparkles className="h-4 w-4 text-brand-700" strokeWidth={1.75} aria-hidden="true" />
         <span>{t("try_sample_label")}</span>
       </div>
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-        {RELEASE1_DEMOS.map((item) => (
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {DEMO_ITEMS.map((item) => (
           <button
             key={item.name}
             type="button"

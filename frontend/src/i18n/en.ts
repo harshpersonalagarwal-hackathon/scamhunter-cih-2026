@@ -19,16 +19,26 @@ export const EN_TRANSLATIONS = {
   char_count: "{{count}} / {{max}} chars",
   check_now: "Check now",
   checking_submitting: "Starting check...",
-  empty_input_error: "Add text or a link first",
+  empty_input_error: "Add text, a link, or an image first",
   over_limit_error: "Message exceeds 20,000 characters",
+
+  drop_zone_title: "Add screenshot, QR photo or APK (optional)",
+  drop_zone_hint: "Drop or choose PNG, JPEG, WebP, HEIC (up to 10 MB), or paste with Ctrl/Cmd+V",
+  drop_zone_choose: "Choose file",
+  drop_zone_remove: "Remove file",
+  drop_zone_empty_file_error: "Selected file is empty",
 
   try_sample_label: "Try a sample",
   demo_digital_arrest: "Digital arrest script",
   demo_fake_kyc_link: "Fake KYC link",
   demo_echallan_apk: "e-Challan SMS alert",
+  demo_investment_chat: "Investment chat shot",
+  demo_refund_upi_qr: "Refund UPI QR",
   demo_digital_arrest_desc: "Hindi CBI warrant intimidation script",
   demo_fake_kyc_desc: "Urgent bank KYC notice with lookalike link",
   demo_echallan_desc: "RTO e-Challan SMS using wrong -P header",
+  demo_investment_chat_desc: "Hinglish trading screenshot promising daily returns",
+  demo_refund_upi_qr_desc: "UPI payment QR disguised as cashback refund",
 
   waking_title: "Waking up server",
   waking_body:
