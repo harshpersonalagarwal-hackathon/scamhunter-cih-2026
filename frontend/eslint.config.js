@@ -26,5 +26,75 @@ export default tseslint.config(
       "react-refresh/only-export-components": ["warn", { allowConstantExport: true }],
     },
   },
+  {
+    files: ["src/**/*.{ts,tsx}"],
+    languageOptions: {
+      parserOptions: {
+        projectService: true,
+        tsconfigRootDir: import.meta.dirname,
+      },
+    },
+    rules: {
+      "@typescript-eslint/naming-convention": [
+        "error",
+        {
+          selector: "default",
+          format: ["snake_case"],
+          leadingUnderscore: "allow",
+        },
+        {
+          selector: "import",
+          format: ["snake_case", "PascalCase", "camelCase"],
+        },
+        {
+          selector: "variable",
+          types: ["function"],
+          filter: { regex: "^use[A-Z]", match: true },
+          format: ["camelCase"],
+        },
+        {
+          selector: "variable",
+          types: ["function"],
+          format: ["snake_case", "PascalCase"],
+        },
+        {
+          selector: "variable",
+          format: ["snake_case", "UPPER_CASE"],
+          leadingUnderscore: "allow",
+        },
+        {
+          selector: "function",
+          filter: { regex: "^use[A-Z]", match: true },
+          format: ["camelCase"],
+        },
+        {
+          selector: "function",
+          format: ["snake_case", "PascalCase"],
+        },
+        {
+          selector: "parameter",
+          format: ["snake_case"],
+          leadingUnderscore: "allow",
+        },
+        {
+          selector: "typeLike",
+          format: ["PascalCase"],
+        },
+        {
+          selector: "enumMember",
+          format: ["UPPER_CASE"],
+        },
+        {
+          selector: "objectLiteralProperty",
+          modifiers: ["requiresQuotes"],
+          format: null,
+        },
+        {
+          selector: "objectLiteralProperty",
+          format: ["snake_case", "UPPER_CASE"],
+        },
+      ],
+    },
+  },
   eslintConfigPrettier,
 );
