@@ -415,17 +415,18 @@ families:
     weight: 25
     negation_guard: true
     windows:
-      - a: ["call", "dial", "contact", "whatsapp", "telegram", "message", "officer", "helpline", "advisor", "adviser", "sampark", "sadh", "संपर्क", "कॉल", "साधा", "व्हाट्सएप"]
+      - a: ["call", "dial", "contact", "whatsapp", "telegram", "message", "officer", "helpline", "advisor", "adviser", "hr", "sampark", "sadh", "संपर्क", "कॉल", "साधा", "व्हाट्सएप", "टेलीग्राम", "व्हॉट्सअॅप"]
         b: ["telegram", "whatsapp", "t me", "wa me"]
-        max_gap: 4
+        max_gap: 6
         ordered: false
         same_sentence: true
     regexes:
-      - "\\b(?:call|dial|contact|whatsapp|telegram|message|officer|helpline|advisor|adviser|sampark|talk|speak|sadh)\\b.{0,35}(?:(?:\\+91[\\s-]?)?[6-9]\\d{9}|\\bphone[_ ]?\\d+\\b)"
+      - "\\b(?:call|dial|contact|whatsapp|telegram|message|officer|helpline|advisor|adviser|hr|sampark|talk|speak|sadh)\\b.{0,35}(?:(?:\\+91[\\s-]?)?[6-9]\\d{9}|\\bphone[_ ]?\\d+\\b)"
       - "(?:(?:\\+91[\\s-]?)?[6-9]\\d{9}|\\bphone[_ ]?\\d+\\b).{0,28}\\b(?:par|var|pe|ko|se|call|whatsapp|contact|sampark|baat|sadh)\\b"
       - "(?:(?:\\+91[\\s-]?)?[6-9]\\d{9}|\\bphone[_ ]?\\d+\\b).{0,28}(?:पर|वर|से).{0,15}(?:संपर्क|कॉल|बात|साधा)"
       - "(?:संपर्क|कॉल|अधिकारी|हेल्पलाइन).{0,24}(?:(?:\\+91[\\s-]?)?[6-9]\\d{9}|\\bphone[_ ]?\\d+\\b)"
-      - "(?:t\\.me/|wa\\.me/|\\b(?:telegram|whatsapp)\\s*(?:hr|id|handle|at|on)?\\s*@[a-z0-9_]{3,})"
+      - "(?:t\\.me/|wa\\.me/|\\b(?:telegram|whatsapp)\\b.{0,30}@[a-z0-9_]{3,}|@[a-z0-9_]{3,}.{0,25}\\b(?:telegram|whatsapp)\\b)"
+      - "\\b(?:contact|message|dm|apply|ping)\\b.{0,22}\\bhr\\b.{0,22}\\b(?:whatsapp|telegram)\\b"
 
   - id: "ask.pay"
     kind: "ask"
@@ -702,6 +703,51 @@ families:
         same_sentence: true
         not_near: ["beware", "advisory", "unregistered", "fraud", "scam", "alert"]
         not_near_gap: 8
+      - a:
+          - "part time"
+          - "work from home"
+          - "ghar baithe"
+          - "home based"
+          - "online job"
+          - "typing job"
+          - "review task"
+          - "review tasks"
+          - "trial task"
+          - "trial tasks"
+          - "prepaid task"
+          - "merchant task"
+          - "task"
+          - "tasks"
+          - "youtube"
+          - "rating"
+          - "पार्ट टाइम"
+          - "घर बैठे"
+          - "घरी बसून"
+          - "टास्क"
+        b:
+          - "earn"
+          - "salary"
+          - "payout"
+          - "income"
+          - "daily"
+          - "per day"
+          - "per task"
+          - "weekly"
+          - "bonus"
+          - "prepaid"
+          - "whatsapp"
+          - "telegram"
+          - "hr"
+          - "कमाएं"
+          - "कमाई"
+          - "वेतन"
+          - "पगार"
+          - "कमवा"
+        max_gap: 7
+        ordered: false
+        same_sentence: true
+        not_near: ["library", "campus", "university", "college", "official portal", "interview", "google meet"]
+        not_near_gap: 8
     regexes:
       - "\\b(?:won|winner|lucky\\s+draw|kbc\\s+lottery|without\\s+cibil|no\\s+cibil|instant\\s+loan)\\b"
       - "\\bcongratulations\\b.{0,28}\\b(?:won|winner|lottery|prize|lakh|crore|loan)\\b"
@@ -709,6 +755,9 @@ families:
       - "(?:लॉटरी|इनाम|बक्षीस|क्लेम|कर्ज).{0,35}(?:मंजूर|निकली|जीती|जिंकले|पास)"
       - "\\b[2-9]x\\b.{0,20}\\b(?:return|returns|gain|gains|profit|profits)\\b"
       - "\\b(?:100|200|300|500)%\\s*(?:return|returns|profit|profits|gain|gains)\\b"
+      - "\\b(?:earn|income|salary|payout|roz|daily)\\b.{0,30}\\b[1-9]\\d{2,}.{0,22}\\b(?:daily|per\\s+day|per\\s+task|per\\s+video|everyday|weekly|milenge)\\b"
+      - "\\blik(?:e|ing)\\b.{0,22}\\b(?:\\d+\\s+)?(?:youtube|instagram|video|videos)\\b"
+      - "(?:पार्ट\\s*टाइम|घर\\s*बैठे|घरी\\s*बसून|वीडियो\\s*लाइक).{0,45}(?:कमा|पगार|वेतन|टास्क|जॉब|नोकरी)"
 
   - id: "claim.authority"
     kind: "claim"
@@ -785,3 +834,6 @@ families:
     regexes:
       - "(?:mistake|accidentally|wrongly|galti(?:\\s+se)?|गलती(?:\\s+se)?|चुकून).{0,100}(?:[a-z0-9._-]+@(?:okaxis|okicici|oksbi|okhdfcbank|paytm|ybl|ibl|axl|upi|fbl|apl|icici|sbi|axisbank)|\\bupi[_ ]?\\d+\\b|(?:\\+91[\\s-]?)?[6-9]\\d{9}|\\bphone[_ ]?\\d+\\b|\\b(?:is|this|my)\\s+(?:number|upi)\\b)"
       - "(?:urgent(?:ly)?|turant|jaldi|loan|prize|lottery|reward|kyc|verification|customs|refund|parcel|clearance|transfer|send|bhejo|पाठवा|भेजें|वापस|परत).{0,45}(?:[a-z0-9._-]+@(?:okaxis|okicici|oksbi|okhdfcbank|paytm|ybl|ibl|axl|upi|fbl|apl|axisbank)|\\bupi[_ ]?\\d+\\b)"
+      - "(?:t\\.me/|wa\\.me/|\\b(?:telegram|whatsapp|hr|recruiter)\\b.{0,35}(?:@[a-z0-9_]{3,}|(?:\\+91[\\s-]?)?[6-9]\\d{9}|\\bphone[_ ]?\\d+\\b))"
+      - "(?:\\b(?:bank|kyc|sebi|rbi|police|cbi|customs|electricity|gas|sim|officer|advisor|अधिकारी)\\b.{0,45}(?:(?:\\+91[\\s-]?)?[6-9]\\d{9}|\\bphone[_ ]?\\d+\\b))"
+      - "(?:(?:\\+91[\\s-]?)?[6-9]\\d{9}|\\bphone[_ ]?\\d+\\b).{0,35}(?:अधिकारी|संपर्क|officer|advisor)"

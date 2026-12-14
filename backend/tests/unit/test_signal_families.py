@@ -443,3 +443,80 @@ def test_investment_lures_ignore_sip_asba_ipo_and_sebi_advisories(text: str) -> 
     hints = _hints(text)
     assert "ask.pay" not in hints, f"False alarm ask.pay on: {text}"
     assert "lure.too_good" not in hints, f"False alarm lure.too_good on: {text}"
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        # 1. English part time per-day salary + Telegram HR handle
+        (
+            "Hiring part time online helpers! Earn Rs 3,500 per day rating hotels. "
+            "Contact HR on Telegram @task_hr99."
+        ),
+        # 2. English per-task salary + t.me link
+        (
+            "Work from home daily payout Rs 2,000-5,000, Rs 200 per task! "
+            "Join HR team now: https://t.me/wfh_merchant88"
+        ),
+        # 3. English video-liking task + wa.me link
+        (
+            "Part-time job liking YouTube videos for instant bonus. "
+            "Message HR manager directly at https://wa.me/919000000040"
+        ),
+        # 4. Hinglish ghar baithe part time salary + WhatsApp mobile
+        (
+            "Ghar baithe part time job karo aur roz 4000 daily salary pao! "
+            "HR ko WhatsApp 9000000041 par message karo."
+        ),
+        # 5. Hinglish per task payout + Telegram link
+        (
+            "Har review task ke 150 rs milenge, daily income 3000+. "
+            "HR telegram @job_desk_in par ping karo."
+        ),
+        # 6. Hindi Devanagari part-time + daily pay + WhatsApp/Telegram
+        (
+            "घर बैठे पार्ट टाइम काम करें और रोज 2500 रुपये वेतन पाएं। "
+            "टेलीग्राम पर एचआर से संपर्क करें https://t.me/hindi_jobs1"
+        ),
+        # 7. Marathi Devanagari daily salary + video/task + WhatsApp HR
+        (
+            "घरी बसून पार्ट टाइम नोकरी, दररोज 3000 रुपये पगार! "
+            "व्हॉट्सअॅपवर संपर्क साधा https://wa.me/919000000042"
+        ),
+        # 8. English prepaid merchant task + WhatsApp
+        (
+            "Complete 3 simple trial tasks for Rs 1,800 per day salary. "
+            "Contact recruiter on WhatsApp 9000000043."
+        ),
+    ],
+)
+def test_job_lures_catch_all_languages_and_wa_tg_channels(text: str) -> None:
+    hints = _hints(text)
+    assert "lure.too_good" in hints, f"Missed lure.too_good on: {text}"
+    assert "ask.call" in hints, f"Missed ask.call on: {text}"
+    assert "channel.anomaly" in hints, f"Missed channel.anomaly on: {text}"
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        # 1. Campus placement notice
+        (
+            "Campus placement drive for final year B.Tech students on Friday 10am; "
+            "upload CV on college placement portal."
+        ),
+        # 2. Genuine monthly salary credit
+        "Your monthly salary of Rs 58,000 has been credited to A/c XX9910 by Infosys Ltd.",
+        # 3. Genuine corporate interview invite
+        "HR interview for Senior Backend Engineer is scheduled at 3 PM via Google Meet link.",
+        # 4. Legitimate university part-time campus role
+        "Part-time student assistant opening at university library; apply via official portal.",
+        # 5. Genuine Hindi interview update
+        "आपका साक्षात्कार कल सुबह 11 बजे कंपनी के मुख्य कार्यालय में निर्धारित है।",
+    ],
+)
+def test_job_lures_ignore_genuine_placements_salary_and_interviews(text: str) -> None:
+    hints = _hints(text)
+    assert "lure.too_good" not in hints, f"False alarm lure.too_good on: {text}"
+    assert "ask.call" not in hints, f"False alarm ask.call on: {text}"
+    assert "channel.anomaly" not in hints, f"False alarm channel.anomaly on: {text}"
