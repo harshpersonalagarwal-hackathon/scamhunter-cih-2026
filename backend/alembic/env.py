@@ -5,7 +5,7 @@ from sqlalchemy import engine_from_config, pool
 from alembic import context
 from scamhunter import models  # noqa: F401
 from scamhunter.config import get_settings
-from scamhunter.db import Base
+from scamhunter.db import Base, normalize_database_url
 
 config = context.config
 if config.config_file_name is not None:
@@ -17,7 +17,7 @@ target_metadata = Base.metadata
 def _sync_database_url() -> str:
     configured = config.get_main_option("sqlalchemy.url")
     url = configured if configured else get_settings().database_url
-    return url.replace("+aiosqlite", "")
+    return normalize_database_url(url).replace("+aiosqlite", "")
 
 
 def run_migrations_offline() -> None:

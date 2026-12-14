@@ -15,13 +15,24 @@ class Base(DeclarativeBase):
     pass
 
 
+def normalize_database_url(database_url: str) -> str:
+    """Normalize Neon/Render postgres URLs so SQLAlchemy uses the installed psycopg v3 driver."""
+    if database_url.startswith("postgres://"):
+        return "postgresql+psycopg://" + database_url.removeprefix("postgres://")
+    if database_url.startswith("postgresql://"):
+        return "postgresql+psycopg://" + database_url.removeprefix("postgresql://")
+    return database_url
+
+
 def build_engine(database_url: str) -> AsyncEngine:
+    normalized = normalize_database_url(database_url)
     connect_args: dict[str, object] = {}
-    if database_url.startswith("sqlite"):
+    if normalized.startswith("sqlite"):
         connect_args["check_same_thread"] = False
     return create_async_engine(
-        database_url,
+        normalized,
         pool_pre_ping=True,
+        pool_recycle=240,
         connect_args=connect_args,
     )
 
