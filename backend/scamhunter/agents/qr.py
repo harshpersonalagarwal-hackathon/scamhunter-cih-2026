@@ -119,19 +119,24 @@ def decode_qr_payloads(source: bytes | Path | PreprocessedImage) -> list[str]:
         if found:
             return found
 
-    # Upscale + sharpen + Otsu passes handle blurred (qr_05) and tiny 60px (qr_12) QR codes.
-    padded_gray = _add_quiet_border(gray, pad=16)
-    for scale in (3.0, 4.0):
-        up = cv2.resize(padded_gray, None, fx=scale, fy=scale, interpolation=cv2.INTER_CUBIC)
-        blur = cv2.GaussianBlur(up, (0, 0), 2.0)
-        sharp = cv2.addWeighted(up, 1.8, blur, -0.8, 0)
-        _, otsu = cv2.threshold(sharp, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
-        for candidate in (up, sharp, otsu, 255 - up):
-            for val in _decode_multi(detector, candidate):
-                if val not in found:
-                    found.append(val)
-            if found:
-                return found
+    # Upscale + sharpen + Otsu passes handle blurred (qr_05) and tiny 60px (qr_12) QR codes
+    # while skipping multi-megapixel phone screenshots that already failed 1x detection.
+    h, w = gray.shape[:2]
+    max_dim = max(h, w)
+    if max_dim <= 1000:
+        padded_gray = _add_quiet_border(gray, pad=16)
+        for target_scale in (3.0, 4.0):
+            scale = min(target_scale, 1600.0 / max_dim)
+            up = cv2.resize(padded_gray, None, fx=scale, fy=scale, interpolation=cv2.INTER_CUBIC)
+            blur = cv2.GaussianBlur(up, (0, 0), 2.0)
+            sharp = cv2.addWeighted(up, 1.8, blur, -0.8, 0)
+            _, otsu = cv2.threshold(sharp, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
+            for candidate in (up, sharp, otsu, 255 - up):
+                for val in _decode_multi(detector, candidate):
+                    if val not in found:
+                        found.append(val)
+                if found:
+                    return found
 
     return found
 

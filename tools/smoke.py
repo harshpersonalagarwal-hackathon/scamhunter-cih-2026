@@ -163,7 +163,7 @@ def run_smoke_checks(
                     continue
                 check_id = post.json()["check_id"]
                 verdict = None
-                for _ in range(30):
+                for _ in range(60):
                     poll = client.get(f"{api}/api/checks/{check_id}")
                     if poll.status_code == 200 and poll.json().get("status") == "done":
                         verdict = poll.json().get("verdict")

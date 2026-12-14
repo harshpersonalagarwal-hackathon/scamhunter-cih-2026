@@ -5,6 +5,8 @@ COPY --from=ghcr.io/astral-sh/uv:0.5 /uv /bin/uv
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     UV_NO_CACHE=1 \
+    MALLOC_ARENA_MAX=2 \
+    OMP_THREAD_LIMIT=1 \
     PATH="/app/backend/.venv/bin:$PATH" \
     PYTHONPATH="/app/backend"
 

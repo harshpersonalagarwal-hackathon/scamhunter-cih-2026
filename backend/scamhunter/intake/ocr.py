@@ -1,4 +1,5 @@
 import io
+import os
 import re
 import shutil
 import subprocess
@@ -18,8 +19,16 @@ register_heif_opener()
 log = get_logger(__name__)
 
 _REQUIRED_LANGS = ("eng", "hin", "mar")
-_MAX_OCR_DIM = 2400
+_MAX_OCR_DIM = 1800
 _MIN_READABLE_DIM = 16
+
+
+def _tesseract_env() -> dict[str, str]:
+    env = os.environ.copy()
+    env.setdefault("OMP_THREAD_LIMIT", "1")
+    return env
+
+
 _STATUS_BAR_TOKEN_RE = re.compile(r"^(?:\d{1,2}:\d{2}|[345]G|LTE|\d{1,3}%)$", re.IGNORECASE)
 _TIMESTAMP_ONLY_RE = re.compile(r"^\d{1,2}:\d{2}(?:\s*(?:AM|PM))?$", re.IGNORECASE)
 _ROTATE_RE = re.compile(r"Rotate:\s*(\d+)")
@@ -69,6 +78,7 @@ def check_tesseract_langs(
             capture_output=True,
             timeout=5.0,
             check=False,
+            env=_tesseract_env(),
         )
     except (subprocess.TimeoutExpired, OSError):
         return [], list(required)
@@ -91,6 +101,7 @@ def _detect_osd_rotation(png_bytes: bytes) -> int:
             capture_output=True,
             timeout=5.0,
             check=False,
+            env=_tesseract_env(),
         )
     except (subprocess.TimeoutExpired, OSError):
         return 0
@@ -320,6 +331,7 @@ def extract_text_from_image(
             capture_output=True,
             timeout=timeout_seconds,
             check=False,
+            env=_tesseract_env(),
         )
     except subprocess.TimeoutExpired:
         log.warning("ocr.timeout", timeout_seconds=timeout_seconds)
