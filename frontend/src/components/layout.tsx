@@ -76,7 +76,7 @@ export function Layout({ children }: LayoutProps) {
                     type="button"
                     onClick={() => handle_lang(item.code)}
                     aria-pressed={active}
-                    className={`min-h-[36px] min-w-[44px] rounded-lg px-2.5 text-sm font-semibold transition-colors ${
+                    className={`min-h-[36px] min-w-[44px] rounded-lg px-2.5 text-sm font-semibold ${
                       active ? "bg-brand-100 text-brand-900" : "text-muted hover:text-ink"
                     }`}
                   >
@@ -90,7 +90,7 @@ export function Layout({ children }: LayoutProps) {
               type="button"
               onClick={handle_theme_toggle}
               aria-label={theme === "dark" ? t("theme_toggle_light") : t("theme_toggle_dark")}
-              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-line bg-canvas text-ink transition-colors hover:border-brand-700"
+              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-line bg-canvas text-ink hover:border-brand-700"
             >
               {theme === "dark" ? (
                 <Sun className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />

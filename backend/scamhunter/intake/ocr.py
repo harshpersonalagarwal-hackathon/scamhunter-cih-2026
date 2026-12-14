@@ -6,6 +6,8 @@ import unicodedata
 from dataclasses import dataclass, field
 from pathlib import Path
 
+import cv2
+import numpy as np
 from PIL import Image, ImageOps, ImageStat
 from pillow_heif import register_heif_opener
 
@@ -110,6 +112,37 @@ def _to_png_bytes(img: Image.Image) -> bytes:
     buf = io.BytesIO()
     img.save(buf, format="PNG")
     return buf.getvalue()
+
+
+def _mask_verified_qr_regions(gray_png_bytes: bytes) -> bytes:
+    """White-out verified QR code polygons before OCR so grid modules do not emit noise text."""
+    arr = np.frombuffer(gray_png_bytes, dtype=np.uint8)
+    img = cv2.imdecode(arr, cv2.IMREAD_GRAYSCALE)
+    if img is None or img.size == 0:
+        return gray_png_bytes
+    detector = cv2.QRCodeDetector()
+    ok, infos, points, _ = detector.detectAndDecodeMulti(img)
+    if not ok or points is None or infos is None:
+        return gray_png_bytes
+    h, w = img.shape[:2]
+    masked = False
+    for idx, decoded in enumerate(infos):
+        if not decoded or not decoded.strip() or idx >= len(points):
+            continue
+        pts = points[idx]
+        xs = [float(pt[0]) for pt in pts]
+        ys = [float(pt[1]) for pt in pts]
+        pad = 24
+        x1 = max(0, int(min(xs)) - pad)
+        y1 = max(0, int(min(ys)) - pad)
+        x2 = min(w, int(max(xs)) + pad)
+        y2 = min(h, int(max(ys)) + pad)
+        cv2.rectangle(img, (x1, y1), (x2, y2), color=255, thickness=-1)
+        masked = True
+    if not masked:
+        return gray_png_bytes
+    ok_enc, buf = cv2.imencode(".png", img)
+    return buf.tobytes() if ok_enc else gray_png_bytes
 
 
 def preprocess_image(source: bytes | Path) -> PreprocessedImage:
@@ -279,10 +312,11 @@ def extract_text_from_image(
         )
 
     lang_arg = "+".join(active)
+    ocr_input = _mask_verified_qr_regions(prep.ocr_png_bytes)
     try:
         proc = subprocess.run(
             ["tesseract", "stdin", "stdout", "-l", lang_arg, "--psm", "6", "tsv"],
-            input=prep.ocr_png_bytes,
+            input=ocr_input,
             capture_output=True,
             timeout=timeout_seconds,
             check=False,

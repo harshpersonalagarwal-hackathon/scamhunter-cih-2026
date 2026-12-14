@@ -66,7 +66,7 @@ export function DemoChips({ disabled, on_select }: DemoChipsProps) {
             type="button"
             disabled={disabled}
             onClick={() => on_select(item.name)}
-            className="flex min-h-[44px] flex-col items-start justify-center rounded-2xl border border-line bg-surface px-4 py-3 text-left transition-colors hover:border-brand-700 hover:bg-brand-100 disabled:opacity-60"
+            className="flex min-h-[44px] flex-col items-start justify-center rounded-2xl border border-line bg-surface px-4 py-3 text-left hover:border-brand-700 hover:bg-brand-100 disabled:opacity-60"
           >
             <span className="text-sm font-semibold text-ink">{t(item.label_key)}</span>
             <span className="mt-0.5 text-xs text-muted">{t(item.desc_key)}</span>

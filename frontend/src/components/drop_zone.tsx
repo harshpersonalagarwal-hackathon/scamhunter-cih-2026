@@ -108,7 +108,7 @@ export function DropZone({
         onDragLeave={handle_drag_leave}
         onDrop={handle_drop}
         onPaste={handle_paste}
-        className={`rounded-xl border border-dashed p-3.5 transition-colors focus:border-brand-700 focus:outline-none ${
+        className={`rounded-xl border border-dashed p-3.5 focus:border-brand-700 focus:outline-none ${
           dragging ? "border-brand-700 bg-brand-100" : "border-line bg-canvas"
         }`}
       >
@@ -179,7 +179,7 @@ export function DropZone({
             </div>
             <label
               htmlFor={input_id}
-              className="inline-flex min-h-[44px] shrink-0 cursor-pointer items-center justify-center rounded-xl border border-line bg-surface px-4 py-2 text-sm font-semibold text-ink transition-colors hover:border-brand-700 hover:bg-brand-100"
+              className="inline-flex min-h-[44px] shrink-0 cursor-pointer items-center justify-center rounded-xl border border-line bg-surface px-4 py-2 text-sm font-semibold text-ink hover:border-brand-700 hover:bg-brand-100"
             >
               {t("drop_zone_choose")}
             </label>
