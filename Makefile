@@ -22,11 +22,11 @@ demo:
 	DEMO_MODE=1 TEST_MODE=1 $(MAKE) dev
 
 fmt:
-	cd backend && uv run ruff format . && uv run ruff check --fix .
+	cd backend && uv run ruff format . ../tools && uv run ruff check --fix . ../tools
 	cd frontend && pnpm fmt
 
 lint:
-	cd backend && uv run ruff check .
+	cd backend && uv run ruff check . ../tools
 	cd frontend && pnpm lint
 
 typecheck:

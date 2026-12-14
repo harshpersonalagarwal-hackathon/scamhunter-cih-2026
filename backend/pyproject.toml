@@ -20,6 +20,9 @@ dependencies = [
     "filetype>=1.2.0",
     "pyyaml>=6.0.2",
     "playwright>=1.49.0",
+    "pillow>=11.0.0",
+    "pillow-heif>=0.20.0",
+    "qrcode>=8.0",
 ]
 
 [dependency-groups]
@@ -53,12 +56,13 @@ select = ["E", "F", "I", "UP", "B", "SIM"]
 pythonVersion = "3.12"
 typeCheckingMode = "basic"
 include = ["scamhunter", "tests"]
+extraPaths = [".."]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
-pythonpath = ["."]
+pythonpath = [".", ".."]
 
 [tool.coverage.run]
 source = ["scamhunter"]
