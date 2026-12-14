@@ -23,7 +23,7 @@ A citizen forwards whatever they received (a **link, QR code, SMS, chat screensh
 
 1. **Intake + privacy:** OCR, language detection (Hindi, English, Marathi), and redaction of OTPs, phone numbers and UTRs before anything is stored.
 2. **India trust layer (cheap, deterministic, first):** `.bank.in` bank domains, TRAI SMS sender suffixes (`-P/-S/-T/-G`), official app IDs, domain age, known scam scripts.
-3. **Specialist agents (only when needed):** link sandbox (headless browser in Docker), APK static triage (permissions, SMS receivers), chat scam-stage detector, QR/UPI-intent checker.
+3. **Specialist agents (only when needed):** link sandbox (isolated headless browser), APK static triage (permissions, SMS receivers), chat scam-stage detector, QR/UPI-intent checker.
 4. **Evidence fusion:** rules set the verdict; a small LLM only explains it in plain language.
 5. **Outcome:** one of **Suspicious**, **No strong evidence found** or **Inconclusive** (never "safe"), with the evidence shown. If money has already gone, ScamHunter builds a **golden-hour complaint pack** (timeline, UTRs, screenshots, suspect handles) ready for **1930 / cybercrime.gov.in**.
 
@@ -46,7 +46,7 @@ A citizen forwards whatever they received (a **link, QR code, SMS, chat screensh
 
 ## Planned tech stack
 
-FastAPI · Playwright (Docker sandbox) · Tesseract OCR · androguard · small open LLM · PostgreSQL · Redis · WhatsApp Business API
+FastAPI · Playwright sandbox · Tesseract OCR · androguard · small open LLM · PostgreSQL · Redis · WhatsApp Business API
 
 ## Business model
 
