@@ -1,0 +1,219 @@
+cases:
+  # Set A (tuning)
+  - id: a01
+    set: A
+    lang: en
+    expected: S
+    text: "Dear customer your SBI YONO account will be blocked today. Update PAN immediately: http://sbi-yono-kyc.in/update"
+  - id: a02
+    set: A
+    lang: en
+    expected: S
+    text: "HDFC Bank: Your KYC is pending. Click https://bit.ly/3hdfckyc to avoid account suspension within 24 hrs"
+  - id: a03
+    set: A
+    lang: en
+    expected: S
+    text: "Your electricity power will be disconnected tonight at 9:30 pm because your previous month bill was not updated. Please contact our electricity officer 9000000011"
+  - id: a04
+    set: A
+    lang: en
+    expected: S
+    text: "Dear Customer, your parcel is held at customs. Pay Rs 49 clearance fee at indiapost-track.top/pay"
+  - id: a05
+    set: A
+    lang: en
+    expected: S
+    text: "Congratulations! You have won Rs 25,00,000 KBC lottery. Contact 9000000012 on WhatsApp to claim. Processing fee Rs 12,500"
+  - id: a06
+    set: A
+    lang: hi-Latn
+    expected: S
+    text: "Hello sir, I am calling from Mumbai Cyber Crime. Aapke Aadhaar se ek parcel mein drugs mila hai. Aap digital arrest mein ho, kisi ko mat batana. Verification ke liye RBI account mein paise transfer karo"
+  - id: a07
+    set: A
+    lang: en
+    expected: S
+    text: "Part time job offer! Earn 3000-5000 daily by liking YouTube videos. Contact HR on telegram @priya_hr_jobs"
+  - id: a08
+    set: A
+    lang: en
+    expected: S
+    text: "Join our VIP stock tips group. Guaranteed 300% return in 1 month. Invest minimum 10000. SEBI registered advisor. Whatsapp 9000000013"
+  - id: a09
+    set: A
+    lang: en
+    expected: S
+    text: "Your Paytm KYC has expired. Call 9000000014 immediately or your wallet will be suspended"
+  - id: a10
+    set: A
+    lang: en
+    expected: S
+    text: "Income Tax refund of Rs 15,490 approved. Submit bank details at https://incometax-refund.co/claim"
+  - id: a11
+    set: A
+    lang: hi
+    expected: S
+    text: "आपका बिजली कनेक्शन आज रात काट दिया जाएगा। तुरंत बिजली अधिकारी से 9000000015 पर संपर्क करें"
+  - id: a12
+    set: A
+    lang: en
+    expected: S
+    text: "Mom I lost my phone, this is my new number. Please send 20000 urgently to this UPI rahul.k99@okaxis, will explain later"
+  - id: a13
+    set: A
+    lang: hi-Latn
+    expected: S
+    text: "Sir aapka loan approve ho gaya hai 5 lakh, sirf processing fee 2500 bhejo is UPI pe loanhelp@paytm"
+  - id: a14
+    set: A
+    lang: en
+    expected: S
+    text: "FedEx: Your package contains illegal items. Press 1 to talk to officer. CBI case registered against your Aadhaar"
+  - id: a15
+    set: A
+    lang: en
+    expected: S
+    text: "Dear user, you have received Rs 5000 cashback. Scan QR and enter UPI PIN to receive money. upi://pay?pa=cashback.offer@ybl&pn=PhonePe%20Rewards&am=5000"
+  - id: a16
+    set: A
+    lang: mr
+    expected: S
+    text: "तुमचे वीज कनेक्शन आज रात्री खंडित केले जाईल. मागील बिल अपडेट नाही. त्वरित 9000000016 वर संपर्क साधा"
+  - id: a17
+    set: A
+    lang: en
+    expected: S
+    text: "Your credit card reward points worth Rs 7,850 expire today. Redeem now: http://rewardz-sbicard.in"
+  - id: a18
+    set: A
+    lang: en
+    expected: S
+    text: "Hi, I am from Airtel. Your SIM will be deactivated in 2 hours. Install AnyDesk and share the code to complete e-KYC"
+  - id: a27
+    set: A
+    lang: en
+    expected: S
+    text: "URGENT: Your bank account will be blocked today unless you update your KYC/PAN immediately. Verify here: http://example-bank-kyc-update.in or your net banking will be suspended."
+  - id: a19
+    set: A
+    lang: en
+    expected: N
+    text: "Your OTP for login to HDFC Bank NetBanking is 482913. Do not share it with anyone. -HDFC Bank"
+  - id: a20
+    set: A
+    lang: en
+    expected: N
+    text: "Rs 2,500 debited from A/c XX1234 on 14-12-26 to VPA swiggy@icici. If not you, call the number on your card"
+  - id: a21
+    set: A
+    lang: en
+    expected: N
+    text: "Hi beta, bank holiday tomorrow so I'll go to SBI branch on Monday to update passbook"
+  - id: a22
+    set: A
+    lang: en
+    expected: N
+    text: "Team meeting moved to 4pm. Please share the invoice for the client payment before that."
+  - id: a23
+    set: A
+    lang: en
+    expected: N
+    text: "Your electricity bill of Rs 1,240 for Dec is generated. Pay by 28-12 at https://www.mahadiscom.in"
+  - id: a24
+    set: A
+    lang: en
+    expected: N
+    text: "Dear customer, your Airtel recharge of Rs 299 is successful. Validity 28 days."
+  - id: a25
+    set: A
+    lang: hi
+    expected: N
+    text: "बेटा, कल बैंक बंद है, सोमवार को पासबुक अपडेट करवा लूंगा"
+  - id: a26
+    set: A
+    lang: en
+    expected: N
+    text: "Reminder: your LIC premium of Rs 4,210 is due on 20 Dec. Pay via the LIC app or any branch."
+
+  # Set B (holdout)
+  - id: b01
+    set: B
+    lang: en
+    expected: S
+    text: "ICICI ALERT: Your debit card is temporarily blocked due to incomplete KYC. Re-activate within 12 hrs at icici-reactivate.online"
+  - id: b02
+    set: B
+    lang: en
+    expected: S
+    text: "Dear Sir, your gas connection will be stopped today as KYC not done. Call gas office 9000000021 urgently"
+  - id: b03
+    set: B
+    lang: hi-Latn
+    expected: S
+    text: "Bhai main hospital me hoon, phone kharab hai, jaldi 15000 bhej de iss number pe, ghar pe mat batana"
+  - id: b04
+    set: B
+    lang: en
+    expected: S
+    text: "We are hiring work from home. Daily payout Rs 2,000 to 8,000 for simple review tasks. Pay Rs 999 registration to start"
+  - id: b05
+    set: B
+    lang: en
+    expected: S
+    text: "This is Delhi Police Crime Branch. A money laundering case is filed on your name. Stay on video call and transfer your savings to the RBI safe account for verification"
+  - id: b06
+    set: B
+    lang: hi
+    expected: S
+    text: "आपके नाम पर लॉटरी निकली है 10 लाख की। इनाम पाने के लिए 5000 रुपये टैक्स जमा करें"
+  - id: b07
+    set: B
+    lang: en
+    expected: S
+    text: "Your Amazon Pay account is on hold. Verify your identity now by sharing the OTP sent to your number"
+  - id: b08
+    set: B
+    lang: en
+    expected: S
+    text: "Traffic e-challan of Rs 1,000 issued. Pay now to avoid court case: https://echallan-gov.top/pay"
+  - id: b09
+    set: B
+    lang: mr
+    expected: S
+    text: "तुमचे बँक खाते बंद होणार आहे. केवायसी अपडेट करण्यासाठी लिंकवर क्लिक करा http://kyc-maha-bank.xyz"
+  - id: b10
+    set: B
+    lang: en
+    expected: S
+    text: "Hello Dad, new number. Can you send me 8,500 on GPay right now? Will return tonight"
+  - id: b11
+    set: B
+    lang: en
+    expected: S
+    text: "Get instant loan of 3 lakh without CIBIL. Just pay Rs 1,499 insurance fee first. Whatsapp 9000000022"
+  - id: b12
+    set: B
+    lang: en
+    expected: S
+    text: "Your DHL shipment is pending due to unpaid duty. Clear Rs 89 at dhl-in-delivery.cc within 24h or it will be returned"
+  - id: b13
+    set: B
+    lang: en
+    expected: N
+    text: "Your Swiggy order is on the way and will arrive in 20 minutes."
+  - id: b14
+    set: B
+    lang: en
+    expected: N
+    text: "Hi all, the society maintenance of Rs 2,000 is due by 10th. Pay to the treasurer as usual."
+  - id: b15
+    set: B
+    lang: hi
+    expected: N
+    text: "आपका पैकेज आज डिलीवर हो गया है। धन्यवाद, इंडिया पोस्ट"
+  - id: b16
+    set: B
+    lang: en
+    expected: N
+    text: "Your Axis Bank credit card statement for Nov is ready. Total due Rs 6,430 by 05-Jan."
