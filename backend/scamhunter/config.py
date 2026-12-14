@@ -41,6 +41,7 @@ class Settings(BaseSettings):
     max_apk_mb: int = 50
     max_image_mb: int = 10
     max_text_chars: int = Field(default=20000, ge=1)
+    ocr_timeout_seconds: float = 15.0
     upload_retention_hours: int = 24
     dedupe_window_seconds: int = 600
     rule_threshold_suspicious: int = 60
