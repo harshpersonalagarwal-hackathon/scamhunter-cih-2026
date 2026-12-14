@@ -11,9 +11,9 @@
   --verdict-suspicious-bg: #fef2f2;
   --verdict-suspicious-border: #fecaca;
 
-  --verdict-no-evidence-fg: #166534;
-  --verdict-no-evidence-bg: #f0fdf4;
-  --verdict-no-evidence-border: #bbf7d0;
+  --verdict-no-evidence-fg: #334155;
+  --verdict-no-evidence-bg: #f8fafc;
+  --verdict-no-evidence-border: #cbd5e1;
 
   --verdict-inconclusive-fg: #b45309;
   --verdict-inconclusive-bg: #fffbeb;
@@ -40,9 +40,9 @@
   --verdict-suspicious-bg: #2a1212;
   --verdict-suspicious-border: #7f1d1d;
 
-  --verdict-no-evidence-fg: #86efac;
-  --verdict-no-evidence-bg: #0f2418;
-  --verdict-no-evidence-border: #14532d;
+  --verdict-no-evidence-fg: #cbd5e1;
+  --verdict-no-evidence-bg: #182026;
+  --verdict-no-evidence-border: #334155;
 
   --verdict-inconclusive-fg: #fcd34d;
   --verdict-inconclusive-bg: #2a2010;

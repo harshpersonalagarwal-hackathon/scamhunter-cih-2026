@@ -121,16 +121,29 @@ describe("Release 2 DropZone and media uploads", () => {
     expect(body.get("file")).toBe(qr_file);
   });
 
-  it("ui_15 keeps complete i18n keys across en, hi, mr without the word safe", () => {
+  it("ui_15 keeps complete i18n keys across en, hi, mr without positive safety claims", () => {
     const en_keys = Object.keys(EN_TRANSLATIONS).sort();
     expect(Object.keys(HI_TRANSLATIONS).sort()).toEqual(en_keys);
     expect(Object.keys(MR_TRANSLATIONS).sort()).toEqual(en_keys);
 
+    const allowed_disclaimers = [
+      "this does not mean it is safe",
+      "मतलब यह नहीं है कि यह सुरक्षित है",
+      "ते सुरक्षित आहे असे नाही",
+    ];
     for (const bundle of [EN_TRANSLATIONS, HI_TRANSLATIONS, MR_TRANSLATIONS]) {
       for (const value of Object.values(bundle)) {
         expect(value.trim().length).toBeGreaterThan(0);
-        expect(value.toLowerCase()).not.toContain("safe");
+        let cleaned = value.toLowerCase();
+        for (const phrase of allowed_disclaimers) {
+          cleaned = cleaned.replaceAll(phrase, "");
+        }
+        expect(cleaned).not.toMatch(/\bsafe\b/i);
+        expect(cleaned).not.toContain("सुरक्षित");
       }
     }
+    expect(EN_TRANSLATIONS.verdict_clear_caution).toContain("This does not mean it is safe.");
+    expect(HI_TRANSLATIONS.verdict_clear_caution).toContain("यह नहीं है कि यह सुरक्षित है");
+    expect(MR_TRANSLATIONS.verdict_clear_caution).toContain("सुरक्षित आहे असे नाही");
   });
 });

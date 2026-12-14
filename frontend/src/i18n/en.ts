@@ -57,7 +57,8 @@ export const EN_TRANSLATIONS = {
   fallback_polling_note: "Live stream paused; checking status automatically.",
 
   verdict_suspicious_title: "Warning signs found",
-  verdict_clear_title: "No strong scam signs found",
+  verdict_clear_title: "No strong signs of a scam",
+  verdict_clear_caution: "We found no strong signs of a scam. This does not mean it is safe.",
   verdict_inconclusive_title: "Could not finish checking",
   verdict_score_label: "Signal score: {{score}} / 100",
   verdict_cached_badge: "Cached recent check",

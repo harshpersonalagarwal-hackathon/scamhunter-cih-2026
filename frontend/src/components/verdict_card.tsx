@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { HelpCircle, ShieldAlert, ShieldCheck } from "lucide-react";
+import { HelpCircle, Info, ShieldAlert } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import type { Verdict } from "../api/types";
@@ -26,9 +26,7 @@ export function VerdictCard({ verdict, score, summary, cached }: VerdictCardProp
         ? {
             container: "border-verdict-clear-border bg-verdict-clear-bg text-verdict-clear-fg",
             title: t("verdict_clear_title"),
-            icon: (
-              <ShieldCheck className="h-7 w-7 shrink-0" strokeWidth={1.75} aria-hidden="true" />
-            ),
+            icon: <Info className="h-7 w-7 shrink-0" strokeWidth={1.75} aria-hidden="true" />,
           }
         : {
             container:
@@ -36,6 +34,11 @@ export function VerdictCard({ verdict, score, summary, cached }: VerdictCardProp
             title: t("verdict_inconclusive_title"),
             icon: <HelpCircle className="h-7 w-7 shrink-0" strokeWidth={1.75} aria-hidden="true" />,
           };
+
+  const show_clear_caution =
+    verdict === "NO_STRONG_EVIDENCE" &&
+    !summary.toLowerCase().includes("does not mean it is safe") &&
+    !summary.includes("सुरक्षित");
 
   return (
     <motion.section
@@ -68,7 +71,12 @@ export function VerdictCard({ verdict, score, summary, cached }: VerdictCardProp
         </div>
       </div>
 
-      <p className="mt-4 text-base font-medium leading-relaxed text-ink">{summary}</p>
+      <p className="mt-4 text-base font-medium leading-relaxed text-ink">
+        {show_clear_caution ? t("verdict_clear_caution") : summary}
+      </p>
+      {show_clear_caution && summary && summary !== t("verdict_clear_caution") && (
+        <p className="mt-2 text-sm text-muted">{summary}</p>
+      )}
     </motion.section>
   );
 }
