@@ -1,4 +1,4 @@
-# ScamHunter — golden-hour scam investigator
+# ScamHunter: golden-hour scam investigator
 
 > Forward anything suspicious. Get a verdict with proof in seconds. If money already left, get a complaint pack ready for 1930.
 
@@ -10,7 +10,7 @@ Team **MADHYANTRA** · Central India Hackathon 4.0 (CIH 2026-27) · AI & Cogniti
 
 ## The problem
 
-India reported about **₹22,495 crore** lost to cyber fraud in 2025 across **28.15 lakh** complaints, and around **76%** of the money went to investment scams (MHA / NCRP data). Today's defences — telecom link blocking, on-phone spam detection, DoT's Fraud Risk Indicator, the bank-verified payee name in UPI — are good at stopping *known bad links and numbers*. They miss what actually drains money now:
+India reported about **₹22,495 crore** lost to cyber fraud in 2025 across **28.15 lakh** complaints, and around **76%** of the money went to investment scams (MHA / NCRP data). Today's defences (telecom link blocking, on-phone spam detection, DoT's Fraud Risk Indicator, the bank-verified payee name in UPI) are good at stopping *known bad links and numbers*. They miss what actually drains money now:
 
 - fake trading and task groups inside WhatsApp / Telegram chats,
 - "RTO e-Challan" and "KYC update" **APK files** that steal SMS and OTPs,
@@ -19,13 +19,13 @@ India reported about **₹22,495 crore** lost to cyber fraud in 2025 across **28
 
 ## What ScamHunter does
 
-A citizen forwards whatever they received — a **link, QR code, SMS, chat screenshot, APK or call transcript** — to the ScamHunter WhatsApp bot or web app.
+A citizen forwards whatever they received (a **link, QR code, SMS, chat screenshot, APK or call transcript**) to the ScamHunter WhatsApp bot or web app.
 
-1. **Intake + privacy** — OCR, language detection (Hindi, English, Marathi), and redaction of OTPs, phone numbers and UTRs before anything is stored.
-2. **India trust layer (cheap, deterministic, first)** — `.bank.in` bank domains, TRAI SMS sender suffixes (`-P/-S/-T/-G`), official app IDs, domain age, known scam scripts.
-3. **Specialist agents (only when needed)** — link sandbox (headless browser in Docker), APK static triage (permissions, SMS receivers), chat scam-stage detector, QR/UPI-intent checker.
-4. **Evidence fusion** — rules set the verdict; a small LLM only explains it in plain language.
-5. **Outcome** — one of **Suspicious**, **No strong evidence found** or **Inconclusive** (never "safe"), with the evidence shown. If money has already gone, ScamHunter builds a **golden-hour complaint pack** (timeline, UTRs, screenshots, suspect handles) ready for **1930 / cybercrime.gov.in**.
+1. **Intake + privacy:** OCR, language detection (Hindi, English, Marathi), and redaction of OTPs, phone numbers and UTRs before anything is stored.
+2. **India trust layer (cheap, deterministic, first):** `.bank.in` bank domains, TRAI SMS sender suffixes (`-P/-S/-T/-G`), official app IDs, domain age, known scam scripts.
+3. **Specialist agents (only when needed):** link sandbox (headless browser in Docker), APK static triage (permissions, SMS receivers), chat scam-stage detector, QR/UPI-intent checker.
+4. **Evidence fusion:** rules set the verdict; a small LLM only explains it in plain language.
+5. **Outcome:** one of **Suspicious**, **No strong evidence found** or **Inconclusive** (never "safe"), with the evidence shown. If money has already gone, ScamHunter builds a **golden-hour complaint pack** (timeline, UTRs, screenshots, suspect handles) ready for **1930 / cybercrime.gov.in**.
 
 ## Why it is different
 
@@ -35,7 +35,7 @@ A citizen forwards whatever they received — a **link, QR code, SMS, chat scree
 | India-specific trust anchors | Partial | ✓ `.bank.in`, TRAI suffixes, official app IDs |
 | Explains *why* with evidence | Rarely | ✓ Every verdict |
 | Helps after money is lost | No | ✓ Complaint pack in minutes |
-| Safe against prompt injection from scam pages | — | ✓ Suspect content is data, never instructions |
+| Safe against prompt injection from scam pages | ✗ | ✓ Suspect content is data, never instructions |
 
 ## Design principles
 
@@ -56,7 +56,7 @@ Free for citizens. Paid by **cyber cells** (campaign clustering dashboard, yearl
 
 | Path | What it is |
 |---|---|
-| `index.html` | Live architecture (GitHub Pages home page) — press Play to watch a scam flow through the system |
+| `index.html` | Live architecture (GitHub Pages home page). Press Play to watch a scam flow through the system |
 | `overview.html` | Scenario overview page |
 | `docs/architecture-live.html` | Playable architecture diagram |
 | `docs/architecture-overview.html` | Simpler animated overview with scam scenarios |
