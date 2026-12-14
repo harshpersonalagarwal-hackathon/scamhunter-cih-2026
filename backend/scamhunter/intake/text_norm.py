@@ -209,6 +209,16 @@ _TEXT_CONFUSABLE_MAP: dict[str, str] = {
     "χ": "x",
     "ν": "v",
     "κ": "k",
+    "०": "0",
+    "१": "1",
+    "२": "2",
+    "३": "3",
+    "४": "4",
+    "५": "5",
+    "६": "6",
+    "७": "7",
+    "८": "8",
+    "९": "9",
     "\u00a0": " ",
 }
 
@@ -239,8 +249,8 @@ _KNOWN_UPI_DOMAINS = frozenset(
     }
 )
 _LEET_DIGIT_MAP = str.maketrans({"0": "o", "1": "i", "3": "e", "4": "a", "5": "s", "7": "t"})
-_REPEATED_CHAR_RE = re.compile(r"([a-z\u0900-\u097f])\1{2,}")
-_MATCH_TOKEN_RE = re.compile(r"[a-z0-9]+|[\u0900-\u097f]+")
+_REPEATED_CHAR_RE = re.compile(r"([a-z\u0900-\u0963\u0971-\u097f])\1{2,}")
+_MATCH_TOKEN_RE = re.compile(r"[a-z0-9]+|[\u0900-\u0963\u0971-\u097f]+")
 _SPELLING_CACHE: dict[Path, tuple[int, dict[str, str]]] = {}
 
 
@@ -364,11 +374,15 @@ def normalize_for_matching(
     )
     s = _undo_leetspeak(s)
     s = re.sub(r"\s+", " ", s).strip()
-    s = re.sub(r"[a-z\u0900-\u097f]+", lambda m: _collapse_repeated_chars(m.group(0)), s)
+    s = re.sub(
+        r"[a-z\u0900-\u0963\u0971-\u097f]+",
+        lambda m: _collapse_repeated_chars(m.group(0)),
+        s,
+    )
     smap = load_spelling_map() if spelling_map is None else spelling_map
     if smap:
         s = re.sub(
-            r"[a-z0-9\u0900-\u097f]+",
+            r"[a-z0-9\u0900-\u0963\u0971-\u097f]+",
             lambda m: smap.get(m.group(0), m.group(0)),
             s,
         )

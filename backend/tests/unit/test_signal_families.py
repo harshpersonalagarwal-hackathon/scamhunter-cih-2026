@@ -374,3 +374,72 @@ def test_fee_before_receiving_ignores_normal_epf_refund_emi_and_college_fees(tex
     hints = _hints(text)
     assert not ({"lure.too_good", "ask.pay"} <= hints), f"False alarm lure+pay on: {text}"
     assert "ask.pay" not in hints, f"Unexpected ask.pay on: {text}"
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        # 1. English guaranteed returns + Nx gains + institutional account
+        (
+            "Exclusive VIP institutional trading account! "
+            "Guaranteed 3x returns in 15 days, transfer Rs 25,000 today."
+        ),
+        # 2. English IPO allotment quota + SEBI-approved claim + transfer
+        (
+            "Confirmed IPO allotment under SEBI-approved institutional quota. "
+            "Transfer minimum Rs 50,000 to institutional account."
+        ),
+        # 3. English daily assured profit + SEBI registered + WhatsApp
+        (
+            "SEBI-registered analyst VIP stock group offers guaranteed 200% monthly profit. "
+            "Invest Rs 10,000 via WhatsApp 9000000030."
+        ),
+        # 4. Hinglish guaranteed profit + VIP group + invest karo
+        (
+            "Hamare VIP trading group me daily guaranteed profit milta hai, "
+            "paisa double karne ke liye 15000 invest karo."
+        ),
+        # 5. Hinglish IPO allotment + SEBI + transfer
+        (
+            "100% guarantee IPO allotment ke liye SEBI registered institutional account me "
+            "20000 transfer karo."
+        ),
+        # 6. Hindi Devanagari VIP stock + guaranteed return + deposit
+        (
+            "वीआईपी स्टॉक ग्रुप से जुड़ें और रोजाना गारंटी मुनाफा और 5x रिटर्न पाएं। "
+            "शुरू करने के लिए 10000 रुपये जमा करें।"
+        ),
+        # 7. Hindi Devanagari SEBI-approved IPO claim + withdrawal tax
+        ("सेबी स्वीकृत इंस्टीट्यूशनल अकाउंट में आईपीओ पक्का अलॉटमेंट मिलेगा, निकासी के लिए 15% टैक्स शुल्क भरें।"),
+        # 8. Marathi Devanagari VIP trading + guaranteed return + transfer
+        ("व्हीआयपी ट्रेडिंग ग्रुपमध्ये दररोज खात्रीशीर दुप्पट नफा मिळवा. इंस्टीट्यूशनल खात्यावर 20000 रुपये पाठवा."),
+    ],
+)
+def test_investment_lures_catch_all_languages(text: str) -> None:
+    hints = _hints(text)
+    assert "lure.too_good" in hints, f"Missed lure.too_good on: {text}"
+    assert "ask.pay" in hints or "ask.call" in hints, f"Missed pay/call on: {text}"
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        # 1. Mutual fund SIP debit SMS
+        "Mutual fund SIP of Rs 5,000 has been debited from A/c XX8811 for Nifty 50 Index Fund.",
+        # 2. Genuine ASBA IPO allotment status message
+        "Your ASBA IPO application 99201 has been submitted to NSE. Check allotment on registrar.",
+        # 3. Genuine SEBI investor awareness SMS
+        (
+            "SEBI Advisory: Beware of unregistered stock tips promising assured returns; "
+            "verify advisor registration."
+        ),
+        # 4. Normal market close update
+        "Sensex gained 1.1% today led by banking and IT stocks; RBI policy tomorrow.",
+        # 5. Genuine Hindi mutual fund statement
+        "आपका मासिक एसआईपी निवेश 3000 रुपये सफलतापूर्वक पूरा हो गया है। धन्यवाद।",
+    ],
+)
+def test_investment_lures_ignore_sip_asba_ipo_and_sebi_advisories(text: str) -> None:
+    hints = _hints(text)
+    assert "ask.pay" not in hints, f"False alarm ask.pay on: {text}"
+    assert "lure.too_good" not in hints, f"False alarm lure.too_good on: {text}"
