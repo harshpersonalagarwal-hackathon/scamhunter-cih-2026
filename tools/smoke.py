@@ -1,4 +1,5 @@
 import argparse
+import re
 import sys
 import time
 from dataclasses import dataclass
@@ -77,7 +78,27 @@ def run_smoke_checks(
         try:
             app_resp = client.get(app)
             app_ok = app_resp.status_code == 200 and 'id="root"' in app_resp.text
-            results.append(("DEP-01 app shell", app_ok, f"HTTP {app_resp.status_code}"))
+            api_host = urlsplit(api).netloc
+            if app_ok and api_host:
+                js_match = re.search(r'src="([^"]+\.js)"', app_resp.text)
+                if js_match:
+                    js_url = urljoin(app, js_match.group(1))
+                    js_body = client.get(js_url).text
+                    if api_host not in js_body:
+                        app_ok = False
+                        results.append(
+                            (
+                                "DEP-01 app shell",
+                                False,
+                                f"Missing VITE_API_BASE ({api_host}) in built JS",
+                            )
+                        )
+                    else:
+                        results.append(("DEP-01 app shell", True, f"HTTP {app_resp.status_code}"))
+                else:
+                    results.append(("DEP-01 app shell", False, "No module script in index.html"))
+            else:
+                results.append(("DEP-01 app shell", app_ok, f"HTTP {app_resp.status_code}"))
         except httpx.HTTPError as exc:
             results.append(("DEP-01 app shell", False, str(exc)))
 

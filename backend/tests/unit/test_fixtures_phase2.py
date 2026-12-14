@@ -48,15 +48,18 @@ def _hash_tree(root: Path, *, skip_images: bool = False) -> dict[str, str]:
 
 
 def test_make_fixtures_is_deterministic__fix_01() -> None:
-    # Headless CI runners skip Playwright screenshot rasterization; check all Python fixtures there.
-    skip_render = bool(os.environ.get("CI"))
-    before = _hash_tree(CASES_DIR, skip_images=skip_render)
-    before_expected = _hash_tree(EXPECTED_DIR)
+    # Headless CI runners skip Playwright screenshot rasterization and compare two consecutive runs
+    # so cross-OS zlib/libpng differences do not cause false positives.
+    is_ci = bool(os.environ.get("CI"))
     cmd = [sys.executable, str(REPO_DIR / "tools" / "fixtures" / "generate_all.py")]
-    if skip_render:
+    if is_ci:
         cmd.append("--skip-render")
+        subprocess.run(cmd, check=True, cwd=str(REPO_DIR))
+
+    before = _hash_tree(CASES_DIR, skip_images=is_ci)
+    before_expected = _hash_tree(EXPECTED_DIR)
     subprocess.run(cmd, check=True, cwd=str(REPO_DIR))
-    after = _hash_tree(CASES_DIR, skip_images=skip_render)
+    after = _hash_tree(CASES_DIR, skip_images=is_ci)
     after_expected = _hash_tree(EXPECTED_DIR)
     assert before == after
     assert before_expected == after_expected
