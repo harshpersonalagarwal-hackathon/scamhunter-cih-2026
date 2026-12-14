@@ -56,6 +56,9 @@ categories:
       - "enter your pin to get"
       - "स्क्रीन शेयर"
       - "ओटीपी बताएं"
+    regexes:
+      - "(?<!do not )(?<!never )\\bsharing\\s+(?:the\\s+|your\\s+)?otp\\b"
+      - "(?<!do not )(?<!never )\\bshare\\s+(?:the\\s+|your\\s+)?otp\\s+to\\b"
 
   - id: "kyc_expiry"
     rule_hint: "phrase.kyc_expiry"
@@ -118,6 +121,9 @@ categories:
       - "9:30 pm"
       - "9:30 बजे"
       - "9:30 वाजता"
+    regexes:
+      - "(?:बिजली|वीज).{0,35}(?:काट\\s+द(?:ी|या)|काटा\\s+जाएगा|खंडित|बंद\\s+(?:होणार|किया\\s+जाएगा))"
+      - "\\b(?:electricity|power|gas|water)\\b.{0,30}\\b(?:disconnected|cut\\s*off|will\\s+be\\s+stopped)\\b"
 
   - id: "customs_parcel"
     rule_hint: "phrase.customs_parcel"
@@ -199,6 +205,9 @@ categories:
       - "earn rs"
       - "earn ₹"
       - "earn daily"
+    regexes:
+      - "\\blik(?:e|ing)\\s+(?:\\d+\\s+)?(?:youtube\\s+|instagram\\s+|video\\s+)?videos?\\b"
+      - "\\bearn\\b.{0,24}\\b(?:rs\\.?|inr|₹|\\d{3,})\\b.{0,24}\\b(?:daily|per\\s+day|everyday)\\b"
 
   - id: "prize_lottery"
     rule_hint: "phrase.prize_lottery"
@@ -271,6 +280,35 @@ categories:
       - "15 मिनट में"
       - "अभी जॉइन करें"
       - "disconnected tonight"
+    regexes:
+      - "\\burgent(?:ly)?\\b"
+      - "\\bimmediately\\b"
+      - "\\bwithin\\s+\\d+\\s*(?:h|hr|hrs|hour|hours|m|min|mins|minute|minutes|days?)\\b"
+      - "\\bin\\s+\\d+\\s*(?:h|hr|hrs|hour|hours|m|min|mins|minute|minutes)\\b"
+      - "\\b(?:blocked|suspended|closed|deactivated|disconnected|stopped|expire|expires|expired|freeze|frozen|locked)\\s+today\\b"
+      - "\\btoday\\s+(?:unless|to avoid|or your|before|by)\\b"
+      - "\\btonight\\b"
+      - "\\bpress\\s+[0-9]\\b"
+      - "(?:त्वरित|तुरंत|तात्काळ|लगेच|ताबडतोब)"
+      - "\\b(?:jaldi(?:\\s+karo)?|abhi\\s+ke\\s+abhi|turant)\\b"
+      - "\\b(?:ghar|kisi|family|pariwar|koi)\\b.{0,18}\\bmat\\s+bat(?:a|aa)n(?:a|e)\\b"
+
+  - id: "account_threat"
+    rule_hint: "phrase.account_threat"
+    title: "Account, card, or netbanking suspension threat"
+    weight: 45
+    phrases:
+      - "net banking will be suspended"
+      - "netbanking will be suspended"
+      - "internet banking will be suspended"
+      - "account will be blocked"
+      - "account will be suspended"
+      - "card will be blocked"
+      - "sim will be blocked"
+    regexes:
+      - "\\bwill\\s+be\\s+(?:blocked|suspended|closed|deactivated|disconnected|stopped|frozen|terminated)\\b"
+      - "\\b(?:is|are)\\s+(?:temporarily\\s+)?(?:blocked|suspended|deactivated|frozen|on\\s*hold)\\b"
+      - "\\b(?:net\\s*banking|netbanking|internet\\s*banking|bank\\s*account|debit\\s*card|credit\\s*card|atm\\s*card|wallet|sim)\\b.{0,45}\\b(?:blocked|suspended|deactivated|disconnected|frozen|on\\s*hold)\\b"
 
   - id: "payment_ask"
     rule_hint: "phrase.payment_ask"
@@ -289,3 +327,30 @@ categories:
       - "scan to get"
       - "processing fee"
       - "registration fee"
+    regexes:
+      - "\\bloan\\b.{0,45}\\b(?:processing|insurance|registration|security|agreement)\\s+fee\\b"
+      - "\\b(?:send|transfer|bhej\\w*)\\b.{0,28}\\b(?:rs\\.?|inr|₹)?\\s*\\d{3,}\\b.{0,28}\\b(?:upi|gpay|phonepe|paytm|@[a-z]{2,})\\b"
+
+  - id: "advance_fee_lure"
+    rule_hint: "phrase.advance_fee_lure"
+    title: "Upfront fee demanded to unlock loan, prize, or job"
+    weight: 60
+    phrases:
+      - "pay registration to start"
+      - "pay insurance fee first"
+    regexes:
+      - "\\bloan\\b.{0,65}\\b(?:processing|insurance|registration|security|agreement|file|gst)\\s*(?:fee|charges?)\\b"
+      - "\\b(?:processing|insurance|registration|security)\\s*fee\\b.{0,45}\\b(?:loan|approve\\w*|bhejo|upi)\\b"
+      - "\\b(?:work\\s+from\\s+home|part[- ]time|simple\\s+review|daily\\s+payout|task)\\b.{0,75}\\b(?:registration|deposit|joining|security)\\b"
+      - "(?:लॉटरी|इनाम|बक्षीस).{0,65}(?:टैक्स|शुल्क|कर|जमा\\s*करें)"
+
+  - id: "emergency_transfer"
+    rule_hint: "phrase.emergency_transfer"
+    title: "Emergency or new-number urgent money transfer request"
+    weight: 50
+    phrases:
+      - "lost my phone"
+      - "phone kharab hai"
+    regexes:
+      - "\\b(?:lost\\s+my\\s+phone|phone\\s+is\\s+(?:broken|damaged|lost)|new\\s+number|number\\s+changed|in\\s+(?:the\\s+)?hospital|hospital\\s+me|medical\\s+emergency)\\b.{0,110}\\b(?:send|transfer|pay|upi|gpay|phonepe|paytm|bhej\\w*)\\b"
+      - "\\b(?:send|transfer|bhej\\w*)\\b.{0,40}\\b(?:urgently|right\\s+now|jaldi|turant)\\b.{0,50}\\b(?:upi|gpay|phonepe|paytm|@[a-z]{2,}|account|number)\\b"

@@ -1,3 +1,4 @@
+import re
 from pathlib import Path
 
 from scamhunter.intake.text_norm import extract_urls
@@ -6,6 +7,13 @@ from scamhunter.trust.evidence import TrustEvidence, TrustResult
 from scamhunter.trust.phrases import analyze_scam_phrases
 from scamhunter.trust.trai import analyze_trai
 from scamhunter.trust.url_checks import analyze_url
+
+_INSTITUTION_ACTION_CLAIM_RE = re.compile(
+    r"(?i)(?:\b(?:e-?kyc|re-?kyc|kyc|pan\s+(?:card|update|details?)|aadhaar\s+(?:update|link)|"
+    r"bank\s+(?:account|details?)|net\s*banking|internet\s*banking|debit\s*card|credit\s*card|"
+    r"income\s+tax|tax\s+refund|reward\s+points?|e-?challan|challan|kyc/pan)\b|"
+    r"केवाईसी|केवायसी|पॅन|बँक\s*खाते|खाता|ई-चालान|वीज)"
+)
 
 
 def run_trust_checks(
@@ -86,6 +94,19 @@ def run_trust_checks(
 
     for ev in analyze_scam_phrases(text, path=phrases_path):
         _append_unique(ev)
+
+    if urls_checked and _INSTITUTION_ACTION_CLAIM_RE.search(text):
+        _append_unique(
+            TrustEvidence(
+                rule_hint="claim.bank_kyc_pan",
+                kind="claim",
+                title="Bank, KYC, PAN, or government action claim",
+                detail=("Message claims a bank, KYC/PAN, tax, or utility action alongside a link."),
+                weight_hint=0,
+                source="trust",
+                confidence=0.95,
+            )
+        )
 
     return TrustResult(
         evidence=evidences,

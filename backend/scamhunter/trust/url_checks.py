@@ -20,6 +20,93 @@ _DEFANG_TOKEN_RE = re.compile(r"\bhxxps?://|\[\.\]|\(\.\)|\{\.\}|\[:\]", re.IGNO
 _SPACED_DOT_HOST_RE = re.compile(r"[a-zA-Z0-9-]\s+\.\s+[a-zA-Z0-9-]")
 _SCHEME_PREFIX_RE = re.compile(r"^[a-zA-Z][a-zA-Z0-9+.-]*:")
 _URL_MAX_LEN = 300
+_EXACT_URL_KEYWORDS = frozenset({"bank", "pan"})
+_SUBSTR_URL_KEYWORDS = (
+    "kyc",
+    "update",
+    "verify",
+    "login",
+    "secure",
+    "netbanking",
+    "rekyc",
+    "unblock",
+    "reward",
+    "refund",
+    "challan",
+    "aadhaar",
+)
+
+
+def _extract_sensitive_url_keywords(skeleton_host: str, path: str) -> list[str]:
+    segments = [tok for tok in re.split(r"[^a-z0-9]+", f"{skeleton_host}{path}".lower()) if tok]
+    hits: list[str] = []
+    seg_set = set(segments)
+    for kw in _SUBSTR_URL_KEYWORDS:
+        if any(kw in seg for seg in segments):
+            hits.append(kw)
+    for kw in sorted(_EXACT_URL_KEYWORDS):
+        matched_kw = kw in seg_set or (
+            kw == "bank" and any("bank" in seg and seg != "netbanking" for seg in segments)
+        )
+        if matched_kw and kw not in hits:
+            hits.append(kw)
+    return hits
+
+
+def _append_unofficial_url_evidence(
+    evidences: list[TrustEvidence],
+    decoded_host: str,
+    skeleton_host: str,
+    sld: str,
+    path: str,
+) -> None:
+    evidences.append(
+        _ev(
+            "url.unofficial_link",
+            "Link does not belong to an official institution domain",
+            (
+                f"Domain `{decoded_host}` is not `.bank.in`, `.gov.in`, "
+                "or a registered official domain."
+            ),
+            0,
+        )
+    )
+    kw_hits = _extract_sensitive_url_keywords(skeleton_host, path)
+    if not kw_hits:
+        return
+    is_hyphenated = "-" in sld
+    if len(kw_hits) >= 2 or is_hyphenated:
+        evidences.append(
+            _ev(
+                "url.sensitive_keywords",
+                "Account or security keywords on unofficial domain",
+                (
+                    f"Domain/path `{decoded_host}{path[:40]}` uses security terms: "
+                    f"{', '.join(kw_hits)}."
+                ),
+                30,
+            )
+        )
+        evidences.append(
+            _ev(
+                "url.channel_anomaly",
+                "Channel anomaly: sensitive action hosted on unverified domain",
+                (
+                    f"Unofficial{' hyphenated' if is_hyphenated else ''} domain `{decoded_host}` "
+                    f"hosts {', '.join(kw_hits)} pages."
+                ),
+                25,
+            )
+        )
+    else:
+        evidences.append(
+            _ev(
+                "url.sensitive_keywords",
+                "Security keyword in unofficial link",
+                f"Unofficial URL `{decoded_host}` contains `{kw_hits[0]}`.",
+                20,
+            )
+        )
 
 
 def _damerau_levenshtein(a: str, b: str) -> int:
@@ -243,6 +330,9 @@ def analyze_url(
                 45,
             )
         )
+        _append_unofficial_url_evidence(
+            evidences, decoded_host, skeleton_host=decoded_host, sld="", path=parsed.path
+        )
         return normalized_url, evidences
 
     idn_unicode = decoded_host
@@ -341,6 +431,7 @@ def analyze_url(
                 55,
             )
         )
+        _append_unofficial_url_evidence(evidences, decoded_host, skeleton_host, sld, parsed.path)
         return normalized_url, evidences
 
     ignored_slds = {"google", "karnataka", "example", "test"}
@@ -371,6 +462,7 @@ def analyze_url(
                 55,
             )
         )
+        _append_unofficial_url_evidence(evidences, decoded_host, skeleton_host, sld, parsed.path)
         return normalized_url, evidences
 
     # Check 0..2 edit typosquats or `<brand>-<word>` domains on non-official TLDs.
@@ -387,4 +479,5 @@ def analyze_url(
             )
         )
 
+    _append_unofficial_url_evidence(evidences, decoded_host, skeleton_host, sld, parsed.path)
     return normalized_url, evidences

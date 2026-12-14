@@ -12,8 +12,10 @@ _TRAI_UPPER_NO_SUFFIX_RE = re.compile(
 )
 _MALFORMED_TRAI_RE = re.compile(r"(?:^|\s)([A-Z]{2})-(?:\s|$|:)")
 _MOBILE_SENDER_RE = re.compile(
-    r"(?:^\s*|\b(?:from|sender|call|contact|whatsapp|helpline|officer|dial)\s*(?:on|at|:|-)?\s+)"
-    r"(?:\+91[\s-]?)?([6-9]\d{9}|\[PHONE_\d+\])(?:\s*:|\s*-|\s+|$)",
+    r"(?:^\s*|\b(?:from|sender|call|contact|whatsapp|helpline|officer|office|dial)\s*(?:on|at|:|-)?\s+)"
+    r"(?:\+91[\s-]?)?([6-9]\d{9}|\[PHONE_\d+\])(?:\s*:|\s*-|\s+|$)"
+    r"|(?:\+91[\s-]?)?(?:[6-9]\d{9}|\[PHONE_\d+\])\s*(?:पर|वर)\s*(?:संपर्क|कॉल|बात)"
+    r"|(?:अधिकारी|कस्टमर\s*केयर|हेल्पलाइन|संपर्क)\s*(?:से|वर|पर)?\s*(?:\+91[\s-]?)?(?:[6-9]\d{9}|\[PHONE_\d+\])",
     re.MULTILINE | re.IGNORECASE,
 )
 
@@ -24,7 +26,8 @@ _GOVT_CLAIMS_RE = re.compile(
     r"|चालान|आरटीओ|सीबीआई|पुलिस|गिरफ्तारी|साइबर\s+सेल"
 )
 _BANK_CLAIMS_RE = re.compile(
-    r"(?i)\b(?:kyc|account\s+blocked|account\s+suspended|credit\s+card|debit\s+card|upi|bank|electricity)\b"
+    r"(?i)\b(?:kyc|account\s+blocked|account\s+suspended|credit\s+card|debit\s+card|"
+    r"upi|bank|electricity|gas\s+connection|gas\s+office|loan)\b"
     r"|केवाईसी|केवायसी|खाता|बैंक|वीज|बिजली"
 )
 _KYC_EXPIRE_RE = re.compile(
