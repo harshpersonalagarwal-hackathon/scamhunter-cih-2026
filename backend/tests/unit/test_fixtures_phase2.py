@@ -44,7 +44,7 @@ def _hash_tree(root: Path) -> dict[str, str]:
     return hashes
 
 
-def test_make_fixtures_is_deterministic__FIX_01() -> None:
+def test_make_fixtures_is_deterministic__fix_01() -> None:
     before = _hash_tree(CASES_DIR)
     before_expected = _hash_tree(EXPECTED_DIR)
     subprocess.run(
@@ -58,7 +58,7 @@ def test_make_fixtures_is_deterministic__FIX_01() -> None:
     assert before_expected == after_expected
 
 
-def test_every_case_has_expected_json__FIX_02() -> None:
+def test_every_case_has_expected_json__fix_02() -> None:
     for case_path in sorted(CASES_DIR.rglob("*")):
         if not case_path.is_file():
             continue
@@ -68,7 +68,7 @@ def test_every_case_has_expected_json__FIX_02() -> None:
         assert expected_file.exists(), f"Missing expected file for {case_path}"
 
 
-def test_no_real_bank_domains_in_fixtures__FIX_03() -> None:
+def test_no_real_bank_domains_in_fixtures__fix_03() -> None:
     allowed_phone_set = set(FIXTURE_PHONES)
     for case_path in sorted(CASES_DIR.rglob("*")):
         if not case_path.is_file():
@@ -93,7 +93,7 @@ def test_no_real_bank_domains_in_fixtures__FIX_03() -> None:
         assert allowed_phone_set  # keeps linter happy while FIX_04 checks phones
 
 
-def test_only_reserved_fixture_phone_numbers__FIX_04() -> None:
+def test_only_reserved_fixture_phone_numbers__fix_04() -> None:
     allowed_phones = set(FIXTURE_PHONES)
     for case_path in sorted(CASES_DIR.rglob("*")):
         if not case_path.is_file():
@@ -105,7 +105,7 @@ def test_only_reserved_fixture_phone_numbers__FIX_04() -> None:
             assert phone in allowed_phones, f"Non-fixture phone {phone} in {case_path}"
 
 
-def test_fixture_apks_contain_no_classes_dex__FIX_05() -> None:
+def test_fixture_apks_contain_no_classes_dex__fix_05() -> None:
     broken_names = {"truncated.apk", "not_really.apk"}
     for apk_path in sorted((CASES_DIR / "apk").glob("*.apk")):
         if apk_path.name in broken_names:

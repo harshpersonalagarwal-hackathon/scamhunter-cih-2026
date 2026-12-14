@@ -40,7 +40,7 @@ def _parse_sse_events(raw_body: str) -> list[dict[str, object]]:
     return events
 
 
-async def test_health_all_up__API_01(api_client: AsyncClient) -> None:
+async def test_health_all_up__api_01(api_client: AsyncClient) -> None:
     resp = await api_client.get("/api/health")
     assert resp.status_code == 200
     body = resp.json()
@@ -52,7 +52,7 @@ async def test_health_all_up__API_01(api_client: AsyncClient) -> None:
     assert body["ocr"] == "ok"
 
 
-async def test_health_ollama_stopped__API_02(
+async def test_health_ollama_stopped__api_02(
     test_settings: Settings,
     test_engine: AsyncEngine,
     fake_redis: fakeredis.aioredis.FakeRedis,
@@ -81,7 +81,7 @@ async def test_health_ollama_stopped__API_02(
     assert body["status"] == "degraded"
 
 
-async def test_submit_plain_text__API_03(api_client: AsyncClient) -> None:
+async def test_submit_plain_text__api_03(api_client: AsyncClient) -> None:
     resp = await api_client.post("/api/checks", data={"text": "Hello bank team"})
     assert resp.status_code == 202
     body = resp.json()
@@ -91,7 +91,7 @@ async def test_submit_plain_text__API_03(api_client: AsyncClient) -> None:
     assert result["status"] == "done"
 
 
-async def test_submit_image_emits_ocr_step__API_04(api_client: AsyncClient) -> None:
+async def test_submit_image_emits_ocr_step__api_04(api_client: AsyncClient) -> None:
     resp = await api_client.post(
         "/api/checks",
         files={"file": ("shot.png", make_png_bytes(), "image/png")},
@@ -108,7 +108,7 @@ async def test_submit_image_emits_ocr_step__API_04(api_client: AsyncClient) -> N
     assert steps[-1] == "done"
 
 
-async def test_submit_apk_emits_apk_step__API_05(api_client: AsyncClient) -> None:
+async def test_submit_apk_emits_apk_step__api_05(api_client: AsyncClient) -> None:
     resp = await api_client.post(
         "/api/checks",
         files={"file": ("sample.apk", make_apk_bytes(), "application/vnd.android.package-archive")},
@@ -125,7 +125,7 @@ async def test_submit_apk_emits_apk_step__API_05(api_client: AsyncClient) -> Non
     assert steps[-1] == "done"
 
 
-async def test_submit_text_and_image_together__API_06(api_client: AsyncClient) -> None:
+async def test_submit_text_and_image_together__api_06(api_client: AsyncClient) -> None:
     resp = await api_client.post(
         "/api/checks",
         data={"text": "Urgent message with OTP 123456"},
@@ -141,23 +141,23 @@ async def test_submit_text_and_image_together__API_06(api_client: AsyncClient) -
     assert "123456" not in str(result["masked_text"])
 
 
-async def test_submit_nothing_returns_422__API_07(api_client: AsyncClient) -> None:
+async def test_submit_nothing_returns_422__api_07(api_client: AsyncClient) -> None:
     resp = await api_client.post("/api/checks", data={"text": "   "})
     assert resp.status_code == 422
     assert resp.json()["detail"] == "Add text, a link or a file"
 
 
-async def test_get_unknown_check_returns_404__API_08(api_client: AsyncClient) -> None:
+async def test_get_unknown_check_returns_404__api_08(api_client: AsyncClient) -> None:
     resp = await api_client.get("/api/checks/00000000-0000-4000-8000-000000000000")
     assert resp.status_code == 404
 
 
-async def test_get_invalid_uuid_returns_422__API_09(api_client: AsyncClient) -> None:
+async def test_get_invalid_uuid_returns_422__api_09(api_client: AsyncClient) -> None:
     resp = await api_client.get("/api/checks/not-a-uuid")
     assert resp.status_code == 422
 
 
-async def test_sse_stream_order_ends_with_done__API_10(api_client: AsyncClient) -> None:
+async def test_sse_stream_order_ends_with_done__api_10(api_client: AsyncClient) -> None:
     resp = await api_client.post("/api/checks", data={"text": "Checking stream order"})
     check_id = resp.json()["check_id"]
     await _poll_check_done(api_client, check_id)
@@ -171,7 +171,7 @@ async def test_sse_stream_order_ends_with_done__API_10(api_client: AsyncClient) 
     assert events[-1]["step"] == "done"
 
 
-async def test_sse_reconnect_receives_remaining_events__API_11(
+async def test_sse_reconnect_receives_remaining_events__api_11(
     test_settings: Settings,
     test_engine: AsyncEngine,
     fake_redis: fakeredis.aioredis.FakeRedis,
@@ -207,7 +207,7 @@ async def test_sse_reconnect_receives_remaining_events__API_11(
     assert [evt["step"] for evt in events] == ["rules", "done"]
 
 
-async def test_result_matches_schema_and_allowed_verdicts__API_12(api_client: AsyncClient) -> None:
+async def test_result_matches_schema_and_allowed_verdicts__api_12(api_client: AsyncClient) -> None:
     resp = await api_client.post("/api/checks", data={"text": "Verify response schema"})
     check_id = resp.json()["check_id"]
     raw = await _poll_check_done(api_client, check_id)
@@ -219,7 +219,7 @@ async def test_result_matches_schema_and_allowed_verdicts__API_12(api_client: As
     }
 
 
-async def test_cors_unknown_origin_rejected__API_13(api_client: AsyncClient) -> None:
+async def test_cors_unknown_origin_rejected__api_13(api_client: AsyncClient) -> None:
     preflight = await api_client.options(
         "/api/health",
         headers={
@@ -231,7 +231,7 @@ async def test_cors_unknown_origin_rejected__API_13(api_client: AsyncClient) -> 
     assert "access-control-allow-origin" not in preflight.headers
 
 
-async def test_duplicate_submission_within_10_min_returns_cached__API_14(
+async def test_duplicate_submission_within_10_min_returns_cached__api_14(
     api_client: AsyncClient,
 ) -> None:
     first = await api_client.post("/api/checks", data={"text": "Same message   twice"})
@@ -246,18 +246,18 @@ async def test_duplicate_submission_within_10_min_returns_cached__API_14(
     assert second.json()["cached"] is True
 
 
-async def test_text_20000_chars_accepted__LIM_01(api_client: AsyncClient) -> None:
+async def test_text_20000_chars_accepted__lim_01(api_client: AsyncClient) -> None:
     resp = await api_client.post("/api/checks", data={"text": "a" * 20000})
     assert resp.status_code == 202
 
 
-async def test_text_20001_chars_rejected_413__LIM_02(api_client: AsyncClient) -> None:
+async def test_text_20001_chars_rejected_413__lim_02(api_client: AsyncClient) -> None:
     resp = await api_client.post("/api/checks", data={"text": "a" * 20001})
     assert resp.status_code == 413
     assert "20000" in resp.json()["detail"]
 
 
-async def test_image_10mb_accepted__LIM_03(api_client: AsyncClient) -> None:
+async def test_image_10mb_accepted__lim_03(api_client: AsyncClient) -> None:
     payload = make_png_bytes(10 * 1024 * 1024)
     resp = await api_client.post(
         "/api/checks",
@@ -266,7 +266,7 @@ async def test_image_10mb_accepted__LIM_03(api_client: AsyncClient) -> None:
     assert resp.status_code == 202
 
 
-async def test_image_10mb_plus_1_rejected_413__LIM_04(api_client: AsyncClient) -> None:
+async def test_image_10mb_plus_1_rejected_413__lim_04(api_client: AsyncClient) -> None:
     payload = make_png_bytes(10 * 1024 * 1024 + 1)
     resp = await api_client.post(
         "/api/checks",
@@ -275,7 +275,7 @@ async def test_image_10mb_plus_1_rejected_413__LIM_04(api_client: AsyncClient) -
     assert resp.status_code == 413
 
 
-async def test_apk_50mb_accepted__LIM_05(api_client: AsyncClient) -> None:
+async def test_apk_50mb_accepted__lim_05(api_client: AsyncClient) -> None:
     payload = make_apk_bytes(50 * 1024 * 1024)
     resp = await api_client.post(
         "/api/checks",
@@ -284,7 +284,7 @@ async def test_apk_50mb_accepted__LIM_05(api_client: AsyncClient) -> None:
     assert resp.status_code == 202
 
 
-async def test_jpg_named_apk_sniffed_as_apk__LIM_06(api_client: AsyncClient) -> None:
+async def test_jpg_named_apk_sniffed_as_apk__lim_06(api_client: AsyncClient) -> None:
     resp = await api_client.post(
         "/api/checks",
         files={"file": ("photo.jpg", make_apk_bytes(), "image/jpeg")},
@@ -294,7 +294,7 @@ async def test_jpg_named_apk_sniffed_as_apk__LIM_06(api_client: AsyncClient) -> 
     assert result["input_kind"] == "apk"
 
 
-async def test_apk_named_jpeg_sniffed_as_image__LIM_07(api_client: AsyncClient) -> None:
+async def test_apk_named_jpeg_sniffed_as_image__lim_07(api_client: AsyncClient) -> None:
     resp = await api_client.post(
         "/api/checks",
         files={"file": ("malware.apk", make_jpeg_bytes(), "application/octet-stream")},
@@ -304,7 +304,7 @@ async def test_apk_named_jpeg_sniffed_as_image__LIM_07(api_client: AsyncClient) 
     assert result["input_kind"] == "image"
 
 
-async def test_path_traversal_filename_stored_by_hash_0600__LIM_08(
+async def test_path_traversal_filename_stored_by_hash_0600__lim_08(
     api_client: AsyncClient,
     test_settings: Settings,
     test_engine: AsyncEngine,
@@ -328,7 +328,7 @@ async def test_path_traversal_filename_stored_by_hash_0600__LIM_08(
     assert not Path("/etc/passwd.png").exists()
 
 
-async def test_redis_down_runs_inline_and_reports_degraded__DEG_01(
+async def test_redis_down_runs_inline_and_reports_degraded__deg_01(
     test_settings: Settings,
     test_engine: AsyncEngine,
 ) -> None:
@@ -359,7 +359,7 @@ async def test_redis_down_runs_inline_and_reports_degraded__DEG_01(
         assert result["status"] == "done"
 
 
-async def test_postgres_down_returns_503__DEG_02(
+async def test_postgres_down_returns_503__deg_02(
     test_settings: Settings,
     fake_redis: fakeredis.aioredis.FakeRedis,
 ) -> None:
