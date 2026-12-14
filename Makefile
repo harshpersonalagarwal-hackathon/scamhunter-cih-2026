@@ -68,31 +68,7 @@ smoke:
 	fi
 
 du:
-	@python3 -c 'import os, pathlib; \
-	items = [ \
-		("backend/.venv", pathlib.Path("backend/.venv")), \
-		("frontend/node_modules", pathlib.Path("frontend/node_modules")), \
-		("fixtures", pathlib.Path("fixtures")), \
-		("backend/var", pathlib.Path("backend/var")), \
-		("playwright_browsers", pathlib.Path.home() / "Library/Caches/ms-playwright"), \
-		("uv_cache", pathlib.Path.home() / ".cache/uv"), \
-		("pnpm_store", pathlib.Path.home() / "Library/pnpm/store"), \
-		("ollama_models", pathlib.Path.home() / ".ollama/models"), \
-	]; \
-	total_kb = 0; \
-	print("Storage usage:"); \
-	for name, p in items: \
-		kb = 0; \
-		if p.exists(): \
-			for root, dirs, files in os.walk(p, followlinks=False): \
-				for f in files: \
-					fp = os.path.join(root, f); \
-					if not os.path.islink(fp): \
-						try: kb += os.path.getsize(fp) // 1024; \
-						except OSError: pass; \
-		total_kb += kb; \
-		print(f"  {name:24s} {kb / 1024:8.1f} MB"); \
-	print(f"Total tracked paths:      {total_kb / (1024 * 1024):8.2f} GB ({total_kb / 1024:.1f} MB)")'
+	@python3 tools/check_storage.py
 
 clean_heavy:
 	rm -rf backend/.venv frontend/node_modules "$$HOME/Library/Caches/ms-playwright" "$$HOME/.cache/uv" "$$HOME/Library/pnpm/store"
