@@ -44,6 +44,11 @@ spelling_map:
   apni: aapni
   bijlee: bijli
   bijali: bijli
+  lite: light
+  kaat: kat
+  kaate: kat
+  kate: kat
+  kategi: kat
   rat: raat
   raatri: raat
   watsapp: whatsapp
@@ -242,3 +247,176 @@ families:
       - "\\bscan\\b.{0,35}\\b(?:to\\s+)?(?:get|receive|claim)\\b.{0,25}\\b(?:money|rs|refund|cashback|prize|reward|payment|amount)\\b"
       - "\\benter\\b.{0,20}\\b(?:upi\\s*)?pin\\b.{0,25}\\b(?:to\\s+)?(?:get|receive|claim|credit)\\b"
       - "(?:पैसे|रिफंड|कैशबैक|बक्षीस|परतावा).{0,35}(?:स्कैन|पिन\\s*(?:डालें|टाका|दर्ज)|स्कॅन)"
+
+  - id: "claim.utility_telecom"
+    kind: "claim"
+    title: "Claims electricity, gas, water, or telecom/SIM service"
+    weight: 20
+    keywords:
+      - "electricity"
+      - "bijli"
+      - "bescom"
+      - "msedcl"
+      - "mahadiscom"
+      - "mahavitaran"
+      - "uppcl"
+      - "bses"
+      - "tata power"
+      - "adani electricity"
+      - "gas connection"
+      - "piped gas"
+      - "gas office"
+      - "water connection"
+      - "sim card"
+      - "sim"
+      - "airtel"
+      - "jio"
+      - "vodafone"
+      - "bsnl"
+      - "trai"
+      - "बिजली"
+      - "वीज"
+      - "गॅस"
+      - "सिम"
+    windows:
+      - a: ["light", "power", "gas", "water", "meter", "line"]
+        b: ["connection", "bill", "officer", "office", "supply", "kat", "band", "disconnected", "stopped", "meter"]
+        max_gap: 5
+        ordered: false
+        same_sentence: true
+    regexes:
+      - "\\b(?:electricity|power|gas|water|bijli|light)\\s+(?:connection|supply|bill|officer|office|meter)\\b"
+
+  - id: "threat.consequence"
+    kind: "threat"
+    title: "Threatens disconnection, account block, or legal/arrest action"
+    weight: 35
+    negation_guard: false
+    keywords:
+      - "digital arrest"
+      - "arrest warrant"
+      - "money laundering"
+      - "legal action"
+      - "court case"
+      - "case filed"
+      - "fir registered"
+      - "held at customs"
+      - "डिजिटल अरेस्ट"
+      - "डिजिटल अटक"
+      - "गिरफ्तारी वारंट"
+      - "अटक वॉरंट"
+    windows:
+      - a: ["will be", "shall be", "going to be", "is temporarily", "are temporarily", "on hold", "will"]
+        b: ["blocked", "suspended", "closed", "deactivated", "disconnected", "stopped", "frozen", "terminated", "disabled", "cancelled", "locked"]
+        max_gap: 3
+        ordered: true
+        same_sentence: true
+      - a:
+          - "account"
+          - "card"
+          - "netbanking"
+          - "net banking"
+          - "wallet"
+          - "sim"
+          - "number"
+          - "connection"
+          - "electricity"
+          - "power"
+          - "gas"
+          - "water"
+          - "bijli"
+          - "light"
+          - "meter"
+          - "line"
+          - "बिजली"
+          - "वीज"
+          - "कनेक्शन"
+          - "खाता"
+          - "खाते"
+          - "बँक"
+        b:
+          - "blocked"
+          - "suspended"
+          - "deactivated"
+          - "disconnected"
+          - "stopped"
+          - "frozen"
+          - "hold"
+          - "terminated"
+          - "kat"
+          - "band"
+          - "काट"
+          - "काटा"
+          - "कटेगी"
+          - "खंडित"
+          - "बंद"
+        max_gap: 6
+        ordered: false
+        same_sentence: true
+      - a: ["kat", "band", "block", "suspend", "disconnect", "lock"]
+        b: ["jayega", "jayegi", "hoga", "hogi", "kar diya", "di jayegi", "diya jayega"]
+        max_gap: 4
+        ordered: true
+        same_sentence: true
+    regexes:
+      - "(?:बिजली|वीज).{0,35}(?:काट\\s+द(?:ी|या)|काटा\\s+जाएगा|कटेगी|खंडित|बंद\\s+(?:होणार|किया\\s+जाएगा|हो\\s+जाएगा))"
+      - "(?:खाता|खाते|सिम|नंबर).{0,30}(?:बंद\\s+(?:हो|किया|होणार)|ब्लॉक)"
+      - "\\b(?:on\\s+hold|frozen|suspended|deactivated|disconnected)\\b"
+
+  - id: "threat.urgency"
+    kind: "threat"
+    title: "Applies high urgency, tonight/today deadline, or countdown pressure"
+    weight: 20
+    keywords:
+      - "urgent"
+      - "urgently"
+      - "immediately"
+      - "asap"
+      - "right now"
+      - "last chance"
+      - "final warning"
+      - "final notice"
+      - "tonight"
+      - "aaj raat"
+      - "aaj hi"
+      - "abhi ke abhi"
+      - "turant"
+      - "तुरंत"
+      - "त्वरित"
+      - "आज रात"
+      - "आज रात्री"
+      - "तात्काळ"
+      - "लगेच"
+      - "ताबडतोब"
+    windows:
+      - a: ["blocked", "suspended", "closed", "deactivated", "disconnected", "stopped", "expire", "expires", "expired", "freeze", "frozen", "locked", "kat", "band", "खंडित"]
+        b: ["today", "aaj", "आज"]
+        max_gap: 3
+        ordered: false
+        same_sentence: true
+      - a: ["today", "aaj", "आज"]
+        b: ["unless", "avoid", "warna", "nahi to"]
+        max_gap: 3
+        ordered: true
+        same_sentence: true
+    regexes:
+      - "\\b(?:within|in)\\s+\\d+\\s*(?:h|hours?|m|minutes?|days?)\\b"
+      - "\\bpress\\s+[0-9]\\b"
+
+  - id: "ask.call"
+    kind: "ask"
+    title: "Asks you to call, WhatsApp, or message a personal mobile number or chat handle"
+    weight: 25
+    negation_guard: true
+    windows:
+      - a: ["call", "dial", "contact", "whatsapp", "telegram", "message", "officer", "helpline", "advisor", "adviser", "sampark", "sadh", "संपर्क", "कॉल", "साधा", "व्हाट्सएप"]
+        b: ["telegram", "whatsapp", "t me", "wa me"]
+        max_gap: 4
+        ordered: false
+        same_sentence: true
+    regexes:
+      - "\\b(?:call|dial|contact|whatsapp|telegram|message|officer|helpline|advisor|adviser|sampark|talk|speak|sadh)\\b.{0,35}(?:(?:\\+91[\\s-]?)?[6-9]\\d{9}|\\bphone[_ ]?\\d+\\b)"
+      - "(?:(?:\\+91[\\s-]?)?[6-9]\\d{9}|\\bphone[_ ]?\\d+\\b).{0,28}\\b(?:par|var|pe|ko|se|call|whatsapp|contact|sampark|baat|sadh)\\b"
+      - "(?:(?:\\+91[\\s-]?)?[6-9]\\d{9}|\\bphone[_ ]?\\d+\\b).{0,28}(?:पर|वर|से).{0,15}(?:संपर्क|कॉल|बात|साधा)"
+      - "(?:संपर्क|कॉल|अधिकारी|हेल्पलाइन).{0,24}(?:(?:\\+91[\\s-]?)?[6-9]\\d{9}|\\bphone[_ ]?\\d+\\b)"
+      - "(?:t\\.me/|wa\\.me/|\\b(?:telegram|whatsapp)\\s*(?:hr|id|handle|at|on)?\\s*@[a-z0-9_]{3,})"

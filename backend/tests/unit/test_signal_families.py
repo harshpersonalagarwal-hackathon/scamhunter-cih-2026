@@ -106,3 +106,80 @@ def test_ask_receive_trap_catches_varied_multilingual_traps(text: str) -> None:
 )
 def test_ask_receive_trap_ignores_normal_qr_and_refund_sms(text: str) -> None:
     assert "ask.receive_trap" not in _hints(text), f"False alarm ask.receive_trap on: {text}"
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        # 1. Hinglish bijli + kat di jayegi + aaj raat + call officer
+        (
+            "Dear consumer, aapki bijli connection aaj raat 9:30 pm ko kat di jayegi. "
+            "Turant officer 9000000011 ko call karo."
+        ),
+        # 2. Hinglish light + band + whatsapp number
+        (
+            "Aapka ghar ka light connection aaj raat band kar diya jayega, bill update nahi hai. "
+            "Officer 9000000012 pe WhatsApp karein."
+        ),
+        # 3. Hinglish kaat + jayegi spelling variant + bnd
+        (
+            "Aaj rat bijlee ka meter bnd ho jaega aur line kaat di jaegi. "
+            "Contact helpline 9000000013."
+        ),
+        # 4. English electricity disconnection + officer mobile
+        (
+            "Electricity power will be disconnected tonight at 9:30 pm due to unpaid bill. "
+            "Call officer 9000000014."
+        ),
+        # 5. English gas connection stopped + call
+        (
+            "Your piped gas connection will be stopped today unless KYC updated. "
+            "Call gas office 9000000015 urgently."
+        ),
+        # 6. English telecom SIM deactivation + call
+        (
+            "Airtel alert: your SIM will be deactivated within 2 hours for incomplete e-KYC. "
+            "Contact 9000000016 immediately."
+        ),
+        # 7. Hindi Devanagari utility threat
+        "आपका बिजली कनेक्शन आज रात काट दिया जाएगा। तुरंत अधिकारी से 9000000017 पर संपर्क करें।",
+        # 8. Marathi Devanagari utility threat
+        "तुमचे वीज कनेक्शन आज रात्री खंडित केले जाईल. तात्काळ 9000000018 वर संपर्क साधा.",
+    ],
+)
+def test_utility_threat_families_catch_hinglish_en_hi_mr(text: str) -> None:
+    hints = _hints(text)
+    assert "claim.utility_telecom" in hints, f"Missed claim.utility_telecom on: {text}"
+    assert "threat.consequence" in hints, f"Missed threat.consequence on: {text}"
+    assert "ask.call" in hints, f"Missed ask.call on: {text}"
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        # 1. BESCOM scheduled line maintenance notice
+        (
+            "BESCOM maintenance notice: power supply in Sector 4 will be off tomorrow "
+            "10am to 1pm for line work."
+        ),
+        # 2. Society generator/light maintenance notice
+        "Society notice: building light will remain off from 2pm to 4pm today for maintenance.",
+        # 3. Genuine Mahadiscom bill SMS
+        (
+            "Your Mahadiscom electricity bill of Rs 1,240 for Dec is generated. "
+            "Pay by 28-12 at https://www.mahadiscom.in"
+        ),
+        # 4. Genuine telecom recharge confirmation
+        "Dear customer, your Airtel recharge of Rs 299 is successful. Validity 28 days.",
+        # 5. Normal friend chat about power cut
+        "Yaar aaj light chali gayi hai 10 minute se, inverter chal raha hai.",
+        # 6. Genuine Marathi prepaid/meter reading confirmation
+        "तुमचे या महिन्याचे वीज बिल 850 रुपये आले आहे. धन्यवाद.",
+    ],
+)
+def test_utility_lookalike_maintenance_and_bills_do_not_trigger_threat_plus_call(
+    text: str,
+) -> None:
+    hints = _hints(text)
+    assert not ({"threat.consequence", "ask.call"} <= hints), f"False alarm pair on: {text}"
+    assert "ask.call" not in hints, f"Unexpected ask.call on: {text}"
