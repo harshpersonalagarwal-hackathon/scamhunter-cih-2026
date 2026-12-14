@@ -343,12 +343,26 @@ def analyze_url(
         )
         return normalized_url, evidences
 
+    ignored_slds = {"google", "karnataka", "example", "test"}
+    official_slds = {
+        _split_domain_labels(dom)[1]
+        for dom in registry.all_official_domains
+        if _split_domain_labels(dom)[1] not in ignored_slds
+    }
     brand_tokens = {
         alias for alias in registry.all_aliases if " " not in alias and len(alias) >= 5
-    } | {dom.split(".")[0] for dom in registry.all_official_domains if len(dom.split(".")[0]) >= 5}
+    } | {sld_tok for sld_tok in official_slds if len(sld_tok) >= 5}
+    short_brand_tokens = {
+        alias for alias in registry.all_aliases if " " not in alias and len(alias) >= 3
+    } | {sld_tok for sld_tok in official_slds if len(sld_tok) >= 3}
 
     sub_joined = subdomain.replace(".", "").replace("-", "")
-    if subdomain_has_bank_spoof or any(tok in sub_joined for tok in brand_tokens):
+    sub_parts = [p for p in re.split(r"[.-]+", subdomain) if p]
+    if (
+        subdomain_has_bank_spoof
+        or any(tok in sub_joined for tok in brand_tokens)
+        or any(part in short_brand_tokens for part in sub_parts)
+    ):
         evidences.append(
             _ev(
                 "url.lookalike_subdomain",
@@ -361,7 +375,7 @@ def analyze_url(
 
     # Check 0..2 edit typosquats or `<brand>-<word>` domains on non-official TLDs.
     sld_parts = [p for p in sld.split("-") if p]
-    is_hyphen_brand = len(sld_parts) >= 2 and any(part in brand_tokens for part in sld_parts)
+    is_hyphen_brand = len(sld_parts) >= 2 and any(part in short_brand_tokens for part in sld_parts)
     min_dist = min((_damerau_levenshtein(sld, tok) for tok in brand_tokens), default=99)
     if is_hyphen_brand or (0 <= min_dist <= 2 and not has_non_ascii_letters):
         evidences.append(

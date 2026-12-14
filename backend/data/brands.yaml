@@ -1,7 +1,137 @@
-# Fictional identities used for synthetic testing and development.
-# Team members can add verified real Indian bank/govt brands under `brands` before production.
+# Verified real Indian banks, payment apps, couriers, utilities, and government portals,
+# plus synthetic fixture identities under `test_brands` for deterministic offline tests.
 
-brands: []
+brands:
+  - name: "State Bank of India"
+    aliases: ["sbi", "onlinesbi", "yono", "sbibank", "state bank"]
+    official_domains: ["sbi.co.in", "onlinesbi.sbi", "sbi.bank.in"]
+    sender_ids: ["SBIBNK", "SBIINB", "SBIUPI", "YONOSB"]
+    kind: "bank"
+  - name: "HDFC Bank"
+    aliases: ["hdfc", "hdfcbank", "hdfc bank"]
+    official_domains: ["hdfcbank.com", "hdfcbank.bank.in"]
+    sender_ids: ["HDFCBK", "HDFCCC", "HDFCUPI"]
+    kind: "bank"
+  - name: "ICICI Bank"
+    aliases: ["icici", "icicibank", "icici bank", "imobile"]
+    official_domains: ["icicibank.com", "icicibank.bank.in"]
+    sender_ids: ["ICICIB", "ICICIH"]
+    kind: "bank"
+  - name: "Axis Bank"
+    aliases: ["axis", "axisbank", "axis bank"]
+    official_domains: ["axisbank.com", "axisbank.bank.in"]
+    sender_ids: ["AXISBK", "AXISBN"]
+    kind: "bank"
+  - name: "Kotak Mahindra Bank"
+    aliases: ["kotak", "kotakbank", "kotak bank"]
+    official_domains: ["kotak.com", "kotak.bank.in"]
+    sender_ids: ["KOTAKB", "KOTAKM"]
+    kind: "bank"
+  - name: "Punjab National Bank"
+    aliases: ["pnb", "pnbindia", "punjab national bank"]
+    official_domains: ["pnbindia.in", "pnb.bank.in"]
+    sender_ids: ["PNBSMS", "PNBBNK"]
+    kind: "bank"
+  - name: "Bank of Baroda"
+    aliases: ["bankofbaroda", "bobworld", "bank of baroda"]
+    official_domains: ["bankofbaroda.in", "bankofbaroda.bank.in"]
+    sender_ids: ["BOBTXN", "BOBSMS"]
+    kind: "bank"
+  - name: "Canara Bank"
+    aliases: ["canara", "canarabank", "canara bank"]
+    official_domains: ["canarabank.com", "canarabank.bank.in"]
+    sender_ids: ["CANBNK"]
+    kind: "bank"
+  - name: "Reserve Bank of India"
+    aliases: ["rbi", "reserve bank"]
+    official_domains: ["rbi.org.in", "rbi.gov.in"]
+    sender_ids: ["RBISAY"]
+    kind: "govt"
+  - name: "Paytm"
+    aliases: ["paytm", "paytmbank"]
+    official_domains: ["paytm.com", "paytmbank.com"]
+    sender_ids: ["PAYTMB", "PYTMPI"]
+    kind: "upi"
+  - name: "PhonePe"
+    aliases: ["phonepe"]
+    official_domains: ["phonepe.com"]
+    sender_ids: ["PHONPE"]
+    kind: "upi"
+  - name: "Google Pay"
+    aliases: ["googlepay", "gpay", "google pay"]
+    official_domains: ["pay.google.com"]
+    sender_ids: ["GOOGLP"]
+    kind: "upi"
+  - name: "NPCI BHIM"
+    aliases: ["bhim", "npci", "bhimupi"]
+    official_domains: ["npci.org.in", "bhimupi.org.in"]
+    sender_ids: ["NPCIIN", "BHIMUP"]
+    kind: "upi"
+  - name: "India Post"
+    aliases: ["indiapost", "india post"]
+    official_domains: ["indiapost.gov.in"]
+    sender_ids: ["INDPST"]
+    kind: "govt"
+  - name: "Income Tax India"
+    aliases: ["incometax", "income tax", "efiling"]
+    official_domains: ["incometax.gov.in"]
+    sender_ids: ["ITDIND", "CPCITD"]
+    kind: "govt"
+  - name: "UIDAI Aadhaar"
+    aliases: ["uidai", "aadhaar", "myaadhaar"]
+    official_domains: ["uidai.gov.in"]
+    sender_ids: ["UIDAIK", "ADHAAR"]
+    kind: "govt"
+  - name: "EPFO India"
+    aliases: ["epfo", "epfindia"]
+    official_domains: ["epfindia.gov.in"]
+    sender_ids: ["EPFOHO"]
+    kind: "govt"
+  - name: "Parivahan e-Challan"
+    aliases: ["parivahan", "vahan", "sarathi"]
+    official_domains: ["parivahan.gov.in"]
+    sender_ids: ["VAHANR", "MPARIV"]
+    kind: "govt"
+  - name: "TRAI India"
+    aliases: ["trai"]
+    official_domains: ["trai.gov.in"]
+    sender_ids: ["TRAIIN"]
+    kind: "govt"
+  - name: "Cyber Crime Portal"
+    aliases: ["cybercrime", "i4c"]
+    official_domains: ["cybercrime.gov.in"]
+    sender_ids: ["CYBRCR", "I4CMHA"]
+    kind: "govt"
+  - name: "IRCTC"
+    aliases: ["irctc"]
+    official_domains: ["irctc.co.in"]
+    sender_ids: ["IRCTCR"]
+    kind: "govt"
+  - name: "FedEx Courier"
+    aliases: ["fedex"]
+    official_domains: ["fedex.com"]
+    sender_ids: ["FEDEXX"]
+    kind: "courier"
+  - name: "BlueDart Courier"
+    aliases: ["bluedart"]
+    official_domains: ["bluedart.com"]
+    sender_ids: ["BLUDRT"]
+    kind: "courier"
+  - name: "DHL Express"
+    aliases: ["dhl"]
+    official_domains: ["dhl.com"]
+    sender_ids: ["DHLEXP"]
+    kind: "courier"
+  - name: "MSEDCL Mahavitaran"
+    aliases: ["msedcl", "mahadiscom", "mahavitaran"]
+    official_domains: ["mahadiscom.in"]
+    sender_ids: ["MSEDCL"]
+    kind: "utility"
+  - name: "BESCOM Power"
+    aliases: ["bescom"]
+    official_domains: ["bescom.karnataka.gov.in"]
+    sender_ids: ["BESCOM"]
+    kind: "utility"
 
 test_brands:
   - name: "Fixture Bank"
@@ -30,6 +160,26 @@ test_brands:
     sender_ids: ["FXRTO"]
     kind: "govt"
 
+shorteners:
+  - "bit.ly"
+  - "tinyurl.com"
+  - "t.co"
+  - "goo.gl"
+  - "rb.gy"
+  - "cutt.ly"
+  - "shorturl.at"
+  - "is.gd"
+  - "ow.ly"
+  - "tiny.cc"
+  - "rebrand.ly"
+  - "buff.ly"
+  - "v.gd"
+  - "t.me"
+  - "wa.me"
+  - "linktr.ee"
+  - "clk.im"
+  - "shorte.st"
+
 test_shorteners:
   - "fxurl.test"
   - "go.fx.test"
@@ -47,3 +197,8 @@ risky_tlds:
   - "gq"
   - "buzz"
   - "work"
+  - "icu"
+  - "shop"
+  - "online"
+  - "site"
+  - "live"
