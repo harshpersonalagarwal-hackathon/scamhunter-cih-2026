@@ -4,7 +4,9 @@ import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { Layout } from "./components/layout";
 import { AboutPage } from "./pages/about_page";
 import { CheckPage } from "./pages/check_page";
+import { HistoryPage } from "./pages/history_page";
 import { HomePage } from "./pages/home_page";
+import { VerifyPage } from "./pages/verify_page";
 
 export function AppRoutes() {
   return (
@@ -12,6 +14,8 @@ export function AppRoutes() {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/check/:check_id" element={<CheckPage />} />
+        <Route path="/verify" element={<VerifyPage />} />
+        <Route path="/history" element={<HistoryPage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

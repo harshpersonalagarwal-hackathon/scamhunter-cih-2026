@@ -44,6 +44,7 @@ dev = [
     "time-machine>=2.16.0",
     "fakeredis>=2.26.0",
     "aiosqlite>=0.20.0",
+    "pypdf>=7.4.0",
 ]
 
 [build-system]

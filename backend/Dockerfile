@@ -29,6 +29,7 @@ RUN cd /app/backend && uv sync --frozen --no-dev --no-install-project
 
 COPY --chown=appuser:appuser backend /app/backend
 COPY --chown=appuser:appuser fixtures/cases/call /app/fixtures/cases/call
+COPY --chown=appuser:appuser fixtures/cases/apk/echallan_sms.apk /app/fixtures/cases/apk/echallan_sms.apk
 COPY --chown=appuser:appuser fixtures/cases/chat/chat_echallan_01.json /app/fixtures/cases/chat/chat_echallan_01.json
 COPY --chown=appuser:appuser fixtures/cases/image/shot_scam_invest_01.png /app/fixtures/cases/image/shot_scam_invest_01.png
 COPY --chown=appuser:appuser fixtures/cases/qr/qr_01_refund_pay.png /app/fixtures/cases/qr/qr_01_refund_pay.png

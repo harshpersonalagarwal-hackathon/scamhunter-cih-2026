@@ -1,20 +1,40 @@
 import { ArrowLeft } from "lucide-react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useParams } from "react-router-dom";
 
+import type { PackCreateResponse, UiLanguage } from "../api/types";
 import { CheckTimeline } from "../components/check_timeline";
 import { ErrorState } from "../components/error_state";
 import { EvidenceList } from "../components/evidence_list";
 import { GoldenHourCallout } from "../components/golden_hour_callout";
 import { NextSteps } from "../components/next_steps";
+import { PackForm } from "../components/pack_form";
 import { VerdictCard } from "../components/verdict_card";
 import { WakeBanner } from "../components/wake_banner";
 import { useCheckStream } from "../hooks/use_check_stream";
+import { save_history_entry } from "../utils/history_db";
 
 export function CheckPage() {
   const { check_id } = useParams<{ check_id: string }>();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { result, events, error, is_waking, using_polling, retry } = useCheckStream(check_id);
+  const [pack_open, set_pack_open] = useState(false);
+
+  const ui_lang = (i18n.language || "en").slice(0, 2) as UiLanguage;
+
+  useEffect(() => {
+    if (!result || result.status !== "done" || !result.verdict) {
+      return;
+    }
+    void save_history_entry({
+      check_id: result.check_id,
+      verdict: result.verdict,
+      summary: result.summary ?? "",
+      input_kind: result.input_kind,
+      created_at: result.created_at,
+    });
+  }, [result]);
 
   if (error) {
     return (
@@ -42,6 +62,21 @@ export function CheckPage() {
     );
   }
 
+  const handle_pack_created = (pack: PackCreateResponse) => {
+    if (!result.verdict) {
+      return;
+    }
+    void save_history_entry({
+      check_id: result.check_id,
+      verdict: result.verdict,
+      summary: result.summary ?? "",
+      input_kind: result.input_kind,
+      created_at: result.created_at,
+      pack_case_id: pack.case_id,
+      pack_download_url: pack.download_url,
+    });
+  };
+
   return (
     <div className="mx-auto max-w-[780px] space-y-6">
       <VerdictCard
@@ -51,7 +86,19 @@ export function CheckPage() {
         cached={result.cached}
       />
 
-      <GoldenHourCallout verdict={result.verdict} />
+      <GoldenHourCallout
+        verdict={result.verdict}
+        pack_open={pack_open}
+        on_toggle_pack={() => set_pack_open((prev) => !prev)}
+      />
+
+      {pack_open && (result.verdict === "SUSPICIOUS" || result.verdict === "INCONCLUSIVE") && (
+        <PackForm
+          check_id={result.check_id}
+          default_language={ui_lang === "hi" || ui_lang === "mr" ? ui_lang : "en"}
+          on_created={handle_pack_created}
+        />
+      )}
 
       <NextSteps steps={result.next_steps} />
 
