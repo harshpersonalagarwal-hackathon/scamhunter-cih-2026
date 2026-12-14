@@ -1,3 +1,4 @@
+import re
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -15,6 +16,7 @@ class PhraseCategory:
     title: str
     weight: int
     phrases: tuple[str, ...]
+    regexes: tuple[re.Pattern[str], ...] = ()
 
 
 _PHRASES_CACHE: dict[Path, tuple[int, tuple[PhraseCategory, ...]]] = {}
@@ -31,6 +33,9 @@ def load_scam_phrases(path: Path | None = None) -> tuple[PhraseCategory, ...]:
         raw = yaml.safe_load(fh) or {}
     cats: list[PhraseCategory] = []
     for item in raw.get("categories", []):
+        compiled = tuple(
+            re.compile(str(pat), re.IGNORECASE) for pat in item.get("regexes", []) if pat
+        )
         cats.append(
             PhraseCategory(
                 category_id=str(item["id"]),
@@ -38,6 +43,7 @@ def load_scam_phrases(path: Path | None = None) -> tuple[PhraseCategory, ...]:
                 title=str(item["title"]),
                 weight=int(item["weight"]),
                 phrases=tuple(str(p).lower() for p in item.get("phrases", [])),
+                regexes=compiled,
             )
         )
     result = tuple(cats)
@@ -46,7 +52,7 @@ def load_scam_phrases(path: Path | None = None) -> tuple[PhraseCategory, ...]:
 
 
 def analyze_scam_phrases(text: str, path: Path | None = None) -> list[TrustEvidence]:
-    """Match multilingual Indian scam tactic phrases in normalized lowercase text."""
+    """Match multilingual Indian scam tactic phrases and threat regexes in lowercase text."""
     lower = text.lower()
     if not lower.strip():
         return []
@@ -55,6 +61,12 @@ def analyze_scam_phrases(text: str, path: Path | None = None) -> list[TrustEvide
     evidences: list[TrustEvidence] = []
     for cat in categories:
         hits = [phrase for phrase in cat.phrases if phrase in lower]
+        for pattern in cat.regexes:
+            m = pattern.search(text)
+            if m:
+                matched_str = m.group(0).strip().lower()
+                if matched_str and matched_str not in hits:
+                    hits.append(matched_str)
         if not hits:
             continue
         evidences.append(

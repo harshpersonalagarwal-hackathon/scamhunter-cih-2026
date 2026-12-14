@@ -204,7 +204,21 @@ def test_every_rule_reason_key_exists_in_en_hi_mr_templates__eng_15() -> None:
 def test_verdict_enum_and_templates_never_contain_safe__eng_16__sec_07() -> None:
     assert "SAFE" not in {v.name for v in Verdict}
     assert "SAFE" not in {v.value for v in Verdict}
+    assert (
+        "We found no strong signs of a scam. This does not mean it is safe."
+        in (load_language_templates("en").summaries["NO_STRONG_EVIDENCE"])
+    )
+    assert (
+        "यह नहीं है कि यह सुरक्षित है" in (load_language_templates("hi").summaries["NO_STRONG_EVIDENCE"])
+    )
+    assert "ते सुरक्षित आहे असे नाही" in (load_language_templates("mr").summaries["NO_STRONG_EVIDENCE"])
+
     word_safe = re.compile(r"\bsafe\b", re.IGNORECASE)
+    allowed_disclaimers = (
+        "this does not mean it is safe",
+        "मतलब यह नहीं है कि यह सुरक्षित है",
+        "ते सुरक्षित आहे असे नाही",
+    )
     for lang in ("en", "hi", "mr"):
         tpl = load_language_templates(lang)
         for txt in (
@@ -212,9 +226,12 @@ def test_verdict_enum_and_templates_never_contain_safe__eng_16__sec_07() -> None
             + [s for steps in tpl.next_steps.values() for s in steps]
             + list(tpl.reasons.values())
         ):
-            assert not word_safe.search(txt), f"Unexpected word safe in {lang} template: {txt}"
-            assert "सुरक्षित" not in txt
             assert "—" not in txt
+            cleaned = txt.lower()
+            for phrase in allowed_disclaimers:
+                cleaned = cleaned.replace(phrase, "")
+            assert not word_safe.search(cleaned), f"Unexpected word safe in {lang} template: {txt}"
+            assert "सुरक्षित" not in cleaned, f"Unexpected word सुरक्षित in {lang} template: {txt}"
 
     schemas_src = (BACKEND_ROOT / "scamhunter" / "api" / "schemas.py").read_text(encoding="utf-8")
     assert "SAFE" not in schemas_src

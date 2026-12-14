@@ -57,7 +57,9 @@ export const MR_TRANSLATIONS: Record<keyof typeof EN_TRANSLATIONS, string> = {
   fallback_polling_note: "थेट प्रवाह थांबला; स्थिती आपोआप तपासली जात आहे.",
 
   verdict_suspicious_title: "फसवणुकीची लक्षणे आढळली",
-  verdict_clear_title: "फसवणुकीचे ठोस संकेत आढळले नाहीत",
+  verdict_clear_title: "फसवणुकीची ठळक लक्षणे आढळली नाहीत",
+  verdict_clear_caution:
+    "आम्हाला फसवणुकीची कोणतीही ठळक लक्षणे आढळली नाहीत. याचा अर्थ ते सुरक्षित आहे असे नाही.",
   verdict_inconclusive_title: "तपासणी पूर्ण होऊ शकली नाही",
   verdict_score_label: "संकेत गुण: {{score}} / 100",
   verdict_cached_badge: "अलीकडील तपासणीचा निकाल",

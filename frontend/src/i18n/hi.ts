@@ -57,7 +57,8 @@ export const HI_TRANSLATIONS: Record<keyof typeof EN_TRANSLATIONS, string> = {
   fallback_polling_note: "लाइव स्ट्रीम धीमी है, स्थिति अपने आप जांच रहे हैं।",
 
   verdict_suspicious_title: "धोखाधड़ी के संकेत मिले",
-  verdict_clear_title: "कोई मजबूत धोखाधड़ी संकेत नहीं मिला",
+  verdict_clear_title: "धोखाधड़ी के मजबूत संकेत नहीं मिले",
+  verdict_clear_caution: "हमें धोखाधड़ी के कोई मजबूत संकेत नहीं मिले। इसका मतलब यह नहीं है कि यह सुरक्षित है।",
   verdict_inconclusive_title: "जांच पूरी नहीं हो सकी",
   verdict_score_label: "संकेत स्कोर: {{score}} / 100",
   verdict_cached_badge: "हाल की जांच से परिणाम",

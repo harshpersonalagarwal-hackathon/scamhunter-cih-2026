@@ -91,7 +91,7 @@ describe("Release 1 UI checks", () => {
     expect(items[1]).toHaveTextContent(/step could not finish/i);
   });
 
-  it("ui_07_ui_08 renders VerdictCard with role status, tokens, and zero word safe", () => {
+  it("ui_07_ui_08 renders VerdictCard with role status, neutral caveat, and zero positive safety claim", () => {
     const cases = [
       {
         verdict: "SUSPICIOUS" as const,
@@ -100,7 +100,7 @@ describe("Release 1 UI checks", () => {
       },
       {
         verdict: "NO_STRONG_EVIDENCE" as const,
-        label: "No strong scam signs found",
+        label: "No strong signs of a scam",
         token_class: "bg-verdict-clear-bg",
       },
       {
@@ -118,7 +118,13 @@ describe("Release 1 UI checks", () => {
       expect(status_el).toHaveAttribute("data-verdict", item.verdict);
       expect(status_el.className).toContain(item.token_class);
       expect(status_el).toHaveTextContent(item.label);
-      expect(status_el.textContent?.toLowerCase()).not.toMatch(/\bsafe\b/);
+      const rendered_text = (status_el.textContent ?? "").toLowerCase();
+      if (item.verdict === "NO_STRONG_EVIDENCE") {
+        expect(status_el).toHaveTextContent(
+          "We found no strong signs of a scam. This does not mean it is safe.",
+        );
+      }
+      expect(rendered_text.replaceAll("this does not mean it is safe", "")).not.toMatch(/\bsafe\b/);
       unmount();
     }
   });
@@ -162,15 +168,24 @@ describe("Release 1 UI checks", () => {
     expect(screen.queryByTestId("golden_hour_callout")).not.toBeInTheDocument();
   });
 
-  it("ui_15 has complete translation keys across en, hi, mr without word safe", () => {
+  it("ui_15 has complete translation keys across en, hi, mr without positive safety claims", () => {
     const en_keys = Object.keys(EN_TRANSLATIONS).sort();
     expect(Object.keys(HI_TRANSLATIONS).sort()).toEqual(en_keys);
     expect(Object.keys(MR_TRANSLATIONS).sort()).toEqual(en_keys);
 
+    const allowed_disclaimers = [
+      "this does not mean it is safe",
+      "मतलब यह नहीं है कि यह सुरक्षित है",
+      "ते सुरक्षित आहे असे नाही",
+    ];
     for (const dict of [EN_TRANSLATIONS, HI_TRANSLATIONS, MR_TRANSLATIONS]) {
       for (const val of Object.values(dict)) {
-        expect(val.toLowerCase()).not.toMatch(/\bsafe\b/);
-        expect(val).not.toContain("सुरक्षित");
+        let cleaned = val.toLowerCase();
+        for (const phrase of allowed_disclaimers) {
+          cleaned = cleaned.replaceAll(phrase, "");
+        }
+        expect(cleaned).not.toMatch(/\bsafe\b/);
+        expect(cleaned).not.toContain("सुरक्षित");
         expect(val).not.toContain("\u2014");
       }
     }
