@@ -3,7 +3,11 @@ import subprocess
 from pathlib import Path
 from unittest.mock import patch
 
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+
 from scamhunter.intake.ocr import (
+    _parse_tsv_bubbles,
     check_tesseract_langs,
     extract_text_from_image,
     preprocess_image,
@@ -141,3 +145,43 @@ def test_blank_and_1x1_and_8000x8000_and_rot90_and_bubbles_and_dark__int_13_to_1
     avail, missing = check_tesseract_langs()
     assert "eng" in avail
     assert missing == []
+
+
+def test_small_image_upscales_to_1500_deskews_and_strips_chat_chrome() -> None:
+    import io
+
+    img = Image.new("RGB", (360, 640), (255, 255, 255))
+    draw = ImageDraw.Draw(img)
+    font = ImageFont.load_default(size=18)
+    draw.text((20, 120), "Update your bank KYC today", fill=(0, 0, 0), font=font)
+    tilted = img.rotate(4.0, expand=False, fillcolor=(255, 255, 255))
+    buf = io.BytesIO()
+    tilted.save(buf, format="PNG")
+
+    prep = preprocess_image(buf.getvalue())
+    assert min(prep.width, prep.height) >= 1500
+
+    res = extract_text_from_image(prep)
+    assert not res.failed
+    assert res.mean_confidence >= 60.0
+    assert res.line_confidences and all(isinstance(c, float) for c in res.line_confidences)
+    assert "bank" in res.text.lower() or "kyc" in res.text.lower()
+
+    # Verify TSV chat chrome stripping ("Today", "Read", trailing time + ticks).
+    tsv = "\n".join(
+        [
+            "level\tpage_num\tblock_num\tpar_num\tline_num\tword_num\tleft\ttop\twidth\theight\tconf\ttext",
+            "5\t1\t1\t1\t1\t1\t60\t120\t80\t22\t95\tToday",
+            "5\t1\t1\t1\t2\t1\t60\t220\t90\t24\t92\tPay",
+            "5\t1\t1\t1\t2\t2\t160\t220\t90\t24\t91\tnow",
+            "5\t1\t1\t1\t2\t3\t260\t220\t70\t24\t90\t10:42",
+            "5\t1\t1\t1\t2\t4\t335\t220\t40\t24\t89\tPM",
+            "5\t1\t1\t1\t2\t5\t380\t220\t20\t24\t88\t✓✓",
+            "5\t1\t1\t1\t3\t1\t700\t300\t60\t22\t94\tRead",
+        ]
+    )
+    text, _, bubbles, mean_c, _ = _parse_tsv_bubbles(tsv, 1000, 1800)
+    assert text == "Pay now"
+    assert len(bubbles) == 1
+    assert bubbles[0].confidence == 90.0
+    assert np.isclose(mean_c, 90.0)

@@ -1,7 +1,11 @@
 import re
 from pathlib import Path
 
-from scamhunter.intake.text_norm import extract_urls, tokenize_for_matching
+from scamhunter.intake.text_norm import (
+    extract_urls,
+    ocr_confusable_variants,
+    tokenize_for_matching,
+)
 from scamhunter.trust.brands import BrandRegistry, load_registry
 from scamhunter.trust.evidence import TrustEvidence, TrustResult
 from scamhunter.trust.signals import analyze_signals
@@ -43,6 +47,7 @@ def run_trust_checks(
     registry: BrandRegistry | None = None,
     brands_path: Path | None = None,
     signals_path: Path | None = None,
+    ocr_mode: bool = False,
 ) -> TrustResult:
     """Run offline India trust checks (URLs, TRAI headers, Engine v2 signal families)."""
     reg = registry or load_registry(path=brands_path)
@@ -125,11 +130,15 @@ def run_trust_checks(
                 )
             )
 
-    for ev in analyze_signals(text, path=signals_path):
+    for ev in analyze_signals(text, path=signals_path, ocr_mode=ocr_mode):
         _append_unique(ev)
 
     hints_now = {ev.rule_hint for ev in evidences}
-    norm_tokens = {tok.text for tok in tokenize_for_matching(text).tokens}
+    raw_tokens = {tok.text for tok in tokenize_for_matching(text).tokens}
+    norm_tokens = set(raw_tokens)
+    if ocr_mode:
+        for tok_str in raw_tokens:
+            norm_tokens.update(ocr_confusable_variants(tok_str))
 
     if "url.unofficial_link" in hints_now and "ask.click" not in hints_now:
         cta_hits = sorted(norm_tokens & _WEB_CTA_TOKENS)

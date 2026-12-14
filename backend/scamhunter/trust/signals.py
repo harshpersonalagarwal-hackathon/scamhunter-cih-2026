@@ -5,13 +5,102 @@ from pathlib import Path
 
 import yaml
 
-from scamhunter.intake.text_norm import NormalizedText, NormalizedToken, tokenize_for_matching
+from scamhunter.intake.text_norm import (
+    NormalizedText,
+    NormalizedToken,
+    ocr_confusable_variants,
+    tokenize_for_matching,
+)
 from scamhunter.trust.evidence import TrustEvidence
 
 _DEFAULT_SIGNALS_PATH = Path(__file__).resolve().parents[2] / "data" / "signals.yaml"
 _SENTENCE_BREAK_RE = re.compile(r"[.?!।\n;]+")
 _NON_NEGATING_OBJECTS: frozenset[str] = frozenset(
     {"worry", "fear", "panic", "hesitate", "wait", "delay", "miss", "ignore"}
+)
+_OCR_FOUR_CHAR_STOPWORDS: frozenset[str] = frozenset(
+    {
+        "back",
+        "band",
+        "sent",
+        "said",
+        "like",
+        "cell",
+        "wall",
+        "bill",
+        "will",
+        "well",
+        "tell",
+        "work",
+        "word",
+        "week",
+        "good",
+        "food",
+        "look",
+        "book",
+        "make",
+        "take",
+        "wait",
+        "want",
+        "went",
+        "home",
+        "some",
+        "come",
+        "name",
+        "same",
+        "time",
+        "line",
+        "fine",
+        "live",
+        "give",
+        "save",
+        "have",
+        "date",
+        "late",
+        "rate",
+        "year",
+        "near",
+        "hear",
+        "dear",
+        "pack",
+        "pick",
+        "lock",
+        "paid",
+        "free",
+        "note",
+        "real",
+        "bank",
+        "hand",
+        "land",
+        "sand",
+        "card",
+        "hard",
+        "part",
+        "fast",
+        "last",
+        "cost",
+        "most",
+        "post",
+        "gold",
+        "sold",
+        "cold",
+        "told",
+        "lend",
+        "mend",
+        "bend",
+        "hall",
+        "tall",
+        "fall",
+        "bond",
+        "fund",
+        "mind",
+        "kind",
+        "find",
+        "wind",
+    }
+)
+_NO_FUZZY_FOUR_CHAR_TARGETS: frozenset[str] = frozenset(
+    {"band", "raat", "bhai", "beta", "naya", "ghar", "kisi", "par", "seva"}
 )
 
 DEFAULT_NEGATION_WORDS: frozenset[str] = frozenset(
@@ -193,8 +282,41 @@ def load_signals_config(path: Path | None = None) -> SignalsConfig:
     return cfg
 
 
+def _edit_distance_le_1(a: str, b: str) -> bool:
+    if a == b:
+        return True
+    la, lb = len(a), len(b)
+    if abs(la - lb) > 1 or min(la, lb) < 4:
+        return False
+    if la == lb:
+        diffs = [i for i in range(la) if a[i] != b[i]]
+        if len(diffs) == 1:
+            return True
+        if len(diffs) == 2:
+            i, j = diffs
+            return j == i + 1 and a[i] == b[j] and a[j] == b[i]
+        return False
+    if la > lb:
+        a, b = b, a
+        la, lb = lb, la
+    i = j = 0
+    edits = 0
+    while i < la and j < lb:
+        if a[i] == b[j]:
+            i += 1
+            j += 1
+        else:
+            edits += 1
+            if edits > 1:
+                return False
+            j += 1
+    return True
+
+
 def _build_token_index(
     norm_text: NormalizedText,
+    *,
+    ocr_mode: bool = False,
 ) -> tuple[dict[str, list[int]], tuple[int, ...]]:
     index: dict[str, list[int]] = defaultdict(list)
     sentence_ids: list[int] = []
@@ -206,6 +328,10 @@ def _build_token_index(
             cur_sent += 1
         sentence_ids.append(cur_sent)
         index[tok.text].append(tok.index)
+        if ocr_mode:
+            for variant in ocr_confusable_variants(tok.text):
+                if tok.index not in index[variant]:
+                    index[variant].append(tok.index)
         prev_end = tok.end
     return index, tuple(sentence_ids)
 
@@ -214,23 +340,58 @@ def _find_term_spans(
     tokens: tuple[NormalizedToken, ...],
     index: dict[str, list[int]],
     terms: tuple[tuple[str, ...], ...],
+    *,
+    ocr_mode: bool = False,
+    allow_fuzzy: bool = True,
 ) -> list[tuple[int, int]]:
     spans: list[tuple[int, int]] = []
     n_toks = len(tokens)
     for term in terms:
         positions = index.get(term[0])
-        if not positions:
-            continue
         tlen = len(term)
-        if tlen == 1:
-            for pos in positions:
-                spans.append((pos, pos + 1))
+        if positions:
+            if tlen == 1:
+                for pos in positions:
+                    spans.append((pos, pos + 1))
+            else:
+                for pos in positions:
+                    if pos + tlen <= n_toks and all(
+                        tokens[pos + offset].text == term[offset]
+                        or (
+                            ocr_mode
+                            and term[offset] in ocr_confusable_variants(tokens[pos + offset].text)
+                        )
+                        for offset in range(1, tlen)
+                    ):
+                        spans.append((pos, pos + tlen))
             continue
-        for pos in positions:
-            if pos + tlen <= n_toks and all(
-                tokens[pos + offset].text == term[offset] for offset in range(1, tlen)
-            ):
-                spans.append((pos, pos + tlen))
+
+        # Bounded edit-distance-1 fallback ONLY for single ASCII tokens of 4+ letters in OCR mode.
+        target = term[0]
+        if (
+            ocr_mode
+            and allow_fuzzy
+            and tlen == 1
+            and target.isascii()
+            and target.isalpha()
+            and len(target) >= 4
+            and target not in _NO_FUZZY_FOUR_CHAR_TARGETS
+        ):
+            matched_pos: list[int] = []
+            for tok in tokens:
+                if not (tok.text.isascii() and len(tok.text) >= 4):
+                    continue
+                if len(target) == 4 and tok.text in _OCR_FOUR_CHAR_STOPWORDS:
+                    continue
+                if _edit_distance_le_1(tok.text, target):
+                    matched_pos.append(tok.index)
+                    continue
+                for variant in ocr_confusable_variants(tok.text):
+                    if _edit_distance_le_1(variant, target):
+                        matched_pos.append(tok.index)
+                        break
+            for pos in matched_pos:
+                spans.append((pos, pos + 1))
     return spans
 
 
@@ -272,7 +433,7 @@ def _has_excluded_context(
 ) -> bool:
     if not spec.not_near_terms:
         return False
-    excl_spans = _find_term_spans(tokens, index, spec.not_near_terms)
+    excl_spans = _find_term_spans(tokens, index, spec.not_near_terms, allow_fuzzy=False)
     for ex_start, ex_end in excl_spans:
         if spec.same_sentence and sentence_ids[ex_start] != sentence_ids[span_start]:
             continue
@@ -309,6 +470,8 @@ def _evaluate_family(
     norm_text: NormalizedText,
     index: dict[str, list[int]],
     sentence_ids: tuple[int, ...],
+    *,
+    ocr_mode: bool = False,
 ) -> list[SignalMatch]:
     tokens = norm_text.tokens
     if not tokens:
@@ -316,7 +479,7 @@ def _evaluate_family(
 
     matches: list[SignalMatch] = []
 
-    for kw_start, kw_end in _find_term_spans(tokens, index, fam.keywords):
+    for kw_start, kw_end in _find_term_spans(tokens, index, fam.keywords, ocr_mode=ocr_mode):
         if fam.negation_guard and _is_span_negated(
             tokens, sentence_ids, kw_start, kw_end, fam.negation_words
         ):
@@ -335,10 +498,10 @@ def _evaluate_family(
         )
 
     for win in fam.windows:
-        a_spans = _find_term_spans(tokens, index, win.a_terms)
+        a_spans = _find_term_spans(tokens, index, win.a_terms, ocr_mode=ocr_mode)
         if not a_spans:
             continue
-        b_spans = _find_term_spans(tokens, index, win.b_terms)
+        b_spans = _find_term_spans(tokens, index, win.b_terms, ocr_mode=ocr_mode)
         if not b_spans:
             continue
         for a_start, a_end in a_spans:
@@ -403,6 +566,7 @@ def analyze_signals(
     *,
     path: Path | None = None,
     config: SignalsConfig | None = None,
+    ocr_mode: bool = False,
 ) -> list[TrustEvidence]:
     """Run Engine v2 token-window and negation-guarded signal matching over normalized text."""
     if not text or not text.strip():
@@ -412,10 +576,10 @@ def analyze_signals(
     if not norm_text.tokens:
         return []
 
-    index, sentence_ids = _build_token_index(norm_text)
+    index, sentence_ids = _build_token_index(norm_text, ocr_mode=ocr_mode)
     evidences: list[TrustEvidence] = []
     for fam in cfg.families:
-        hits = _evaluate_family(fam, norm_text, index, sentence_ids)
+        hits = _evaluate_family(fam, norm_text, index, sentence_ids, ocr_mode=ocr_mode)
         if not hits:
             continue
         snippets: list[str] = []

@@ -75,4 +75,4 @@ reasons:
   qr_payee_brand_mismatch: "The UPI payee name on the QR does not match the claimed brand."
   qr_large_amount: "The QR requests an unusually large UPI payment amount."
   qr_non_upi_scheme: "The QR triggers a phone call or external action instead of a normal payment."
-  analysis_incomplete: "Some text, screenshot, or QR details could not be read cleanly."
+  analysis_incomplete: "Some text, screenshot, or QR details were unclear. Try a clearer screenshot."

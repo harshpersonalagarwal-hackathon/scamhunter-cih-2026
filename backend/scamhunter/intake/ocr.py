@@ -3,6 +3,7 @@ import os
 import re
 import shutil
 import subprocess
+import time
 import unicodedata
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -19,8 +20,12 @@ register_heif_opener()
 log = get_logger(__name__)
 
 _REQUIRED_LANGS = ("eng", "hin", "mar")
+_MIN_SHORT_SIDE = 1500
 _MAX_OCR_DIM = 1800
+_MAX_DOWNSCALE_DIM = 2400
+_MAX_UPSCALED_LONG_DIM = 3400
 _MIN_READABLE_DIM = 16
+_LOW_CONFIDENCE_THRESHOLD = 55.0
 
 
 def _tesseract_env() -> dict[str, str]:
@@ -31,6 +36,18 @@ def _tesseract_env() -> dict[str, str]:
 
 _STATUS_BAR_TOKEN_RE = re.compile(r"^(?:\d{1,2}:\d{2}|[345]G|LTE|\d{1,3}%)$", re.IGNORECASE)
 _TIMESTAMP_ONLY_RE = re.compile(r"^\d{1,2}:\d{2}(?:\s*(?:AM|PM))?$", re.IGNORECASE)
+_DATE_DIVIDER_RE = re.compile(
+    r"^(?:today|yesterday|today'?s messages|unread|आज|कल|आजचे\s+संदेश)$",
+    re.IGNORECASE,
+)
+_READ_RECEIPT_ONLY_RE = re.compile(
+    r"^(?:[✓✔☑]{1,2}|vv|read|delivered|seen|sent)$",
+    re.IGNORECASE,
+)
+_TRAILING_RECEIPT_RE = re.compile(
+    r"(?:\s+\d{1,2}:\d{2}(?:\s*(?:AM|PM))?)?(?:\s*(?:[✓✔☑]{1,2}|vv))+$",
+    re.IGNORECASE,
+)
 _ROTATE_RE = re.compile(r"Rotate:\s*(\d+)")
 _CONF_RE = re.compile(r"Orientation confidence:\s*([0-9.]+)")
 
@@ -39,6 +56,7 @@ _CONF_RE = re.compile(r"Orientation confidence:\s*([0-9.]+)")
 class ChatBubble:
     speaker: str  # "sender" | "own"
     text: str
+    confidence: float = 100.0
 
 
 @dataclass(frozen=True)
@@ -57,6 +75,10 @@ class OcrResult:
     text: str
     sender_text: str
     bubbles: list[ChatBubble] = field(default_factory=list)
+    mean_confidence: float = 0.0
+    line_confidences: list[float] = field(default_factory=list)
+    psm_used: int = 6
+    low_confidence: bool = False
     engine: str = "tesseract"
     rotation_degrees: int = 0
     is_dark_mode: bool = False
@@ -156,8 +178,53 @@ def _mask_verified_qr_regions(gray_png_bytes: bytes) -> bytes:
     return buf.tobytes() if ok_enc else gray_png_bytes
 
 
+def _deskew_gray(gray_arr: np.ndarray) -> np.ndarray:
+    """Correct small page/screen tilt (1.2-12 deg) before OCR without hurting upright UI shots."""
+    _, fg = cv2.threshold(gray_arr, 0, 255, cv2.THRESH_BINARY_INV + cv2.THRESH_OTSU)
+    coords = np.column_stack(np.where(fg > 0))
+    total_px = gray_arr.shape[0] * gray_arr.shape[1]
+    if len(coords) < 200 or len(coords) > int(total_px * 0.6):
+        return gray_arr
+    # Compute small orientation adjustment relative to horizontal lines.
+    rect = cv2.minAreaRect(coords[:, ::-1].astype(np.float32))
+    angle = float(rect[-1])
+    if angle > 45.0:
+        angle -= 90.0
+    elif angle < -45.0:
+        angle += 90.0
+    if not (1.2 <= abs(angle) <= 12.0):
+        return gray_arr
+    h, w = gray_arr.shape[:2]
+    mat = cv2.getRotationMatrix2D((w / 2.0, h / 2.0), angle, 1.0)
+    return cv2.warpAffine(
+        gray_arr,
+        mat,
+        (w, h),
+        flags=cv2.INTER_CUBIC,
+        borderMode=cv2.BORDER_REPLICATE,
+    )
+
+
+def _normalize_ocr_dimensions(img: Image.Image) -> Image.Image:
+    short = min(img.width, img.height)
+    long = max(img.width, img.height)
+    if short < _MIN_SHORT_SIDE:
+        scale = min(_MIN_SHORT_SIDE / short, _MAX_UPSCALED_LONG_DIM / long)
+        if scale > 1.0:
+            return img.resize(
+                (max(1, round(img.width * scale)), max(1, round(img.height * scale))),
+                Image.Resampling.LANCZOS,
+            )
+        return img
+    if long > _MAX_DOWNSCALE_DIM:
+        resized = img.copy()
+        resized.thumbnail((_MAX_OCR_DIM, _MAX_OCR_DIM), Image.Resampling.LANCZOS)
+        return resized
+    return img
+
+
 def preprocess_image(source: bytes | Path) -> PreprocessedImage:
-    """Decode PNG/JPEG/WebP/HEIC, downscale large images, fix rotation, and invert dark mode."""
+    """Decode PNG/JPEG/WebP/HEIC, normalize size (>=1500px short side), rotate, deskew, invert."""
     raw = source.read_bytes() if isinstance(source, Path) else source
     with Image.open(io.BytesIO(raw)) as opened:
         img = ImageOps.exif_transpose(opened).convert("RGB")
@@ -174,12 +241,11 @@ def preprocess_image(source: bytes | Path) -> PreprocessedImage:
             raw_png_bytes=png,
         )
 
-    if max(img.width, img.height) > _MAX_OCR_DIM:
+    if max(img.width, img.height) > _MAX_DOWNSCALE_DIM:
         img.thumbnail((_MAX_OCR_DIM, _MAX_OCR_DIM), Image.Resampling.LANCZOS)
 
-    raw_png = _to_png_bytes(img)
     applied_rot = 0
-    # Probe OSD upfront only on landscape/square images to avoid doubling OCR CPU cost.
+    # Probe OSD upfront on landscape/square images before upscaling to keep CPU cost low.
     if img.width >= img.height and shutil.which("tesseract") is not None:
         gray_probe = img.convert("L")
         if ImageStat.Stat(gray_probe).mean[0] < 105:
@@ -188,15 +254,26 @@ def preprocess_image(source: bytes | Path) -> PreprocessedImage:
         if rot in (90, 180, 270):
             img = img.rotate(-rot, expand=True)
             applied_rot = rot
-            if max(img.width, img.height) > _MAX_OCR_DIM:
-                img.thumbnail((_MAX_OCR_DIM, _MAX_OCR_DIM), Image.Resampling.LANCZOS)
-            raw_png = _to_png_bytes(img)
+
+    img = _normalize_ocr_dimensions(img)
+    raw_png = _to_png_bytes(img)
 
     gray = img.convert("L")
     luma = ImageStat.Stat(gray).mean[0]
     is_dark = luma < 105
+    gray_arr = np.asarray(gray, dtype=np.uint8)
     if is_dark:
-        gray = ImageOps.invert(gray)
+        inverted = 255 - gray_arr
+        gray_arr = cv2.adaptiveThreshold(
+            inverted,
+            255,
+            cv2.ADAPTIVE_THRESH_GAUSSIAN_C,
+            cv2.THRESH_BINARY,
+            35,
+            11,
+        )
+    gray_arr = _deskew_gray(gray_arr)
+    gray_out = Image.fromarray(gray_arr, mode="L")
 
     return PreprocessedImage(
         width=img.width,
@@ -204,13 +281,17 @@ def preprocess_image(source: bytes | Path) -> PreprocessedImage:
         too_small=False,
         is_dark_mode=is_dark,
         rotation_degrees=applied_rot,
-        ocr_png_bytes=_to_png_bytes(gray),
+        ocr_png_bytes=_to_png_bytes(gray_out),
         raw_png_bytes=raw_png,
     )
 
 
-def _parse_tsv_bubbles(tsv: str, img_w: int, img_h: int) -> tuple[str, str, list[ChatBubble]]:
-    grouped: dict[tuple[int, int, int], list[tuple[int, int, int, int, str]]] = {}
+def _parse_tsv_bubbles(
+    tsv: str,
+    img_w: int,
+    img_h: int,
+) -> tuple[str, str, list[ChatBubble], float, int]:
+    grouped: dict[tuple[int, int, int], list[tuple[int, int, int, int, str, float | None]]] = {}
     min_line_px = int(img_h * 0.007) if img_h >= 1000 else 0
     top_bar_px = int(img_h * 0.032) if img_h >= 1000 else 0
     header_bar_px = int(img_h * 0.062) if img_h >= 1000 else 0
@@ -233,6 +314,11 @@ def _parse_tsv_bubbles(tsv: str, img_w: int, img_h: int) -> tuple[str, str, list
             line_num = int(cols[4])
         except ValueError:
             continue
+        try:
+            conf_val = float(cols[10])
+            word_conf: float | None = conf_val if conf_val >= 0 else None
+        except ValueError:
+            word_conf = None
 
         if height <= 3:
             continue
@@ -241,10 +327,10 @@ def _parse_tsv_bubbles(tsv: str, img_w: int, img_h: int) -> tuple[str, str, list
             continue
 
         grouped.setdefault((block_num, par_num, line_num), []).append(
-            (left, left + width, top, height, word)
+            (left, left + width, top, height, word, word_conf)
         )
 
-    parsed_lines: list[tuple[int, int, int, int, str]] = []
+    parsed_lines: list[tuple[int, int, int, int, str, float]] = []
     for key in sorted(grouped):
         words = grouped[key]
         line_top = min(w[2] for w in words)
@@ -254,21 +340,30 @@ def _parse_tsv_bubbles(tsv: str, img_w: int, img_h: int) -> tuple[str, str, list
         if saw_status_bar and line_top < header_bar_px and len(words) <= 3:
             continue
         line_text = " ".join(w[4] for w in words).strip()
-        if not line_text or _TIMESTAMP_ONLY_RE.match(line_text):
+        line_text = _TRAILING_RECEIPT_RE.sub("", line_text).strip()
+        if (
+            not line_text
+            or _TIMESTAMP_ONLY_RE.match(line_text)
+            or _DATE_DIVIDER_RE.match(line_text)
+            or _READ_RECEIPT_ONLY_RE.match(line_text)
+        ):
             continue
+        confs = [w[5] for w in words if w[5] is not None]
+        line_conf = round(sum(confs) / len(confs), 1) if confs else 0.0
         min_x = min(w[0] for w in words)
         max_x = max(w[1] for w in words)
-        parsed_lines.append((line_top, line_max_h, min_x, max_x, line_text))
+        parsed_lines.append((line_top, line_max_h, min_x, max_x, line_text, line_conf))
 
     bubbles: list[ChatBubble] = []
     all_lines: list[str] = []
     sender_lines: list[str] = []
+    kept_confs: list[float] = []
 
-    for idx, (line_top, line_max_h, min_x, max_x, line_text) in enumerate(parsed_lines):
+    for idx, (line_top, line_max_h, min_x, max_x, line_text, line_conf) in enumerate(parsed_lines):
         # Skip small muted speaker labels rendered above each bubble body when immediately
         # followed by a taller message line aligned to the same bubble margin.
         if idx + 1 < len(parsed_lines) and len(line_text.split()) <= 2 and len(line_text) <= 24:
-            next_top, next_h, next_min_x, _, _ = parsed_lines[idx + 1]
+            next_top, next_h, next_min_x, _, _, _ = parsed_lines[idx + 1]
             v_gap = next_top - line_top
             if (
                 0 < v_gap <= max(60, int(img_h * 0.03))
@@ -284,13 +379,16 @@ def _parse_tsv_bubbles(tsv: str, img_w: int, img_h: int) -> tuple[str, str, list
         all_lines.append(line_text)
         if speaker == "sender":
             sender_lines.append(line_text)
-        bubbles.append(ChatBubble(speaker=speaker, text=line_text))
+        kept_confs.append(line_conf)
+        bubbles.append(ChatBubble(speaker=speaker, text=line_text, confidence=line_conf))
 
     full_text = "\n".join(all_lines)
     alnum_count = sum(1 for ch in full_text if unicodedata.category(ch).startswith(("L", "N")))
     if alnum_count < 3:
-        return "", "", []
-    return full_text, "\n".join(sender_lines) if sender_lines else full_text, bubbles
+        return "", "", [], 0.0, 0
+    mean_conf = round(sum(kept_confs) / len(kept_confs), 1) if kept_confs else 0.0
+    sender_out = "\n".join(sender_lines) if sender_lines else full_text
+    return full_text, sender_out, bubbles, mean_conf, alnum_count
 
 
 def extract_text_from_image(
@@ -299,7 +397,7 @@ def extract_text_from_image(
     requested_langs: tuple[str, ...] = _REQUIRED_LANGS,
     timeout_seconds: float = 15.0,
 ) -> OcrResult:
-    """Run local Tesseract OCR with preprocessing, timeout guard, and bubble separation."""
+    """Run local Tesseract OCR (--psm 6 then --psm 4) with preprocessing and per-line confidence."""
     prep = source if isinstance(source, PreprocessedImage) else preprocess_image(source)
     if prep.too_small:
         return OcrResult(
@@ -324,42 +422,46 @@ def extract_text_from_image(
 
     lang_arg = "+".join(active)
     ocr_input = _mask_verified_qr_regions(prep.ocr_png_bytes)
-    try:
-        proc = subprocess.run(
-            ["tesseract", "stdin", "stdout", "-l", lang_arg, "--psm", "6", "tsv"],
-            input=ocr_input,
-            capture_output=True,
-            timeout=timeout_seconds,
-            check=False,
-            env=_tesseract_env(),
-        )
-    except subprocess.TimeoutExpired:
-        log.warning("ocr.timeout", timeout_seconds=timeout_seconds)
+
+    def _run_psm(
+        psm: int, budget: float
+    ) -> tuple[subprocess.CompletedProcess[bytes] | None, bool, str | None]:
+        try:
+            proc = subprocess.run(
+                ["tesseract", "stdin", "stdout", "-l", lang_arg, "--psm", str(psm), "tsv"],
+                input=ocr_input,
+                capture_output=True,
+                timeout=budget,
+                check=False,
+                env=_tesseract_env(),
+            )
+            return proc, False, None
+        except subprocess.TimeoutExpired:
+            return None, True, "OCR timed out before finishing"
+        except OSError as exc:
+            return None, False, str(exc)
+
+    started = time.monotonic()
+    proc6, timed_out6, err6 = _run_psm(6, timeout_seconds)
+    if timed_out6 or proc6 is None:
+        if timed_out6:
+            log.warning("ocr.timeout", timeout_seconds=timeout_seconds)
+        else:
+            log.warning("ocr.engine_failed", error=err6)
         return OcrResult(
             text="",
             sender_text="",
             rotation_degrees=prep.rotation_degrees,
             is_dark_mode=prep.is_dark_mode,
             missing_langs=missing,
-            timed_out=True,
+            timed_out=timed_out6,
             failed=True,
-            error="OCR timed out before finishing",
-        )
-    except OSError as exc:
-        log.warning("ocr.engine_failed", error=str(exc))
-        return OcrResult(
-            text="",
-            sender_text="",
-            rotation_degrees=prep.rotation_degrees,
-            is_dark_mode=prep.is_dark_mode,
-            missing_langs=missing,
-            failed=True,
-            error=str(exc),
+            error=err6,
         )
 
-    if proc.returncode != 0:
-        err = proc.stderr.decode("utf-8", errors="replace").strip()
-        log.warning("ocr.nonzero_exit", code=proc.returncode, error=err[:200])
+    if proc6.returncode != 0:
+        err = proc6.stderr.decode("utf-8", errors="replace").strip()
+        log.warning("ocr.nonzero_exit", code=proc6.returncode, error=err[:200])
         return OcrResult(
             text="",
             sender_text="",
@@ -370,12 +472,34 @@ def extract_text_from_image(
             error=err[:200] or "Tesseract OCR failed",
         )
 
-    tsv = proc.stdout.decode("utf-8", errors="replace")
-    full_text, sender_text, bubbles = _parse_tsv_bubbles(tsv, prep.width, prep.height)
+    tsv6 = proc6.stdout.decode("utf-8", errors="replace")
+    parsed6 = _parse_tsv_bubbles(tsv6, prep.width, prep.height)
+    best_psm = 6
+    best_parsed = parsed6
+
+    elapsed = time.monotonic() - started
+    remaining = timeout_seconds - elapsed
+    if remaining > 1.0 and elapsed < timeout_seconds * 0.7:
+        proc4, timed_out4, _ = _run_psm(4, remaining)
+        if not timed_out4 and proc4 is not None and proc4.returncode == 0:
+            tsv4 = proc4.stdout.decode("utf-8", errors="replace")
+            parsed4 = _parse_tsv_bubbles(tsv4, prep.width, prep.height)
+            min_keep_alnum = max(8, int(parsed6[4] * 0.75))
+            if parsed4[0] and parsed4[4] >= min_keep_alnum and parsed4[3] > parsed6[3]:
+                best_psm = 4
+                best_parsed = parsed4
+
+    full_text, sender_text, bubbles, mean_conf, _ = best_parsed
+    line_confs = [b.confidence for b in bubbles]
+    low_conf = bool(full_text) and len(bubbles) >= 1 and mean_conf < _LOW_CONFIDENCE_THRESHOLD
     return OcrResult(
         text=full_text,
         sender_text=sender_text,
         bubbles=bubbles,
+        mean_confidence=mean_conf,
+        line_confidences=line_confs,
+        psm_used=best_psm,
+        low_confidence=low_conf,
         engine="tesseract",
         rotation_degrees=prep.rotation_degrees,
         is_dark_mode=prep.is_dark_mode,

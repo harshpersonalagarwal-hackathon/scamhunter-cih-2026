@@ -73,3 +73,25 @@ families:
     # A warning in sentence 1 must not suppress an actual ask in sentence 2.
     tricky = "Do not share with strangers. Share your OTP with our agent now."
     assert [e.rule_hint for e in analyze_signals(tricky, config=cfg)] == ["ask.secret"]
+
+
+def test_ocr_noise_tolerance_only_applies_in_ocr_mode() -> None:
+    noisy_ocr = (
+        "Urgent: Your b1ock acc0unt is suspended. Ver1fy KYC now or pay rnoney charge today."
+    )
+    ocr_hints = {e.rule_hint for e in analyze_signals(noisy_ocr, ocr_mode=True)}
+    assert "claim.bank_wallet" in ocr_hints
+    assert "threat.consequence" in ocr_hints
+    assert "ask.pay" in ocr_hints
+
+    # Edit distance 1 (e.g. "bant" -> "bank", "bloked" -> "blocked") works ONLY when ocr_mode=True.
+    typo_scam = "Your bant accout is bloked today. Pay verification charges."
+    assert "threat.consequence" not in {
+        e.rule_hint for e in analyze_signals(typo_scam, ocr_mode=False)
+    }
+    typo_ocr_hints = {e.rule_hint for e in analyze_signals(typo_scam, ocr_mode=True)}
+    assert {"claim.bank_wallet", "threat.consequence", "ask.pay"} <= typo_ocr_hints
+
+    # Common 4-letter stopwords must NOT false-trigger ask.pay even with ocr_mode=True.
+    benign_ocr = "I sent 500 for dinner split. Back at bank branch tomorrow."
+    assert "ask.pay" not in {e.rule_hint for e in analyze_signals(benign_ocr, ocr_mode=True)}

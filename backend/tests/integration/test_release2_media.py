@@ -287,3 +287,28 @@ async def test_release2_demo_scenarios_run_real_ocr_and_qr(api_client: AsyncClie
         assert resp.status_code == 202
         res = await _poll_check_done(api_client, resp.json()["check_id"])
         assert res["verdict"] == "SUSPICIOUS", f"Demo {scenario} did not return SUSPICIOUS"
+
+
+async def test_low_ocr_confidence_without_hard_rule_returns_inconclusive(
+    api_client: AsyncClient,
+) -> None:
+    from scamhunter.intake.ocr import OcrResult
+
+    img_bytes = (IMG_DIR / "shot_benign_31_benign_01.png").read_bytes()
+    low_ocr = OcrResult(
+        text="garbled blurry text maybe notice",
+        sender_text="garbled blurry text maybe notice",
+        mean_confidence=32.0,
+        line_confidences=[32.0],
+        low_confidence=True,
+    )
+    with patch("scamhunter.pipeline._scan_image_sync", return_value=(low_ocr, [])):
+        resp = await api_client.post(
+            "/api/checks",
+            files={"file": ("blurry.png", img_bytes, "image/png")},
+        )
+        assert resp.status_code == 202
+        res = await _poll_check_done(api_client, resp.json()["check_id"])
+    assert res["verdict"] == "INCONCLUSIVE"
+    joined_reasons = " ".join(str(r) for r in res["reasons"]).lower()  # type: ignore[arg-type]
+    assert "clearer screenshot" in joined_reasons

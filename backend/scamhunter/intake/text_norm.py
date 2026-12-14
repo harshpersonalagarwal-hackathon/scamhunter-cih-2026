@@ -409,3 +409,36 @@ def tokenize_for_matching(
             )
         )
     return NormalizedText(normalized=norm, tokens=tuple(tokens))
+
+
+_OCR_CONFUSION_PAIRS: tuple[tuple[str, str], ...] = (
+    ("rn", "m"),
+    ("vv", "w"),
+    ("0", "o"),
+    ("1", "l"),
+    ("1", "i"),
+    ("5", "s"),
+    ("|", "l"),
+)
+
+
+def ocr_confusable_variants(token: str) -> tuple[str, ...]:
+    """Return bounded ASCII OCR-unconfused candidates (only used on OCR-derived text)."""
+    if not token or not token.isascii() or len(token) < 3:
+        return ()
+    variants: list[str] = []
+    seen: set[str] = {token}
+    queue = [token]
+    for src, dst in _OCR_CONFUSION_PAIRS:
+        next_batch: list[str] = []
+        for cur in queue:
+            if src in cur:
+                cand = cur.replace(src, dst)
+                if cand not in seen:
+                    seen.add(cand)
+                    variants.append(cand)
+                    next_batch.append(cand)
+        queue.extend(next_batch[:4])
+        if len(variants) >= 8:
+            break
+    return tuple(variants[:8])
