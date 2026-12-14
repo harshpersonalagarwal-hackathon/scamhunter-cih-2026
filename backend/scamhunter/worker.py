@@ -1,4 +1,5 @@
 import asyncio
+import contextlib
 from typing import cast
 from uuid import UUID
 
@@ -76,11 +77,24 @@ class WorkerSettings:
 
 
 async def create_arq_pool(redis_url: str) -> ArqRedis | None:
+    if not redis_url.strip():
+        return None
+    probe: Redis | None = None
     try:
-        pool = await create_pool(RedisSettings.from_dsn(redis_url))
+        probe = Redis.from_url(redis_url, socket_connect_timeout=0.5, socket_timeout=0.5)
+        await probe.ping()
+        await probe.aclose()
+        probe = None
+        redis_settings = RedisSettings.from_dsn(redis_url)
+        redis_settings.conn_retries = 0
+        redis_settings.conn_retry_delay = 0
+        pool = await create_pool(redis_settings)
         await pool.ping()
         return pool
-    except (RedisError, OSError):
+    except (RedisError, OSError, TimeoutError):
+        if probe is not None:
+            with contextlib.suppress(Exception):
+                await probe.aclose()
         return None
 
 

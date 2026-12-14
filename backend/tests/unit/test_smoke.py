@@ -106,3 +106,31 @@ def test_dockerfile_copy_sources_not_excluded_by_dockerignore() -> None:
                 # Directory-level ignore without `/*` drops children before `!` exceptions.
                 assert parent not in rules, f"Parent {parent} in .dockerignore blocks {src}"
             assert not is_ignored(src), f"Dockerfile COPY source {src} is excluded by .dockerignore"
+
+
+async def test_inline_queue_skips_redis_connect_and_unreachable_pool_fails_fast(
+    tmp_path,
+) -> None:
+    import time
+
+    from scamhunter.config import Settings
+    from scamhunter.main import create_app
+    from scamhunter.worker import create_arq_pool
+
+    settings = Settings(
+        database_url=f"sqlite+aiosqlite:///{tmp_path / 'inline.db'}",
+        upload_dir=str(tmp_path / "up"),
+        pack_dir=str(tmp_path / "pk"),
+        queue="inline",
+        redis_url="redis://127.0.0.1:1/0",
+    )
+    app = create_app(settings, manage_redis=True)
+    with patch("scamhunter.main.create_arq_pool") as mock_pool:
+        async with app.router.lifespan_context(app):
+            assert app.state.redis_client is None
+    mock_pool.assert_not_called()
+
+    t0 = time.monotonic()
+    pool = await create_arq_pool("redis://127.0.0.1:1/0")
+    assert pool is None
+    assert (time.monotonic() - t0) < 2.0
