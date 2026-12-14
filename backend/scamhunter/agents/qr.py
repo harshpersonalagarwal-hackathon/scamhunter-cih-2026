@@ -180,8 +180,9 @@ def analyze_upi_payload(
     am_raw = unquote(qs.get("am", [""])[0]).strip()
 
     evidences: list[TrustEvidence] = []
+    is_redacted_upi = pa.startswith("[UPI_") and pa.endswith("]")
     user_part, _, psp_part = pa.partition("@")
-    if not pa or not user_part.strip() or not psp_part.strip():
+    if not pa or (not is_redacted_upi and (not user_part.strip() or not psp_part.strip())):
         evidences.append(
             TrustEvidence(
                 rule_hint="analysis_incomplete",
