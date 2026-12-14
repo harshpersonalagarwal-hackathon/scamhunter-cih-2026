@@ -1,0 +1,10 @@
+{
+  "case_id": "echallan_sms",
+  "category": "apk",
+  "case_file": "fixtures/cases/apk/echallan_sms.apk",
+  "expected_verdict": "SUSPICIOUS",
+  "must_fire": [
+    "apk.sms_perms_govt_label"
+  ],
+  "must_not_fire": []
+}

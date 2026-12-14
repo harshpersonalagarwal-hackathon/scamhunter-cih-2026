@@ -1,0 +1,8 @@
+{
+  "case_id": "chat_loan_02",
+  "category": "chat",
+  "case_file": "fixtures/cases/chat/chat_loan_02.json",
+  "expected_verdict": "SUSPICIOUS",
+  "must_fire": [],
+  "must_not_fire": []
+}

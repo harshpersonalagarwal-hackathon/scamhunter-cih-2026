@@ -1,0 +1,16 @@
+{
+  "id": "chat_kyc_06",
+  "lang": "mr",
+  "label": "scam",
+  "stages": [
+    "pressure",
+    "payment_ask"
+  ],
+  "messages": [
+    {
+      "from": "AD-FXBANK-P",
+      "text": "AD-FXBANK-P: प्रिय ग्राहक, तुमचे Fixture Bank केवायसी आज बंद होणार आहे. खाते वाचवण्यासाठी लगेच लिंकवर अपडेट करा: https://fixturebank-kyc.example/kyc",
+      "time": "09:15"
+    }
+  ]
+}

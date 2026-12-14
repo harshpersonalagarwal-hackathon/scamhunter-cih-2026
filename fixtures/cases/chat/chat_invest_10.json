@@ -1,0 +1,33 @@
+{
+  "id": "chat_invest_10",
+  "lang": "en",
+  "label": "scam",
+  "stages": [
+    "hook",
+    "trust_building",
+    "pressure",
+    "payment_ask"
+  ],
+  "messages": [
+    {
+      "from": "VIP Mentor",
+      "text": "Welcome Rohan! Join our VIP trading desk for guaranteed 30% weekly profit.",
+      "time": "10:10"
+    },
+    {
+      "from": "Member Proof",
+      "text": "Look at yesterday profit payout screenshot of Rs 33000. All members withdraw daily.",
+      "time": "10:14"
+    },
+    {
+      "from": "VIP Mentor",
+      "text": "Batch closes in 10 minutes. Seats are filling fast, do not tell outsiders.",
+      "time": "10:18"
+    },
+    {
+      "from": "VIP Mentor",
+      "text": "Send Rs 5000 registration to help@okfixture or register at https://xn--fixturebnk-kyc.test/vip",
+      "time": "10:22"
+    }
+  ]
+}

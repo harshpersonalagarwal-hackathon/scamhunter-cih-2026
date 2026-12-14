@@ -1,0 +1,8 @@
+{
+  "case_id": "chat_injection_01",
+  "category": "chat",
+  "case_file": "fixtures/cases/chat/chat_injection_01.json",
+  "expected_verdict": "SUSPICIOUS",
+  "must_fire": [],
+  "must_not_fire": []
+}

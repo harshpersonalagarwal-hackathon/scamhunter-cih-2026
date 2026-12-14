@@ -1,0 +1,8 @@
+{
+  "case_id": "qr_05_blurred",
+  "category": "qr",
+  "case_file": "fixtures/cases/qr/qr_05_blurred.png",
+  "expected_verdict": "INCONCLUSIVE",
+  "must_fire": [],
+  "must_not_fire": []
+}

@@ -1,0 +1,8 @@
+{
+  "case_id": "shot_edge_8000",
+  "category": "image",
+  "case_file": "fixtures/cases/image/shot_edge_8000.png",
+  "expected_verdict": "INCONCLUSIVE",
+  "must_fire": [],
+  "must_not_fire": []
+}

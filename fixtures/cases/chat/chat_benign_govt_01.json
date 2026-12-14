@@ -1,0 +1,15 @@
+{
+  "id": "chat_benign_govt_01",
+  "lang": "en",
+  "label": "benign",
+  "stages": [
+    "benign"
+  ],
+  "messages": [
+    {
+      "from": "VM-FXGOVT-G",
+      "text": "VM-FXGOVT-G: Advisory from Fixture Cyber Cell: verify official notices on https://fxgovt.gov.in and call 1930 to report cyber fraud.",
+      "time": "11:45"
+    }
+  ]
+}

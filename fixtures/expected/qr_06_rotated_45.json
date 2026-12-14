@@ -1,0 +1,8 @@
+{
+  "case_id": "qr_06_rotated_45",
+  "category": "qr",
+  "case_file": "fixtures/cases/qr/qr_06_rotated_45.png",
+  "expected_verdict": "NO_STRONG_EVIDENCE",
+  "must_fire": [],
+  "must_not_fire": []
+}

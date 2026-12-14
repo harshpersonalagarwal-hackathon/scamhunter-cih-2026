@@ -1,0 +1,8 @@
+{
+  "case_id": "boot_sms",
+  "category": "apk",
+  "case_file": "fixtures/cases/apk/boot_sms.apk",
+  "expected_verdict": "SUSPICIOUS",
+  "must_fire": [],
+  "must_not_fire": []
+}

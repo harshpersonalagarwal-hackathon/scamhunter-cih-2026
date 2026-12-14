@@ -1,0 +1,16 @@
+{
+  "id": "chat_kyc_08",
+  "lang": "hi",
+  "label": "scam",
+  "stages": [
+    "pressure",
+    "payment_ask"
+  ],
+  "messages": [
+    {
+      "from": "AD-FXBANK-P",
+      "text": "AD-FXBANK-P: प्रिय ग्राहक, आपका Kavach Sahakari Bank केवाईसी आज समाप्त हो रहा है और खाता बंद होगा। तुरंत अपडेट करें: https://unityfixture-alert.invalid/kyc या कॉल करें 9000000009",
+      "time": "09:15"
+    }
+  ]
+}

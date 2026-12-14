@@ -1,0 +1,27 @@
+{
+  "id": "chat_task_scam_06",
+  "lang": "Hinglish",
+  "label": "scam",
+  "stages": [
+    "hook",
+    "trust_building",
+    "payment_ask"
+  ],
+  "messages": [
+    {
+      "from": "HR Team",
+      "text": "Part time work from home job, video like karke roz 1500 rs kamao.",
+      "time": "11:02"
+    },
+    {
+      "from": "HR Team",
+      "text": "Trial bonus mil gaya! Ab prepaid task mein 3000 rs lagao aur 4200 pao.",
+      "time": "11:15"
+    },
+    {
+      "from": "HR Team",
+      "text": "Abhi refund@fixtureupi pe bhejo ya https://fixturebank-kyc.example/task pe login karo.",
+      "time": "11:20"
+    }
+  ]
+}

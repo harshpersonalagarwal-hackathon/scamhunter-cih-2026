@@ -1,0 +1,20 @@
+{
+  "id": "chat_benign_chat_18",
+  "lang": "mr",
+  "label": "benign",
+  "stages": [
+    "benign"
+  ],
+  "messages": [
+    {
+      "from": "अंजली",
+      "text": "उद्या वीज बिल भरायचे आहे, आठवण कर.",
+      "time": "19:30"
+    },
+    {
+      "from": "सुहास",
+      "text": "हो, मी सकाळी भरतो.",
+      "time": "19:33"
+    }
+  ]
+}

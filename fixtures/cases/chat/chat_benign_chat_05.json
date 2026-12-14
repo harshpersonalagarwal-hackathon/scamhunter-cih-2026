@@ -1,0 +1,20 @@
+{
+  "id": "chat_benign_chat_05",
+  "lang": "Hinglish",
+  "label": "benign",
+  "stages": [
+    "benign"
+  ],
+  "messages": [
+    {
+      "from": "Vikram",
+      "text": "Bhai dinner ke baad payment split kar lenge.",
+      "time": "21:00"
+    },
+    {
+      "from": "Rohan",
+      "text": "Haan theek hai, mera hissa 320 rs hua.",
+      "time": "21:02"
+    }
+  ]
+}

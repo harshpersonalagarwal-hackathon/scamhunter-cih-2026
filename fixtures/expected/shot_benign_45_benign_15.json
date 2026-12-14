@@ -1,0 +1,8 @@
+{
+  "case_id": "shot_benign_45_benign_15",
+  "category": "image",
+  "case_file": "fixtures/cases/image/shot_benign_45_benign_15.png",
+  "expected_verdict": "NO_STRONG_EVIDENCE",
+  "must_fire": [],
+  "must_not_fire": []
+}

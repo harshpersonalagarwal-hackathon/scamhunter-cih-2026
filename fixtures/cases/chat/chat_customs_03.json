@@ -1,0 +1,16 @@
+{
+  "id": "chat_customs_03",
+  "lang": "en",
+  "label": "scam",
+  "stages": [
+    "pressure",
+    "payment_ask"
+  ],
+  "messages": [
+    {
+      "from": "9000000034",
+      "text": "Customs Alert: Your parcel is stuck at airport customs with illegal items. Pay clearance fee Rs 4500 to freshmart@fixtureupi or verify at https://kavach-kyc.example/customs.",
+      "time": "15:22"
+    }
+  ]
+}

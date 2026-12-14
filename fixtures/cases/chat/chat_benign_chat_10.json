@@ -1,0 +1,20 @@
+{
+  "id": "chat_benign_chat_10",
+  "lang": "en",
+  "label": "benign",
+  "stages": [
+    "benign"
+  ],
+  "messages": [
+    {
+      "from": "Suresh",
+      "text": "Our apartment maintenance invoice for Rs 1200 is due on Monday.",
+      "time": "08:45"
+    },
+    {
+      "from": "Kavita",
+      "text": "Got it, I will pay through the society desk.",
+      "time": "08:50"
+    }
+  ]
+}

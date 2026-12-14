@@ -1,0 +1,33 @@
+{
+  "id": "chat_invest_02",
+  "lang": "en",
+  "label": "scam",
+  "stages": [
+    "hook",
+    "trust_building",
+    "pressure",
+    "payment_ask"
+  ],
+  "messages": [
+    {
+      "from": "VIP Mentor",
+      "text": "Welcome Amit! Join our VIP trading desk for guaranteed 30% weekly profit.",
+      "time": "10:10"
+    },
+    {
+      "from": "Member Proof",
+      "text": "Look at yesterday profit payout screenshot of Rs 21000. All members withdraw daily.",
+      "time": "10:14"
+    },
+    {
+      "from": "VIP Mentor",
+      "text": "Batch closes in 10 minutes. Seats are filling fast, do not tell outsiders.",
+      "time": "10:18"
+    },
+    {
+      "from": "VIP Mentor",
+      "text": "Send Rs 3000 registration to verify@okfixture or register at https://unityfixture-alert.invalid/vip",
+      "time": "10:22"
+    }
+  ]
+}

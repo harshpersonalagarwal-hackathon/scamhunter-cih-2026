@@ -1,0 +1,20 @@
+{
+  "id": "chat_benign_chat_06",
+  "lang": "en",
+  "label": "benign",
+  "stages": [
+    "benign"
+  ],
+  "messages": [
+    {
+      "from": "Anjali",
+      "text": "Never share your OTP with anyone even if they claim to be from a bank.",
+      "time": "09:40"
+    },
+    {
+      "from": "Meera",
+      "text": "Agreed, always verify in the official app.",
+      "time": "09:41"
+    }
+  ]
+}

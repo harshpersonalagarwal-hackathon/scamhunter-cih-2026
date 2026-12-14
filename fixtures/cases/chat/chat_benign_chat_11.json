@@ -1,0 +1,20 @@
+{
+  "id": "chat_benign_chat_11",
+  "lang": "en",
+  "label": "benign",
+  "stages": [
+    "benign"
+  ],
+  "messages": [
+    {
+      "from": "Rohan",
+      "text": "Did you visit the bank branch today for passbook printing?",
+      "time": "10:05"
+    },
+    {
+      "from": "Priya",
+      "text": "Yes, Fixture Bank is closed on Saturday.",
+      "time": "10:06"
+    }
+  ]
+}

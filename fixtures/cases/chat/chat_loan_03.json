@@ -1,0 +1,16 @@
+{
+  "id": "chat_loan_03",
+  "lang": "en",
+  "label": "scam",
+  "stages": [
+    "pressure",
+    "payment_ask"
+  ],
+  "messages": [
+    {
+      "from": "9000000044",
+      "text": "Final warning from Instant Loan Recovery: Pay Rs 8500 today to freshmart@fixtureupi or we will send edited photos to all your phone contacts.",
+      "time": "20:10"
+    }
+  ]
+}

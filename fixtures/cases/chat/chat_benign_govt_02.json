@@ -1,0 +1,15 @@
+{
+  "id": "chat_benign_govt_02",
+  "lang": "hi",
+  "label": "benign",
+  "stages": [
+    "benign"
+  ],
+  "messages": [
+    {
+      "from": "JD-FXRTO-G",
+      "text": "JD-FXRTO-G: सरकारी सूचना: किसी भी अनजान लिंक पर क्लिक न करें। आधिकारिक जानकारी https://fxgovt.gov.in पर देखें।",
+      "time": "11:45"
+    }
+  ]
+}

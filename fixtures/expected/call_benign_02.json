@@ -1,0 +1,8 @@
+{
+  "case_id": "call_benign_02",
+  "category": "call",
+  "case_file": "fixtures/cases/call/call_benign_02.txt",
+  "expected_verdict": "NO_STRONG_EVIDENCE",
+  "must_fire": [],
+  "must_not_fire": []
+}

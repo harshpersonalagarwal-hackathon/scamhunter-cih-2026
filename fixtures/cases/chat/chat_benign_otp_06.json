@@ -1,0 +1,15 @@
+{
+  "id": "chat_benign_otp_06",
+  "lang": "en",
+  "label": "benign",
+  "stages": [
+    "benign"
+  ],
+  "messages": [
+    {
+      "from": "AD-FXBANK-T",
+      "text": "AD-FXBANK-T: 410822 is your OTP for Fixture Bank login. Do not share it with anyone. For help visit https://fixturebank.bank.in.",
+      "time": "10:30"
+    }
+  ]
+}

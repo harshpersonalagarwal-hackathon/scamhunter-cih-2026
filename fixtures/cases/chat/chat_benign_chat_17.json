@@ -1,0 +1,20 @@
+{
+  "id": "chat_benign_chat_17",
+  "lang": "hi",
+  "label": "benign",
+  "stages": [
+    "benign"
+  ],
+  "messages": [
+    {
+      "from": "रोहन",
+      "text": "अमित, स्कूल की फीस की रसीद मिल गई क्या?",
+      "time": "17:05"
+    },
+    {
+      "from": "अमित",
+      "text": "हाँ, आज दोपहर जमा कर दी।",
+      "time": "17:08"
+    }
+  ]
+}

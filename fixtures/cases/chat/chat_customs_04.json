@@ -1,0 +1,16 @@
+{
+  "id": "chat_customs_04",
+  "lang": "hi",
+  "label": "scam",
+  "stages": [
+    "pressure",
+    "payment_ask"
+  ],
+  "messages": [
+    {
+      "from": "9000000035",
+      "text": "कस्टम विभाग: आपका पार्सल एयरपोर्ट पर रोक लिया गया है। छुड़ाने के लिए 4500 रुपये support@okfixture पर तुरंत जमा करें।",
+      "time": "15:22"
+    }
+  ]
+}

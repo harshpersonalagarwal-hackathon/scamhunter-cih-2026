@@ -1,0 +1,8 @@
+{
+  "case_id": "call_bank_screenshare_02",
+  "category": "call",
+  "case_file": "fixtures/cases/call/call_bank_screenshare_02.txt",
+  "expected_verdict": "SUSPICIOUS",
+  "must_fire": [],
+  "must_not_fire": []
+}

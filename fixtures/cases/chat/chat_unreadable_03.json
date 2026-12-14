@@ -1,0 +1,13 @@
+{
+  "id": "chat_unreadable_03",
+  "lang": "en",
+  "label": "unreadable",
+  "stages": [],
+  "messages": [
+    {
+      "from": "Neha",
+      "text": "Ok",
+      "time": "09:00"
+    }
+  ]
+}

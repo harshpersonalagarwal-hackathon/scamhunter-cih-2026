@@ -1,0 +1,8 @@
+{
+  "case_id": "call_short_01",
+  "category": "call",
+  "case_file": "fixtures/cases/call/call_short_01.txt",
+  "expected_verdict": "INCONCLUSIVE",
+  "must_fire": [],
+  "must_not_fire": []
+}

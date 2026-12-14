@@ -1,0 +1,10 @@
+{
+  "case_id": "qr_03_lookalike_url",
+  "category": "qr",
+  "case_file": "fixtures/cases/qr/qr_03_lookalike_url.png",
+  "expected_verdict": "SUSPICIOUS",
+  "must_fire": [
+    "url.typosquat"
+  ],
+  "must_not_fire": []
+}

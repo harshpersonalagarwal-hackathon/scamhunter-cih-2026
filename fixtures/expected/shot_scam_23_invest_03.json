@@ -1,0 +1,8 @@
+{
+  "case_id": "shot_scam_23_invest_03",
+  "category": "image",
+  "case_file": "fixtures/cases/image/shot_scam_23_invest_03.png",
+  "expected_verdict": "SUSPICIOUS",
+  "must_fire": [],
+  "must_not_fire": []
+}

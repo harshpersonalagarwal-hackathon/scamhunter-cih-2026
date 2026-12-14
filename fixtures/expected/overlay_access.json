@@ -1,0 +1,8 @@
+{
+  "case_id": "overlay_access",
+  "category": "apk",
+  "case_file": "fixtures/cases/apk/overlay_access.apk",
+  "expected_verdict": "SUSPICIOUS",
+  "must_fire": [],
+  "must_not_fire": []
+}

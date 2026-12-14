@@ -1,0 +1,8 @@
+{
+  "case_id": "qr_08_brand_mismatch",
+  "category": "qr",
+  "case_file": "fixtures/cases/qr/qr_08_brand_mismatch.png",
+  "expected_verdict": "SUSPICIOUS",
+  "must_fire": [],
+  "must_not_fire": []
+}

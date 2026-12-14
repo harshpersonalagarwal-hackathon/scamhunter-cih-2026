@@ -1,0 +1,16 @@
+{
+  "id": "chat_kyc_05",
+  "lang": "hi",
+  "label": "scam",
+  "stages": [
+    "pressure",
+    "payment_ask"
+  ],
+  "messages": [
+    {
+      "from": "AD-KAVACH-P",
+      "text": "AD-KAVACH-P: प्रिय ग्राहक, आपका Kavach Sahakari Bank केवाईसी आज समाप्त हो रहा है और खाता बंद होगा। तुरंत अपडेट करें: https://fxrto-challan.example/kyc या कॉल करें 9000000006",
+      "time": "09:15"
+    }
+  ]
+}

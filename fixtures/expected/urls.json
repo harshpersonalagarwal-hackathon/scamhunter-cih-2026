@@ -1,0 +1,8 @@
+{
+  "case_id": "urls",
+  "category": "url",
+  "case_file": "fixtures/cases/url/urls.json",
+  "expected_verdict": "SUSPICIOUS",
+  "must_fire": [],
+  "must_not_fire": []
+}

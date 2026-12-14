@@ -1,0 +1,10 @@
+{
+  "case_id": "qr_01_refund_pay",
+  "category": "qr",
+  "case_file": "fixtures/cases/qr/qr_01_refund_pay.png",
+  "expected_verdict": "SUSPICIOUS",
+  "must_fire": [
+    "qr.upi_pay_refund_story"
+  ],
+  "must_not_fire": []
+}

@@ -1,0 +1,8 @@
+{
+  "case_id": "bomb_like",
+  "category": "apk",
+  "case_file": "fixtures/cases/apk/bomb_like.apk",
+  "expected_verdict": "INCONCLUSIVE",
+  "must_fire": [],
+  "must_not_fire": []
+}

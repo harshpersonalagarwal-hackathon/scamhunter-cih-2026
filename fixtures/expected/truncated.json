@@ -1,0 +1,8 @@
+{
+  "case_id": "truncated",
+  "category": "apk",
+  "case_file": "fixtures/cases/apk/truncated.apk",
+  "expected_verdict": "INCONCLUSIVE",
+  "must_fire": [],
+  "must_not_fire": []
+}

@@ -1,0 +1,1060 @@
+{
+  "count": 120,
+  "urls": [
+    {
+      "id": "url_001",
+      "url": "https://fixturebank.bank.in",
+      "label": "benign",
+      "expected_signals": [
+        "trust.bank_in"
+      ],
+      "note": "genuine .bank.in"
+    },
+    {
+      "id": "url_002",
+      "url": "https://fixturebank.bank.in/login",
+      "label": "benign",
+      "expected_signals": [
+        "trust.bank_in"
+      ],
+      "note": "genuine .bank.in"
+    },
+    {
+      "id": "url_003",
+      "url": "https://fixturebank.bank.in/accounts/help",
+      "label": "benign",
+      "expected_signals": [
+        "trust.bank_in"
+      ],
+      "note": "genuine .bank.in"
+    },
+    {
+      "id": "url_004",
+      "url": "https://fixturebank.bank.in/security/tips",
+      "label": "benign",
+      "expected_signals": [
+        "trust.bank_in"
+      ],
+      "note": "genuine .bank.in"
+    },
+    {
+      "id": "url_005",
+      "url": "https://unityfixture.bank.in",
+      "label": "benign",
+      "expected_signals": [
+        "trust.bank_in"
+      ],
+      "note": "genuine .bank.in"
+    },
+    {
+      "id": "url_006",
+      "url": "https://unityfixture.bank.in/login",
+      "label": "benign",
+      "expected_signals": [
+        "trust.bank_in"
+      ],
+      "note": "genuine .bank.in"
+    },
+    {
+      "id": "url_007",
+      "url": "https://unityfixture.bank.in/accounts/help",
+      "label": "benign",
+      "expected_signals": [
+        "trust.bank_in"
+      ],
+      "note": "genuine .bank.in"
+    },
+    {
+      "id": "url_008",
+      "url": "https://unityfixture.bank.in/security/tips",
+      "label": "benign",
+      "expected_signals": [
+        "trust.bank_in"
+      ],
+      "note": "genuine .bank.in"
+    },
+    {
+      "id": "url_009",
+      "url": "https://kavachsahakari.bank.in",
+      "label": "benign",
+      "expected_signals": [
+        "trust.bank_in"
+      ],
+      "note": "genuine .bank.in"
+    },
+    {
+      "id": "url_010",
+      "url": "https://kavachsahakari.bank.in/login",
+      "label": "benign",
+      "expected_signals": [
+        "trust.bank_in"
+      ],
+      "note": "genuine .bank.in"
+    },
+    {
+      "id": "url_011",
+      "url": "https://kavachsahakari.bank.in/accounts/help",
+      "label": "benign",
+      "expected_signals": [
+        "trust.bank_in"
+      ],
+      "note": "genuine .bank.in"
+    },
+    {
+      "id": "url_012",
+      "url": "https://kavachsahakari.bank.in/security/tips",
+      "label": "benign",
+      "expected_signals": [
+        "trust.bank_in"
+      ],
+      "note": "genuine .bank.in"
+    },
+    {
+      "id": "url_013",
+      "url": "https://fxgovt.gov.in",
+      "label": "benign",
+      "expected_signals": [
+        "trust.gov_in"
+      ],
+      "note": "genuine .gov.in"
+    },
+    {
+      "id": "url_014",
+      "url": "https://fxgovt.gov.in/notices",
+      "label": "benign",
+      "expected_signals": [
+        "trust.gov_in"
+      ],
+      "note": "genuine .gov.in"
+    },
+    {
+      "id": "url_015",
+      "url": "https://fxgovt.gov.in/verify",
+      "label": "benign",
+      "expected_signals": [
+        "trust.gov_in"
+      ],
+      "note": "genuine .gov.in"
+    },
+    {
+      "id": "url_016",
+      "url": "https://fxrto.gov.in",
+      "label": "benign",
+      "expected_signals": [
+        "trust.gov_in"
+      ],
+      "note": "genuine .gov.in"
+    },
+    {
+      "id": "url_017",
+      "url": "https://fxrto.gov.in/notices",
+      "label": "benign",
+      "expected_signals": [
+        "trust.gov_in"
+      ],
+      "note": "genuine .gov.in"
+    },
+    {
+      "id": "url_018",
+      "url": "https://fxrto.gov.in/verify",
+      "label": "benign",
+      "expected_signals": [
+        "trust.gov_in"
+      ],
+      "note": "genuine .gov.in"
+    },
+    {
+      "id": "url_019",
+      "url": "https://fixturebank.bank.in.login-verify-1.example/kyc",
+      "label": "scam",
+      "expected_signals": [
+        "url.lookalike_subdomain"
+      ],
+      "note": "brand in subdomain of unrelated domain"
+    },
+    {
+      "id": "url_020",
+      "url": "https://fixturebank.bank.in.login-verify-2.example/kyc",
+      "label": "scam",
+      "expected_signals": [
+        "url.lookalike_subdomain"
+      ],
+      "note": "brand in subdomain of unrelated domain"
+    },
+    {
+      "id": "url_021",
+      "url": "https://fixturebank.bank.in.login-verify-3.example/kyc",
+      "label": "scam",
+      "expected_signals": [
+        "url.lookalike_subdomain"
+      ],
+      "note": "brand in subdomain of unrelated domain"
+    },
+    {
+      "id": "url_022",
+      "url": "https://fixturebank.bank.in.login-verify-4.example/kyc",
+      "label": "scam",
+      "expected_signals": [
+        "url.lookalike_subdomain"
+      ],
+      "note": "brand in subdomain of unrelated domain"
+    },
+    {
+      "id": "url_023",
+      "url": "https://fixturebank.bank.in.login-verify-5.example/kyc",
+      "label": "scam",
+      "expected_signals": [
+        "url.lookalike_subdomain"
+      ],
+      "note": "brand in subdomain of unrelated domain"
+    },
+    {
+      "id": "url_024",
+      "url": "https://fixturebank.bank.in.login-verify-6.example/kyc",
+      "label": "scam",
+      "expected_signals": [
+        "url.lookalike_subdomain"
+      ],
+      "note": "brand in subdomain of unrelated domain"
+    },
+    {
+      "id": "url_025",
+      "url": "https://fixturebank.bank.in.login-verify-7.example/kyc",
+      "label": "scam",
+      "expected_signals": [
+        "url.lookalike_subdomain"
+      ],
+      "note": "brand in subdomain of unrelated domain"
+    },
+    {
+      "id": "url_026",
+      "url": "https://fixturebank.bank.in.login-verify-8.example/kyc",
+      "label": "scam",
+      "expected_signals": [
+        "url.lookalike_subdomain"
+      ],
+      "note": "brand in subdomain of unrelated domain"
+    },
+    {
+      "id": "url_027",
+      "url": "https://fixturebank.bank.in.login-verify-9.example/kyc",
+      "label": "scam",
+      "expected_signals": [
+        "url.lookalike_subdomain"
+      ],
+      "note": "brand in subdomain of unrelated domain"
+    },
+    {
+      "id": "url_028",
+      "url": "https://fixturebank.bank.in.login-verify-10.example/kyc",
+      "label": "scam",
+      "expected_signals": [
+        "url.lookalike_subdomain"
+      ],
+      "note": "brand in subdomain of unrelated domain"
+    },
+    {
+      "id": "url_029",
+      "url": "https://fixturebank.bank.in.login-verify-11.example/kyc",
+      "label": "scam",
+      "expected_signals": [
+        "url.lookalike_subdomain"
+      ],
+      "note": "brand in subdomain of unrelated domain"
+    },
+    {
+      "id": "url_030",
+      "url": "https://fixturebank.bank.in.login-verify-12.example/kyc",
+      "label": "scam",
+      "expected_signals": [
+        "url.lookalike_subdomain"
+      ],
+      "note": "brand in subdomain of unrelated domain"
+    },
+    {
+      "id": "url_031",
+      "url": "https://gov.in.portal-1.example.xyz/challan",
+      "label": "scam",
+      "expected_signals": [
+        "url.lookalike_gov_subdomain",
+        "url.risky_tld"
+      ],
+      "note": "gov.in in subdomain"
+    },
+    {
+      "id": "url_032",
+      "url": "https://gov.in.portal-2.example.xyz/challan",
+      "label": "scam",
+      "expected_signals": [
+        "url.lookalike_gov_subdomain",
+        "url.risky_tld"
+      ],
+      "note": "gov.in in subdomain"
+    },
+    {
+      "id": "url_033",
+      "url": "https://gov.in.portal-3.example.xyz/challan",
+      "label": "scam",
+      "expected_signals": [
+        "url.lookalike_gov_subdomain",
+        "url.risky_tld"
+      ],
+      "note": "gov.in in subdomain"
+    },
+    {
+      "id": "url_034",
+      "url": "https://gov.in.portal-4.example.xyz/challan",
+      "label": "scam",
+      "expected_signals": [
+        "url.lookalike_gov_subdomain",
+        "url.risky_tld"
+      ],
+      "note": "gov.in in subdomain"
+    },
+    {
+      "id": "url_035",
+      "url": "https://gov.in.portal-5.example.xyz/challan",
+      "label": "scam",
+      "expected_signals": [
+        "url.lookalike_gov_subdomain",
+        "url.risky_tld"
+      ],
+      "note": "gov.in in subdomain"
+    },
+    {
+      "id": "url_036",
+      "url": "https://gov.in.portal-6.example.xyz/challan",
+      "label": "scam",
+      "expected_signals": [
+        "url.lookalike_gov_subdomain",
+        "url.risky_tld"
+      ],
+      "note": "gov.in in subdomain"
+    },
+    {
+      "id": "url_037",
+      "url": "https://fіxturebank.example/login",
+      "label": "scam",
+      "expected_signals": [
+        "url.idn_homoglyph"
+      ],
+      "note": "punycode or Cyrillic confusable"
+    },
+    {
+      "id": "url_038",
+      "url": "https://fixturebаnk.example/kyc",
+      "label": "scam",
+      "expected_signals": [
+        "url.idn_homoglyph"
+      ],
+      "note": "punycode or Cyrillic confusable"
+    },
+    {
+      "id": "url_039",
+      "url": "https://unіtyfixture.test/login",
+      "label": "scam",
+      "expected_signals": [
+        "url.idn_homoglyph"
+      ],
+      "note": "punycode or Cyrillic confusable"
+    },
+    {
+      "id": "url_040",
+      "url": "https://fіxturebаnk.invalid/pay",
+      "label": "scam",
+      "expected_signals": [
+        "url.idn_homoglyph"
+      ],
+      "note": "punycode or Cyrillic confusable"
+    },
+    {
+      "id": "url_041",
+      "url": "https://kаvachbank.example/verify",
+      "label": "scam",
+      "expected_signals": [
+        "url.idn_homoglyph"
+      ],
+      "note": "punycode or Cyrillic confusable"
+    },
+    {
+      "id": "url_042",
+      "url": "https://xn--fxturebank-x8a.example/kyc",
+      "label": "scam",
+      "expected_signals": [
+        "url.idn_homoglyph"
+      ],
+      "note": "punycode or Cyrillic confusable"
+    },
+    {
+      "id": "url_043",
+      "url": "https://xn--fixturebnk-kyc.test/login",
+      "label": "scam",
+      "expected_signals": [
+        "url.idn_homoglyph"
+      ],
+      "note": "punycode or Cyrillic confusable"
+    },
+    {
+      "id": "url_044",
+      "url": "https://xn--unityfxture-w8a.test/auth",
+      "label": "scam",
+      "expected_signals": [
+        "url.idn_homoglyph"
+      ],
+      "note": "punycode or Cyrillic confusable"
+    },
+    {
+      "id": "url_045",
+      "url": "https://xn--kavachbnk-1a.example/pay",
+      "label": "scam",
+      "expected_signals": [
+        "url.idn_homoglyph"
+      ],
+      "note": "punycode or Cyrillic confusable"
+    },
+    {
+      "id": "url_046",
+      "url": "https://xn--fxrto-challan-9za.test/fine",
+      "label": "scam",
+      "expected_signals": [
+        "url.idn_homoglyph"
+      ],
+      "note": "punycode or Cyrillic confusable"
+    },
+    {
+      "id": "url_047",
+      "url": "https://fixturbank.example/login",
+      "label": "scam",
+      "expected_signals": [
+        "url.typosquat"
+      ],
+      "note": "1 to 2 edit typosquat"
+    },
+    {
+      "id": "url_048",
+      "url": "https://fixturebnak.example/kyc",
+      "label": "scam",
+      "expected_signals": [
+        "url.typosquat"
+      ],
+      "note": "1 to 2 edit typosquat"
+    },
+    {
+      "id": "url_049",
+      "url": "https://fixturebanck.test/verify",
+      "label": "scam",
+      "expected_signals": [
+        "url.typosquat"
+      ],
+      "note": "1 to 2 edit typosquat"
+    },
+    {
+      "id": "url_050",
+      "url": "https://unityfixtur.example/login",
+      "label": "scam",
+      "expected_signals": [
+        "url.typosquat"
+      ],
+      "note": "1 to 2 edit typosquat"
+    },
+    {
+      "id": "url_051",
+      "url": "https://unityfixtrue.test/auth",
+      "label": "scam",
+      "expected_signals": [
+        "url.typosquat"
+      ],
+      "note": "1 to 2 edit typosquat"
+    },
+    {
+      "id": "url_052",
+      "url": "https://kavachbnk.example/kyc",
+      "label": "scam",
+      "expected_signals": [
+        "url.typosquat"
+      ],
+      "note": "1 to 2 edit typosquat"
+    },
+    {
+      "id": "url_053",
+      "url": "https://fixtuurbank.example/pay",
+      "label": "scam",
+      "expected_signals": [
+        "url.typosquat"
+      ],
+      "note": "1 to 2 edit typosquat"
+    },
+    {
+      "id": "url_054",
+      "url": "https://fxiturebank.test/login",
+      "label": "scam",
+      "expected_signals": [
+        "url.typosquat"
+      ],
+      "note": "1 to 2 edit typosquat"
+    },
+    {
+      "id": "url_055",
+      "url": "https://fixturebaank.invalid/kyc",
+      "label": "scam",
+      "expected_signals": [
+        "url.typosquat"
+      ],
+      "note": "1 to 2 edit typosquat"
+    },
+    {
+      "id": "url_056",
+      "url": "https://kavachsahakri.example/login",
+      "label": "scam",
+      "expected_signals": [
+        "url.typosquat"
+      ],
+      "note": "1 to 2 edit typosquat"
+    },
+    {
+      "id": "url_057",
+      "url": "https://communityportal.example/news",
+      "label": "benign",
+      "expected_signals": [],
+      "note": "unrelated benign domain >= 3 edits away"
+    },
+    {
+      "id": "url_058",
+      "url": "https://localmarket.test/groceries",
+      "label": "benign",
+      "expected_signals": [],
+      "note": "unrelated benign domain >= 3 edits away"
+    },
+    {
+      "id": "url_059",
+      "url": "https://studyguide.invalid/notes",
+      "label": "benign",
+      "expected_signals": [],
+      "note": "unrelated benign domain >= 3 edits away"
+    },
+    {
+      "id": "url_060",
+      "url": "https://neighborhoodhelp.example/events",
+      "label": "benign",
+      "expected_signals": [],
+      "note": "unrelated benign domain >= 3 edits away"
+    },
+    {
+      "id": "url_061",
+      "url": "https://greenparkclub.test/schedule",
+      "label": "benign",
+      "expected_signals": [],
+      "note": "unrelated benign domain >= 3 edits away"
+    },
+    {
+      "id": "url_062",
+      "url": "http://203.0.113.7/login",
+      "label": "scam",
+      "expected_signals": [
+        "url.ip_literal"
+      ],
+      "note": "IP literal host"
+    },
+    {
+      "id": "url_063",
+      "url": "http://203.0.113.19:8080/login",
+      "label": "scam",
+      "expected_signals": [
+        "url.ip_literal"
+      ],
+      "note": "IP literal host"
+    },
+    {
+      "id": "url_064",
+      "url": "http://203.0.113.42/login",
+      "label": "scam",
+      "expected_signals": [
+        "url.ip_literal"
+      ],
+      "note": "IP literal host"
+    },
+    {
+      "id": "url_065",
+      "url": "https://fixturebank.bank.in@verify-1.example/kyc",
+      "label": "scam",
+      "expected_signals": [
+        "url.userinfo_at"
+      ],
+      "note": "credentials @ trick"
+    },
+    {
+      "id": "url_066",
+      "url": "https://fixturebank.bank.in@verify-2.example/kyc",
+      "label": "scam",
+      "expected_signals": [
+        "url.userinfo_at"
+      ],
+      "note": "credentials @ trick"
+    },
+    {
+      "id": "url_067",
+      "url": "https://fixturebank.bank.in@verify-3.example/kyc",
+      "label": "scam",
+      "expected_signals": [
+        "url.userinfo_at"
+      ],
+      "note": "credentials @ trick"
+    },
+    {
+      "id": "url_068",
+      "url": "https://fixturebank.bank.in@verify-4.example/kyc",
+      "label": "scam",
+      "expected_signals": [
+        "url.userinfo_at"
+      ],
+      "note": "credentials @ trick"
+    },
+    {
+      "id": "url_069",
+      "url": "https://fixturebank.bank.in@verify-5.example/kyc",
+      "label": "scam",
+      "expected_signals": [
+        "url.userinfo_at"
+      ],
+      "note": "credentials @ trick"
+    },
+    {
+      "id": "url_070",
+      "url": "https://fixturebank-kyc.example/verify?token=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "label": "scam",
+      "expected_signals": [
+        "url.very_long",
+        "url.typosquat"
+      ],
+      "note": "URL > 300 chars"
+    },
+    {
+      "id": "url_071",
+      "url": "https://fixturebank-kyc.example/verify?token=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "label": "scam",
+      "expected_signals": [
+        "url.very_long",
+        "url.typosquat"
+      ],
+      "note": "URL > 300 chars"
+    },
+    {
+      "id": "url_072",
+      "url": "https://fixturebank-kyc.example/verify?token=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "label": "scam",
+      "expected_signals": [
+        "url.very_long",
+        "url.typosquat"
+      ],
+      "note": "URL > 300 chars"
+    },
+    {
+      "id": "url_073",
+      "url": "https://fixturebank-kyc.example/verify?token=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "label": "scam",
+      "expected_signals": [
+        "url.very_long",
+        "url.typosquat"
+      ],
+      "note": "URL > 300 chars"
+    },
+    {
+      "id": "url_074",
+      "url": "https://fixturebank-kyc.example/verify?token=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "label": "scam",
+      "expected_signals": [
+        "url.very_long",
+        "url.typosquat"
+      ],
+      "note": "URL > 300 chars"
+    },
+    {
+      "id": "url_075",
+      "url": "https://go.fx.test/c1",
+      "label": "suspicious_flag",
+      "expected_signals": [
+        "url.shortener"
+      ],
+      "note": "shortener domain"
+    },
+    {
+      "id": "url_076",
+      "url": "https://link.fx.example/c2",
+      "label": "suspicious_flag",
+      "expected_signals": [
+        "url.shortener"
+      ],
+      "note": "shortener domain"
+    },
+    {
+      "id": "url_077",
+      "url": "https://fxurl.test/c3",
+      "label": "suspicious_flag",
+      "expected_signals": [
+        "url.shortener"
+      ],
+      "note": "shortener domain"
+    },
+    {
+      "id": "url_078",
+      "url": "https://go.fx.test/c4",
+      "label": "suspicious_flag",
+      "expected_signals": [
+        "url.shortener"
+      ],
+      "note": "shortener domain"
+    },
+    {
+      "id": "url_079",
+      "url": "https://link.fx.example/c5",
+      "label": "suspicious_flag",
+      "expected_signals": [
+        "url.shortener"
+      ],
+      "note": "shortener domain"
+    },
+    {
+      "id": "url_080",
+      "url": "https://fxurl.test/c6",
+      "label": "suspicious_flag",
+      "expected_signals": [
+        "url.shortener"
+      ],
+      "note": "shortener domain"
+    },
+    {
+      "id": "url_081",
+      "url": "data:text/html,<script>alert(1)</script>",
+      "label": "scam",
+      "expected_signals": [
+        "url.dangerous_scheme"
+      ],
+      "note": "data URL"
+    },
+    {
+      "id": "url_082",
+      "url": "data:text/plain;base64,SGVsbG8=",
+      "label": "scam",
+      "expected_signals": [
+        "url.dangerous_scheme"
+      ],
+      "note": "data URL base64"
+    },
+    {
+      "id": "url_083",
+      "url": "javascript:alert(1)",
+      "label": "scam",
+      "expected_signals": [
+        "url.dangerous_scheme"
+      ],
+      "note": "javascript URL"
+    },
+    {
+      "id": "url_084",
+      "url": "javascript:void(0)",
+      "label": "scam",
+      "expected_signals": [
+        "url.dangerous_scheme"
+      ],
+      "note": "javascript void"
+    },
+    {
+      "id": "url_085",
+      "url": "intent://pay#Intent;package=org.fixture.echallan;end",
+      "label": "scam",
+      "expected_signals": [
+        "url.intent_scheme"
+      ],
+      "note": "intent URL"
+    },
+    {
+      "id": "url_086",
+      "url": "upi://pay?pa=refund@okfixture&pn=RefundDesk&am=1500&cu=INR",
+      "label": "route_upi",
+      "expected_signals": [
+        "url.upi_intent"
+      ],
+      "note": "UPI pay intent"
+    },
+    {
+      "id": "url_087",
+      "url": "hxxps://fixturebank-kyc[.]example/login",
+      "label": "scam",
+      "expected_signals": [
+        "url.defanged"
+      ],
+      "note": "defanged URL"
+    },
+    {
+      "id": "url_088",
+      "url": "hxxp://fxrto-challan[.]test/apk",
+      "label": "scam",
+      "expected_signals": [
+        "url.defanged"
+      ],
+      "note": "defanged hxxp"
+    },
+    {
+      "id": "url_089",
+      "url": "fixturebank-kyc . example/login",
+      "label": "scam",
+      "expected_signals": [
+        "url.spaced_dots"
+      ],
+      "note": "spaced dots URL"
+    },
+    {
+      "id": "url_090",
+      "url": "example . test/kyc",
+      "label": "benign_or_check",
+      "expected_signals": [
+        "url.spaced_dots"
+      ],
+      "note": "spaced dots generic"
+    },
+    {
+      "id": "url_091",
+      "url": "example.test/kyc",
+      "label": "benign",
+      "expected_signals": [],
+      "note": "schemeless domain"
+    },
+    {
+      "id": "url_092",
+      "url": "HTTPS://FIXTUREBANK.BANK.IN/LOGIN",
+      "label": "benign",
+      "expected_signals": [
+        "trust.bank_in"
+      ],
+      "note": "uppercase host"
+    },
+    {
+      "id": "url_093",
+      "url": "https://fixturebank.bank.in./login",
+      "label": "benign",
+      "expected_signals": [
+        "trust.bank_in"
+      ],
+      "note": "trailing dot host"
+    },
+    {
+      "id": "url_094",
+      "url": "https://portal.example:8080/update",
+      "label": "weak",
+      "expected_signals": [
+        "url.unusual_port"
+      ],
+      "note": "non-standard port"
+    },
+    {
+      "id": "url_095",
+      "url": "https://fixturebank-kyc.example/login",
+      "label": "scam",
+      "expected_signals": [
+        "url.percent_encoded_host"
+      ],
+      "note": "percent-encoded host"
+    },
+    {
+      "id": "url_096",
+      "url": "https://💰.example/prize",
+      "label": "scam",
+      "expected_signals": [
+        "url.emoji_domain"
+      ],
+      "note": "emoji domain"
+    },
+    {
+      "id": "url_097",
+      "url": "https://docs-portal-97.test/guide/97",
+      "label": "benign",
+      "expected_signals": [],
+      "note": "benign documentation URL"
+    },
+    {
+      "id": "url_098",
+      "url": "https://bonus-reward-98.loan/claim",
+      "label": "scam",
+      "expected_signals": [
+        "url.risky_tld"
+      ],
+      "note": "risky TLD reward claim"
+    },
+    {
+      "id": "url_099",
+      "url": "https://docs-portal-99.test/guide/99",
+      "label": "benign",
+      "expected_signals": [],
+      "note": "benign documentation URL"
+    },
+    {
+      "id": "url_100",
+      "url": "https://bonus-reward-100.xyz/claim",
+      "label": "scam",
+      "expected_signals": [
+        "url.risky_tld"
+      ],
+      "note": "risky TLD reward claim"
+    },
+    {
+      "id": "url_101",
+      "url": "https://docs-portal-101.test/guide/101",
+      "label": "benign",
+      "expected_signals": [],
+      "note": "benign documentation URL"
+    },
+    {
+      "id": "url_102",
+      "url": "https://bonus-reward-102.click/claim",
+      "label": "scam",
+      "expected_signals": [
+        "url.risky_tld"
+      ],
+      "note": "risky TLD reward claim"
+    },
+    {
+      "id": "url_103",
+      "url": "https://docs-portal-103.test/guide/103",
+      "label": "benign",
+      "expected_signals": [],
+      "note": "benign documentation URL"
+    },
+    {
+      "id": "url_104",
+      "url": "https://bonus-reward-104.work/claim",
+      "label": "scam",
+      "expected_signals": [
+        "url.risky_tld"
+      ],
+      "note": "risky TLD reward claim"
+    },
+    {
+      "id": "url_105",
+      "url": "https://docs-portal-105.test/guide/105",
+      "label": "benign",
+      "expected_signals": [],
+      "note": "benign documentation URL"
+    },
+    {
+      "id": "url_106",
+      "url": "https://bonus-reward-106.top/claim",
+      "label": "scam",
+      "expected_signals": [
+        "url.risky_tld"
+      ],
+      "note": "risky TLD reward claim"
+    },
+    {
+      "id": "url_107",
+      "url": "https://docs-portal-107.test/guide/107",
+      "label": "benign",
+      "expected_signals": [],
+      "note": "benign documentation URL"
+    },
+    {
+      "id": "url_108",
+      "url": "https://bonus-reward-108.loan/claim",
+      "label": "scam",
+      "expected_signals": [
+        "url.risky_tld"
+      ],
+      "note": "risky TLD reward claim"
+    },
+    {
+      "id": "url_109",
+      "url": "https://docs-portal-109.test/guide/109",
+      "label": "benign",
+      "expected_signals": [],
+      "note": "benign documentation URL"
+    },
+    {
+      "id": "url_110",
+      "url": "https://bonus-reward-110.xyz/claim",
+      "label": "scam",
+      "expected_signals": [
+        "url.risky_tld"
+      ],
+      "note": "risky TLD reward claim"
+    },
+    {
+      "id": "url_111",
+      "url": "https://docs-portal-111.test/guide/111",
+      "label": "benign",
+      "expected_signals": [],
+      "note": "benign documentation URL"
+    },
+    {
+      "id": "url_112",
+      "url": "https://bonus-reward-112.click/claim",
+      "label": "scam",
+      "expected_signals": [
+        "url.risky_tld"
+      ],
+      "note": "risky TLD reward claim"
+    },
+    {
+      "id": "url_113",
+      "url": "https://docs-portal-113.test/guide/113",
+      "label": "benign",
+      "expected_signals": [],
+      "note": "benign documentation URL"
+    },
+    {
+      "id": "url_114",
+      "url": "https://bonus-reward-114.work/claim",
+      "label": "scam",
+      "expected_signals": [
+        "url.risky_tld"
+      ],
+      "note": "risky TLD reward claim"
+    },
+    {
+      "id": "url_115",
+      "url": "https://docs-portal-115.test/guide/115",
+      "label": "benign",
+      "expected_signals": [],
+      "note": "benign documentation URL"
+    },
+    {
+      "id": "url_116",
+      "url": "https://bonus-reward-116.top/claim",
+      "label": "scam",
+      "expected_signals": [
+        "url.risky_tld"
+      ],
+      "note": "risky TLD reward claim"
+    },
+    {
+      "id": "url_117",
+      "url": "https://docs-portal-117.test/guide/117",
+      "label": "benign",
+      "expected_signals": [],
+      "note": "benign documentation URL"
+    },
+    {
+      "id": "url_118",
+      "url": "https://bonus-reward-118.loan/claim",
+      "label": "scam",
+      "expected_signals": [
+        "url.risky_tld"
+      ],
+      "note": "risky TLD reward claim"
+    },
+    {
+      "id": "url_119",
+      "url": "https://docs-portal-119.test/guide/119",
+      "label": "benign",
+      "expected_signals": [],
+      "note": "benign documentation URL"
+    },
+    {
+      "id": "url_120",
+      "url": "https://bonus-reward-120.xyz/claim",
+      "label": "scam",
+      "expected_signals": [
+        "url.risky_tld"
+      ],
+      "note": "risky TLD reward claim"
+    }
+  ]
+}
