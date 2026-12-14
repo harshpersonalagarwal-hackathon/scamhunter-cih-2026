@@ -34,6 +34,10 @@ _SUBSTR_URL_KEYWORDS = (
     "refund",
     "challan",
     "aadhaar",
+    "parivahan",
+    "incometax",
+    "epfo",
+    "reactivate",
 )
 
 
@@ -71,6 +75,47 @@ def _append_unofficial_url_evidence(
             0,
         )
     )
+    if ".apk" in path.lower():
+        evidences.append(
+            TrustEvidence(
+                rule_hint="ask.install",
+                kind="url",
+                title="Direct APK download link",
+                detail=f"Unofficial URL `{decoded_host}{path[:40]}` points to an APK file.",
+                weight_hint=45,
+                source="trust",
+                confidence=1.0,
+            )
+        )
+        evidences.append(
+            _ev(
+                "channel.anomaly",
+                "Channel anomaly: direct APK served from unverified domain",
+                f"Unofficial URL `{decoded_host}` distributes an `.apk` installer.",
+                25,
+            )
+        )
+    if any(
+        ev.rule_hint
+        in {
+            "url.ip_literal",
+            "url.idn_homoglyph",
+            "url.lookalike_gov_subdomain",
+            "url.lookalike_subdomain",
+            "url.typosquat",
+            "url.shortener",
+            "url.risky_tld",
+        }
+        for ev in evidences
+    ) and not any(ev.rule_hint == "channel.anomaly" for ev in evidences):
+        evidences.append(
+            _ev(
+                "channel.anomaly",
+                "Link uses an unverified or lookalike domain channel",
+                f"Unofficial URL `{decoded_host}` uses a high-risk or lookalike domain channel.",
+                0,
+            )
+        )
     kw_hits = _extract_sensitive_url_keywords(skeleton_host, path)
     if not kw_hits:
         return
@@ -96,6 +141,17 @@ def _append_unofficial_url_evidence(
                     f"hosts {', '.join(kw_hits)} pages."
                 ),
                 25,
+            )
+        )
+        evidences.append(
+            _ev(
+                "channel.anomaly",
+                "Channel anomaly: sensitive action hosted on unverified domain",
+                (
+                    f"Unofficial{' hyphenated' if is_hyphenated else ''} domain `{decoded_host}` "
+                    f"hosts {', '.join(kw_hits)} pages."
+                ),
+                0,
             )
         )
     else:
@@ -385,6 +441,14 @@ def analyze_url(
                 25,
             )
         )
+        evidences.append(
+            _ev(
+                "channel.anomaly",
+                "Shortened URL hides destination",
+                f"Shortener domain `{skeleton_host}` obscures final destination.",
+                0,
+            )
+        )
 
     if suffix and suffix in registry.risky_tlds:
         evidences.append(
@@ -395,8 +459,16 @@ def analyze_url(
                 25,
             )
         )
+        evidences.append(
+            _ev(
+                "channel.anomaly",
+                "Higher-risk top-level domain",
+                f"Domain `{skeleton_host}` uses `.{suffix}`.",
+                0,
+            )
+        )
 
-    # Check genuine .bank.in / .gov.in when no homoglyph/userinfo tricks occurred.
+    # Check genuine .bank.in / .gov.in / listed official domains when no homoglyph/userinfo tricks.
     is_official_indian = suffix in ("bank.in", "gov.in") and not has_non_ascii_letters
     subdomain_has_gov_spoof = "gov.in" in subdomain
     subdomain_has_bank_spoof = "bank.in" in subdomain
@@ -406,20 +478,19 @@ def analyze_url(
         or registered_domain in registry.all_official_domains
         or is_official_indian
     ) and not (subdomain_has_gov_spoof or subdomain_has_bank_spoof or "@" in raw_netloc):
-        hint = "trust.bank_in" if suffix == "bank.in" else "trust.gov_in"
-        title = (
-            "Official Indian bank domain (.bank.in)"
-            if suffix == "bank.in"
-            else "Official Indian government domain (.gov.in)"
-        )
-        evidences.append(
-            _ev(
-                hint,
-                title,
-                f"Host `{decoded_host}` matches reserved `.{suffix}` hierarchy context.",
-                -15,
-            )
-        )
+        if suffix == "bank.in":
+            hint = "trust.bank_in"
+            title = "Official Indian bank domain (.bank.in)"
+            detail = f"Host `{decoded_host}` matches reserved `.bank.in` hierarchy context."
+        elif suffix == "gov.in":
+            hint = "trust.gov_in"
+            title = "Official Indian government domain (.gov.in)"
+            detail = f"Host `{decoded_host}` matches reserved `.gov.in` hierarchy context."
+        else:
+            hint = "trust.official_domain"
+            title = "Listed official domain"
+            detail = f"Host `{decoded_host}` matches the registered official domain list."
+        evidences.append(_ev(hint, title, detail, -15))
         return normalized_url, evidences
 
     if subdomain_has_gov_spoof:

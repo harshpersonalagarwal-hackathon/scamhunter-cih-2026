@@ -287,8 +287,20 @@ rules:
     hard: false
     reason_key: "trust_gov_in"
 
+  - id: "trust.official_domain"
+    when: "'trust.official_domain' in evidence_hints and not incomplete"
+    weight: -15
+    hard: false
+    reason_key: "trust_official_domain"
+
   - id: "trust.trai_govt"
     when: "'trust.trai_govt' in evidence_hints and not incomplete"
     weight: -15
     hard: false
     reason_key: "trust_trai_govt"
+
+  - id: "url.apk_download"
+    when: "'ask.install' in evidence_hints and 'url.unofficial_link' in evidence_hints"
+    weight: 55
+    hard: false
+    reason_key: "url_apk_download"

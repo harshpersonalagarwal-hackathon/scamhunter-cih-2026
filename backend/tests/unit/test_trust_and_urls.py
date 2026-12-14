@@ -312,3 +312,21 @@ def test_url_parser_never_raises__url_21(raw: str) -> None:
     norm, evs = analyze_url(raw, reg)
     assert isinstance(norm, str)
     assert isinstance(evs, list)
+
+
+def test_official_domain_label_bug_fixed_and_apk_url_flagged() -> None:
+    reg = load_registry(include_test=False)
+    _, ev_mahadiscom = analyze_url("https://www.mahadiscom.in", reg)
+    assert any(e.rule_hint == "trust.official_domain" for e in ev_mahadiscom)
+    assert not any(e.rule_hint == "trust.gov_in" for e in ev_mahadiscom)
+    assert all(".gov.in" not in e.title.lower() for e in ev_mahadiscom)
+
+    _, ev_apk = analyze_url("https://rto-portal.top/files/echallan.apk", reg)
+    apk_hints = {e.rule_hint for e in ev_apk}
+    assert "ask.install" in apk_hints
+    assert "channel.anomaly" in apk_hints
+
+    _, ev_tax = analyze_url("https://incometax-parivahan-refund.in/claim", reg)
+    tax_hints = {e.rule_hint for e in ev_tax}
+    assert "url.sensitive_keywords" in tax_hints
+    assert "channel.anomaly" in tax_hints
