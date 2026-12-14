@@ -157,6 +157,43 @@ describe("Release 1 UI checks", () => {
     expect(screen.getByText("Host mimics fixturebank.bank.in")).toBeInTheDocument();
   });
 
+  it("apk_16 EvidenceList shows plain-language APK permissions and 64-hex mono cert hash", () => {
+    const sample_sha = "86f33333c5de784506e48746dd0e1beb59f39ffefa489ea32c3b58e055e4f43f";
+    render(
+      wrap_router(
+        <EvidenceList
+          reasons={["This unverified APK asks to read your SMS, including OTPs."]}
+          checked={["intake", "apk", "official_apps_registry"]}
+          evidence_items={[
+            {
+              rule_hint: "apk.perm_sms",
+              kind: "apk",
+              title: "Can read your SMS, including OTPs",
+              detail: "Declares READ_SMS, RECEIVE_SMS",
+              weight_hint: 35,
+              source: "apk",
+              confidence: 1,
+            },
+            {
+              rule_hint: "apk.cert_sha256",
+              kind: "apk",
+              title: "Signing certificate SHA-256",
+              detail: `App RTO e-Challan (org.fixture.echallan) cert ${sample_sha}.`,
+              weight_hint: 0,
+              source: "apk",
+              confidence: 1,
+            },
+          ]}
+        />,
+      ),
+    );
+
+    expect(screen.getByText("Can read your SMS, including OTPs")).toBeInTheDocument();
+    const sha_el = screen.getByTestId("apk_cert_sha256");
+    expect(sha_el).toHaveTextContent(sample_sha);
+    expect(sha_el.className).toContain("font-mono");
+  });
+
   it("ui_10 GoldenHourCallout renders only for SUSPICIOUS and INCONCLUSIVE", () => {
     const { rerender } = render(wrap_router(<GoldenHourCallout verdict="SUSPICIOUS" />));
     expect(screen.getByTestId("golden_hour_callout")).toBeInTheDocument();

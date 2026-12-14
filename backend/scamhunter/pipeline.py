@@ -7,6 +7,7 @@ from redis.asyncio import Redis
 from sqlalchemy import delete, select
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
+from scamhunter.agents.apk import analyze_apk_file
 from scamhunter.agents.qr import (
     QrScanResult,
     analyze_qr_payloads,
@@ -345,6 +346,7 @@ async def run_check_pipeline(
             redis_client=redis_client,
         )
 
+        apk_failed = False
         if check.input_kind == "apk":
             await append_check_event(
                 session,
@@ -356,12 +358,39 @@ async def run_check_pipeline(
                 redis_client=redis_client,
             )
             checked.append("apk")
+            if not check.upload_sha256:
+                apk_failed = True
+                evidences.append(
+                    TrustEvidence(
+                        rule_hint="analysis_incomplete",
+                        kind="apk",
+                        title="APK upload reference missing",
+                        detail="No stored APK file was found for static inspection.",
+                        weight_hint=0,
+                        source="apk",
+                        confidence=1.0,
+                    )
+                )
+            else:
+                apk_path = settings.upload_path / check.upload_sha256
+                apk_res = await asyncio.to_thread(
+                    analyze_apk_file,
+                    apk_path,
+                    context_text=combined_text,
+                    timeout_seconds=20.0,
+                )
+                evidences.extend(apk_res.evidence)
+                apk_failed = apk_res.failed
+                if not apk_res.failed:
+                    checked.append("official_apps_registry")
             await append_check_event(
                 session,
                 check,
                 "apk",
-                "completed",
-                "APK intake complete",
+                "failed" if apk_failed else "completed",
+                "APK analysis could not finish cleanly"
+                if apk_failed
+                else "APK manifest and certificate inspection complete",
                 notifier=notifier,
                 redis_client=redis_client,
             )
@@ -393,7 +422,9 @@ async def run_check_pipeline(
             (not short_text_input)
             and (not empty_image)
             and (check.input_kind != "unknown")
-            and (qr_readable or bool(combined_text))
+            and (
+                qr_readable or bool(combined_text) or (check.input_kind == "apk" and not apk_failed)
+            )
         )
         engine_res = evaluate_rules(
             safe_evidences,

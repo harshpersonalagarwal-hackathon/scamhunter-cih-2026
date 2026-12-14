@@ -29,6 +29,8 @@ dependencies = [
     "gunicorn>=23.0.0",
     "psutil>=6.1.0",
     "opencv-python-headless>=5.1.0.95",
+    "androguard>=4.1.4",
+    "reportlab>=5.1.3",
 ]
 
 [dependency-groups]

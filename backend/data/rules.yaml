@@ -91,6 +91,49 @@ rules:
     hard: true
     reason_key: "qr_upi_pay_refund_story"
 
+  # Static APK triage hard rules (each returns SUSPICIOUS alone)
+  - id: "apk.repackaged_cert_mismatch"
+    when: "'apk.repackaged_cert_mismatch' in evidence_hints"
+    weight: 85
+    hard: true
+    reason_key: "apk_repackaged_cert_mismatch"
+
+  - id: "apk.label_impersonates_official_app"
+    when: "'apk.label_impersonates_official_app' in evidence_hints"
+    weight: 80
+    hard: true
+    reason_key: "apk_label_impersonates_official"
+
+  - id: "apk.sms_perms_govt_label"
+    when: "'apk.sms_perms_govt_label' in evidence_hints or ('apk.perm_sms' in evidence_hints and ('apk.govt_or_bank_label' in evidence_hints or has_claim))"
+    weight: 80
+    hard: true
+    reason_key: "apk_sms_perms_govt_label"
+
+  - id: "apk.overlay_and_accessibility"
+    when: "'apk.perm_overlay' in evidence_hints and 'apk.perm_accessibility' in evidence_hints"
+    weight: 80
+    hard: true
+    reason_key: "apk_overlay_and_accessibility"
+
+  - id: "apk.install_or_overlay_plus_label"
+    when: "('apk.perm_install_packages' in evidence_hints or 'apk.perm_overlay' in evidence_hints or 'apk.perm_accessibility' in evidence_hints) and ('apk.govt_or_bank_label' in evidence_hints or has_claim)"
+    weight: 75
+    hard: true
+    reason_key: "apk_dangerous_perm_official_label"
+
+  - id: "apk.boot_plus_sms"
+    when: "'apk.perm_boot' in evidence_hints and 'apk.perm_sms' in evidence_hints"
+    weight: 70
+    hard: true
+    reason_key: "apk_boot_plus_sms"
+
+  - id: "apk.notification_listener_otp_risk"
+    when: "'apk.notification_listener_otp_risk' in evidence_hints or ('apk.perm_notification_listener' in evidence_hints and ('apk.govt_or_bank_label' in evidence_hints or has_claim))"
+    weight: 75
+    hard: true
+    reason_key: "apk_notification_listener_otp"
+
   # Soft signals (combine toward suspicious threshold = 60)
   - id: "qr.payee_brand_mismatch"
     when: "'qr.payee_brand_mismatch' in evidence_hints"
@@ -308,7 +351,61 @@ rules:
     hard: false
     reason_key: "analysis_incomplete"
 
+  # Soft APK triage signals (combine toward 60)
+  - id: "apk.sms_dual_capture"
+    when: "'apk.sms_dual_capture' in evidence_hints"
+    weight: 60
+    hard: false
+    reason_key: "apk_sms_dual_capture"
+
+  - id: "apk.perm_accessibility"
+    when: "'apk.perm_accessibility' in evidence_hints"
+    weight: 40
+    hard: false
+    reason_key: "apk_perm_accessibility"
+
+  - id: "apk.perm_notification_listener"
+    when: "'apk.perm_notification_listener' in evidence_hints"
+    weight: 40
+    hard: false
+    reason_key: "apk_perm_notification_listener"
+
+  - id: "apk.perm_sms"
+    when: "'apk.perm_sms' in evidence_hints"
+    weight: 35
+    hard: false
+    reason_key: "apk_perm_sms"
+
+  - id: "apk.perm_overlay"
+    when: "'apk.perm_overlay' in evidence_hints"
+    weight: 35
+    hard: false
+    reason_key: "apk_perm_overlay"
+
+  - id: "apk.perm_install_packages"
+    when: "'apk.perm_install_packages' in evidence_hints"
+    weight: 35
+    hard: false
+    reason_key: "apk_perm_install_packages"
+
+  - id: "apk.perm_boot"
+    when: "'apk.perm_boot' in evidence_hints"
+    weight: 25
+    hard: false
+    reason_key: "apk_perm_boot"
+
+  - id: "apk.govt_or_bank_label"
+    when: "'apk.govt_or_bank_label' in evidence_hints"
+    weight: 25
+    hard: false
+    reason_key: "apk_govt_or_bank_label"
+
   # Positive trust context (lowers soft score; never overrides hard rules)
+  - id: "trust.official_app"
+    when: "'trust.official_app' in evidence_hints and not incomplete"
+    weight: -15
+    hard: false
+    reason_key: "trust_official_app"
   - id: "trust.bank_in"
     when: "'trust.bank_in' in evidence_hints and not incomplete"
     weight: -15
