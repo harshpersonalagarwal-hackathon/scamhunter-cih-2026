@@ -62,3 +62,47 @@ def test_ask_secret_catches_varied_multilingual_asks(text: str) -> None:
 )
 def test_ask_secret_ignores_negated_warnings_and_genuine_otp(text: str) -> None:
     assert "ask.secret" not in _hints(text), f"False alarm ask.secret on: {text}"
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        # 1. English QR scan to receive refund
+        "Please scan the QR code below to receive your pending Rs 3,200 refund.",
+        # 2. English UPI PIN to get cashback
+        "Enter your UPI PIN on the payment screen to get Rs 1,500 cashback directly.",
+        # 3. English claim prize via QR/PIN
+        "Approve the collect request and put your PIN to claim lottery prize.",
+        # 4. Hindi Devanagari QR scan for refund
+        "अपना रिफंड प्राप्त करने के लिए कृपया यह क्यूआर कोड स्कैन करें और पिन डालें।",
+        # 5. Hindi Devanagari cashback via PIN
+        "कैशबैक पाने के लिए यूपीआई पिन दर्ज करें तुरंत पैसे आ जाएंगे।",
+        # 6. Hinglish scan/PIN to receive money
+        "Bhai paise paane ke liye ye QR scan karke apna upi pin dalo, cashback milega.",
+        # 7. Marathi Devanagari scan QR for refund / prize
+        "परतावा मिळवण्यासाठी हा क्यूआर कोड स्कॅन करा आणि यूपीआय पिन टाका.",
+        # 8. Marathi prize claim via PIN
+        "बक्षीस रक्कम खात्यात येण्यासाठी कृपया पिन टाका आणि स्वीकार करा.",
+    ],
+)
+def test_ask_receive_trap_catches_varied_multilingual_traps(text: str) -> None:
+    assert "ask.receive_trap" in _hints(text), f"Missed ask.receive_trap on: {text}"
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        # 1. Legitimate merchant payment QR
+        "Scan this QR code at the counter to pay Rs 240 for your coffee.",
+        # 2. Cashback credit confirmation (no QR/PIN prompt)
+        "Congratulations! Cashback of Rs 50 has been credited to your wallet.",
+        # 3. Refund status SMS (no QR/PIN prompt)
+        "Your refund of Rs 899 has been initiated and will reflect in 3 business days.",
+        # 4. Merchant receipt note with "get bill"
+        "Scan QR to pay merchant and get your printed GST bill at desk 2.",
+        # 5. Genuine Marathi bill payment instruction
+        "तुमचा यूपीआय पिन टाकून वीज बिल वेळेवर भरा.",
+    ],
+)
+def test_ask_receive_trap_ignores_normal_qr_and_refund_sms(text: str) -> None:
+    assert "ask.receive_trap" not in _hints(text), f"False alarm ask.receive_trap on: {text}"
